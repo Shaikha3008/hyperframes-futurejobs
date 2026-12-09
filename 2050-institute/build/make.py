@@ -143,6 +143,22 @@ def write_scene(cid, css, html, js, variables=None, tl_vars=""):
     open(os.path.join(COMP, cid + ".html"), "w").write(doc)
 
 
+TY_CSS = """
+    .ty { position: absolute; color: #f4fbf9; text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55); }
+    .ty::before { content: ""; display: block; width: 64px; height: 3px; background: var(--hud-gold); margin-bottom: 22px; }
+"""
+
+WALL_CSS = """
+    .wall { width: 2000px; height: 840px; }
+    .wall-in { position: absolute; left: 0; top: 0; width: 2000px; height: 840px; color: #e8faf6; overflow: hidden;
+      background-color: #03100f;
+      background-image: radial-gradient(ellipse at 50% 40%, rgba(143, 232, 216, 0.10), rgba(0, 0, 0, 0) 70%),
+        linear-gradient(rgba(143, 232, 216, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(143, 232, 216, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 50px 50px, 50px 50px; }
+    .wall-in .hd { position: absolute; left: 70px; top: 50px; font-family: "Plex Mono", monospace; font-size: 34px; letter-spacing: 0.2em; color: var(--hud); }
+    .wall-in .hda { position: absolute; right: 70px; top: 40px; font-family: "Plex Arabic", sans-serif; font-size: 40px; font-weight: 600; color: var(--hud); direction: rtl; }
+"""
+
 CHAPTER_CSS = """
     .chap { position: absolute; right: 200px; top: 96px; font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500;
       letter-spacing: 0.22em; text-transform: uppercase; color: rgba(251, 246, 236, 0.85); white-space: nowrap; }
@@ -300,7 +316,7 @@ def gallery():
     .ga-li { position: absolute; left: 200px; font-size: 36px; font-weight: 300; color: #fbf6ec; display: flex; gap: 22px; align-items: baseline;
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5); white-space: nowrap; }
     .ga-li span { font-family: "Plex Mono", monospace; font-size: 28px; color: var(--hud-gold); letter-spacing: 0.1em; }
-    #ga-li1 { top: 770px; } #ga-li2 { top: 830px; } #ga-li3 { top: 890px; }
+    #ga-li1, #ga-li2, #ga-li3 { top: 770px; font-size: 44px; }
     #ga-lbl { left: 200px; top: 96px; color: rgba(251, 246, 236, 0.9); }
     .ga-call { position: absolute; font-size: 34px; font-weight: 500; color: #fbf6ec; white-space: nowrap; opacity: 0;
       padding: 10px 20px; background: rgba(7, 24, 26, 0.72); border-left: 4px solid var(--hud); }
@@ -341,9 +357,9 @@ def gallery():
     <div id="ga-lbl" class="lbl">Future Jobs Gallery · معرض وظائف المستقبل</div>
     {chapter("ga", "02", "Gallery")}
     <div id="ga-t1" class="cine">{words("Welcome to <b>the 2050 Institute.</b>")}</div>
-    <div id="ga-li1" class="ga-li"><span>01</span>Explore tomorrow’s professions</div>
-    <div id="ga-li2" class="ga-li"><span>02</span>Discover your potential</div>
-    <div id="ga-li3" class="ga-li"><span>03</span>Build your own pathway into the future</div>
+    <div id="ga-li1" class="ga-li">Explore tomorrow’s professions.</div>
+    <div id="ga-li2" class="ga-li">Discover your potential.</div>
+    <div id="ga-li3" class="ga-li">Build your own pathway into the future.</div>
     <div id="ga-wash"></div>
     <div id="ga-flash"></div>
 """
@@ -365,10 +381,12 @@ def gallery():
 {chapter_js("ga", 0.8)}
       // welcome, on the narration
       H.words(tl, "#ga-t1", 1.0);
-      tl.fromTo("#ga-li1", {{ opacity: 0, x: -30 }}, {{ opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }}, 4.1);
-      tl.fromTo("#ga-li2", {{ opacity: 0, x: -30 }}, {{ opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }}, 6.8);
-      tl.fromTo("#ga-li3", {{ opacity: 0, x: -30 }}, {{ opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }}, 8.4);
-      H.out(tl, ["#ga-t1", "#ga-li1", "#ga-li2", "#ga-li3", "#ga-lbl"], 10.5, 0.45);
+      tl.fromTo("#ga-li1", {{ opacity: 0, y: 18, filter: "blur(8px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }}, 4.1);
+      tl.to("#ga-li1", {{ opacity: 0, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }}, 6.45);
+      tl.fromTo("#ga-li2", {{ opacity: 0, y: 18, filter: "blur(8px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }}, 6.8);
+      tl.to("#ga-li2", {{ opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }}, 8.1);
+      tl.fromTo("#ga-li3", {{ opacity: 0, y: 18, filter: "blur(8px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }}, 8.4);
+      H.out(tl, ["#ga-t1", "#ga-li3", "#ga-lbl"], 10.5, 0.45);
       // two of the professions step forward
       tl.to("#ga-dim", {{ opacity: 0.5, duration: 0.8, ease: "power2.inOut" }}, 10.8);
       tl.to(["#gs2-in", "#gs3-in", "#gs4-in", "#gs5-in", "#gs6-in", "#gs7-in", "#gs8-in", "#gs9-in"], {{ opacity: 0.35, duration: 0.8, ease: "power2.inOut" }}, 10.8);
@@ -441,27 +459,30 @@ def intel():
       background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%); }
     #in-hud { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
     #in-hud img.bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    #in-helix { position: absolute; left: 260px; top: 300px; }
+    #in-hud-plate { transform-origin: 0 0; }
+    #in-vig2 { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.5) 100%); }
+    #in-helix { position: absolute; left: 300px; top: 190px; }
     #in-helix .st { fill: none; stroke-width: 4; }
     #in-helix .rg { stroke-width: 5; stroke-linecap: round; }
-    #in-hd { left: 200px; top: 170px; font-size: 56px; }
-    #in-hd2 { left: 200px; top: 250px; font-size: 30px; font-weight: 400; color: var(--hud); text-shadow: none; opacity: 0; }
-    .cap { position: absolute; font-size: 32px; font-weight: 500; color: #effaf7; white-space: nowrap; padding: 8px 18px;
+    #in-hd { left: 70px; top: 46px; font-size: 64px; text-shadow: none; }
+    #in-hd2 { left: 70px; top: 136px; font-size: 32px; font-weight: 400; color: var(--hud); text-shadow: none; opacity: 0; }
+    .cap { position: absolute; font-size: 40px; font-weight: 500; color: #effaf7; white-space: nowrap; padding: 8px 18px;
       background: rgba(7, 24, 26, 0.8); border: 1px solid var(--hud-line); opacity: 0; }
     .cap em { font-style: normal; font-family: "Plex Mono", monospace; font-size: 26px; color: var(--hud-gold); margin-left: 14px; letter-spacing: 0.14em; opacity: 0; }
-    #in-stamp { position: absolute; left: 1180px; top: 850px; display: flex; align-items: center; gap: 18px; padding: 16px 28px;
-      border: 2px solid var(--hud-gold); color: var(--hud-gold); font-size: 34px; font-weight: 500; background: rgba(20, 16, 6, 0.6); opacity: 0; }
+    #in-stamp { position: absolute; left: 1150px; top: 730px; display: flex; align-items: center; gap: 18px; padding: 14px 28px;
+      border: 2px solid var(--hud-gold); color: var(--hud-gold); font-size: 40px; font-weight: 500; background: rgba(20, 16, 6, 0.6); opacity: 0; }
     #in-stamp svg { stroke: var(--hud-gold); fill: none; stroke-width: 4; }
-    #in-sent { position: absolute; left: 200px; top: 880px; font-family: "Plex Mono", monospace; font-size: 26px; letter-spacing: 0.16em; color: var(--hud); opacity: 0; }
+    #in-sent { position: absolute; left: 70px; top: 750px; font-family: "Plex Mono", monospace; font-size: 30px; letter-spacing: 0.16em; color: var(--hud); opacity: 0; }
     #in-wash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #071a1b; }
     #in-lbl { left: 200px; top: 96px; color: rgba(251, 246, 236, 0.9); }
-""" + CHAPTER_CSS
+""" + WALL_CSS + CHAPTER_CSS
     rings = ('<svg width="260" height="260" viewBox="0 0 260 260">'
              '<circle id="in-r1" class="r" cx="130" cy="130" r="120" stroke-dasharray="40 14" />'
              '<circle id="in-r2" class="r" cx="130" cy="130" r="92" stroke-dasharray="8 10" style="stroke:var(--hud-gold)" />'
              '<circle id="in-r3" class="r" cx="130" cy="130" r="62" stroke-dasharray="60 20" />'
              '<circle cx="130" cy="130" r="22" style="fill:var(--hud)" /></svg>')
-    cap_pos = [(300, 340), (830, 760), (1180, 330), (1420, 720)]
+    cap_pos = [(110, 250), (640, 630), (1240, 220), (1430, 610)]
     caps_html = "".join(
         f'<div class="cap" id="in-cap{i}" style="left:{x}px;top:{y}px">{c}<em>{"NEW SIGNAL" if i == 1 else ""}</em></div>'
         for i, (c, (x, y)) in enumerate(zip(caps, cap_pos)))
@@ -480,13 +501,18 @@ def intel():
     </div>
     <div id="in-vig"></div>
     <div id="in-hud">
-      <img class="bg" src="assets/plates/observatory-soft.jpg" alt="" />
+     <div id="in-hud-plate" class="plate">
+      <img class="bg" src="assets/plates/obs-wall2.jpg" alt="" />
+      <div id="in-wall2" class="map wall" data-layout-ignore><div class="wall-in">
       <svg id="in-helix" width="1400" height="520" viewBox="0 0 1400 520"><g id="in-hx"></g></svg>
       <div id="in-hd" class="cine">{words("Climate Retrofitter <b>· capability profile</b>")}</div>
       <div id="in-hd2" class="cine mono">PROFILE UPDATED WITH NEW SIGNALS</div>
       {caps_html}
       <div id="in-stamp"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 21 L16 31 L34 9" /></svg>Validated by experts and employers</div>
       <div id="in-sent">UPDATE SENT TO THE FUTURE JOBS GALLERY  →</div>
+      </div></div>
+     </div>
+     <div id="in-vig2"></div>
     </div>
     <div id="in-lbl" class="lbl">Living intelligence · research, foresight, AI</div>
     {chapter("in", "03", "Intelligence")}
@@ -517,7 +543,9 @@ def intel():
       // into the data: the capability helix
       tl.to("#in-plate", {{ scale: 3.2, duration: 0.9, ease: "power3.in", transformOrigin: "{cw[0]:.1f}px {cw[1]:.1f}px" }}, 8.2);
       tl.to(["#in-lbl", "#in-chap"], {{ opacity: 0, duration: 0.3 }}, 8.2);
+      H.map("in-wall2", 2000, 840, {json.dumps(shapes("obs_wall2")["wall"])});
       tl.fromTo("#in-hud", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out" }}, 8.75);
+      tl.fromTo("#in-hud-plate", {{ scale: 1.0 }}, {{ scale: 1.08, duration: 7.2, ease: "power1.inOut", transformOrigin: "960px 470px" }}, 8.75);
       // helix: two strands with 27 rungs, turned by a tweened phase
       const NS = "http://www.w3.org/2000/svg", G = document.getElementById("in-hx"), N = 27, W = 1400, CY = 260, A = 170;
       const s1 = document.createElementNS(NS, "path"), s2 = document.createElementNS(NS, "path");
@@ -563,7 +591,7 @@ def intel():
       tl.fromTo("#in-cap1 em", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 10.9);
       tl.fromTo("#in-stamp", {{ opacity: 0, scale: 1.3 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }}, 13.2);
       tl.fromTo("#in-sent", {{ opacity: 0, x: -30 }}, {{ opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }}, 13.5);
-      tl.to("#in-hud", {{ opacity: 0, x: -200, duration: 0.45, ease: "power3.in" }}, 15.5);
+      tl.to("#in-hud", {{ opacity: 0, duration: 0.45, ease: "power2.in" }}, 15.5);
 """
     write_scene("intel", css, html, js)
 
@@ -673,36 +701,38 @@ MATCH_CSS = """
     #mt-scrim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
       background: linear-gradient(90deg, rgba(4, 10, 12, 0.75) 0%, rgba(4, 10, 12, 0.25) 42%, rgba(4, 10, 12, 0) 60%),
                   linear-gradient(0deg, rgba(4, 10, 12, 0.55) 0%, rgba(4, 10, 12, 0) 35%); }
-    #mt-card { left: 200px; top: 620px; width: 760px; padding: 34px 40px; }
-    #mt-card .t { font-size: 52px; font-weight: 500; }
+    #mt-card { left: 200px; top: 640px; width: 760px; }
+    #mt-card .t { font-size: 60px; font-weight: 400; }
     #mt-card .a { font-family: "Plex Arabic", sans-serif; font-size: 40px; font-weight: 600; color: var(--hud); direction: rtl; text-align: left; }
     #mt-card .d { font-size: 30px; font-weight: 300; line-height: 1.35; margin-top: 12px; color: rgba(234, 247, 244, 0.86); }
     #mt-lbl { left: 200px; top: 96px; }
     #mt-p2 { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
-    #mt-p2 img.bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    #mt-consent { left: 560px; top: 340px; width: 800px; padding: 44px 50px; }
-    #mt-consent .q { font-size: 38px; font-weight: 400; line-height: 1.3; }
-    #mt-consent .btns { display: flex; gap: 24px; margin-top: 34px; justify-content: flex-end; }
-    #mt-consent .b { font-size: 30px; padding: 14px 34px; border: 1px solid var(--hud-line); color: #eaf7f4; }
-    #mt-consent .b.ok { background: var(--hud); color: #04201d; border-color: var(--hud); font-weight: 500; }
-    #mt-cursor { position: absolute; left: 0; top: 0; width: 46px; height: 46px; opacity: 0; }
-    #mt-prof-h { left: 200px; top: 150px; font-size: 52px; }
-    #mt-prof-s { left: 200px; top: 222px; }
-    .pchip { left: 200px; }
-    #mt-hx { position: absolute; left: 860px; top: 250px; }
+    #mt-p2-vig { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.5) 100%), linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 20%); }
+    #mt-p2-lbl { left: 200px; top: 96px; }
+    #mw-consent { position: absolute; left: 0; top: 0; width: 2000px; height: 840px; }
+    #mw-consent .k { position: absolute; left: 0; width: 2000px; top: 170px; text-align: center; font-family: "Plex Mono", monospace; font-size: 34px; letter-spacing: 0.24em; color: var(--hud-gold); }
+    #mw-consent .q { position: absolute; left: 260px; width: 1480px; top: 250px; text-align: center; font-size: 66px; font-weight: 300; line-height: 1.25; }
+    #mw-consent .btns { position: absolute; left: 0; width: 2000px; top: 560px; display: flex; gap: 40px; justify-content: center; }
+    #mw-consent .b { font-size: 44px; padding: 20px 64px; border: 2px solid var(--hud-line); color: #eaf7f4; }
+    #mw-consent .b.ok { background: var(--hud); color: #04201d; border-color: var(--hud); font-weight: 500; }
+    #mw-tap { position: absolute; left: 1080px; top: 560px; width: 140px; height: 140px; margin: -30px 0 0 -10px; border-radius: 50%; border: 4px solid #fff6e0; opacity: 0; }
+    #mw-match { position: absolute; left: 0; top: 0; width: 2000px; height: 840px; opacity: 0; }
+    .mw-row { position: absolute; left: 70px; font-size: 38px; font-weight: 400; display: flex; align-items: center; gap: 20px; opacity: 0; white-space: nowrap; }
+    .mw-row i { width: 14px; height: 14px; background: var(--hud); display: block; }
+    #mt-hx { position: absolute; left: 760px; top: 150px; }
     #mt-hx line { stroke-width: 6; stroke-linecap: round; }
     #mt-hx .st { fill: none; stroke-width: 4; }
-    .mt-col { position: absolute; font-size: 30px; line-height: 1.6; color: #eaf7f4; opacity: 0; }
-    .mt-col h4 { font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500; letter-spacing: 0.2em; color: var(--hud); margin-bottom: 6px; }
+    .mt-col { position: absolute; font-size: 38px; line-height: 1.5; color: #eaf7f4; opacity: 0; }
+    .mt-col h4 { font-family: "Plex Mono", monospace; font-size: 30px; font-weight: 500; letter-spacing: 0.2em; color: var(--hud); margin-bottom: 8px; }
     .mt-col.g h4 { color: var(--hud-gold); }
-    #mt-st { left: 860px; top: 600px; } #mt-gp { left: 1230px; top: 600px; }
-    #mt-fit { position: absolute; left: 1550px; top: 600px; width: 200px; height: 200px; opacity: 0; }
+    #mt-st { left: 780px; top: 520px; } #mt-gp { left: 1200px; top: 520px; }
+    #mt-fit { position: absolute; left: 1620px; top: 520px; width: 260px; height: 260px; opacity: 0; }
     #mt-fit svg { position: absolute; left: 0; top: 0; }
-    #mt-fit .v { position: absolute; left: 0; top: 62px; width: 200px; text-align: center; font-size: 62px; font-weight: 300; color: #eaf7f4; }
-    #mt-fit .l { position: absolute; left: -70px; top: 214px; width: 340px; text-align: center; }
-    #mt-hxl { left: 860px; top: 190px; }
+    #mt-fit .v { position: absolute; left: 0; top: 80px; width: 260px; text-align: center; font-size: 80px; font-weight: 300; color: #eaf7f4; }
+    #mt-fit .l { position: absolute; left: -60px; top: -60px; width: 380px; text-align: center; font-size: 30px; }
     #mt-out { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #071a1b; opacity: 0; }
-""" + CHAPTER_CSS
+""" + TY_CSS + WALL_CSS + CHAPTER_CSS
 
 CURSOR = ('<svg id="mt-cursor" viewBox="0 0 46 46" width="46" height="46"><path d="M6 4 L6 38 L15 29 L21 43 L28 40 L22 26 L35 26 Z" '
           'fill="#ffffff" stroke="#0b1516" stroke-width="2.5" stroke-linejoin="round" /></svg>')
@@ -720,7 +750,7 @@ def match(path):
     fit = 78 if a else 81
     profile = ["BSc Environmental Science", "Interest: sustainability", "Interest: technology", "Interest: community wellbeing",
                "Volunteer: community programmes", "Internship: smart-city team"]
-    chips = "".join(f'<div class="chip2 pchip" id="mt-pc{i}" style="top:{320 + i * 92}px"><i></i>{p}</div>' for i, p in enumerate(profile))
+    chips = "".join(f'<div class="mw-row" id="mt-pc{i}" style="top:{170 + i * 92}px"><i></i>{p}</div>' for i, p in enumerate(profile))
     css = MATCH_CSS
     if a:
         tools = [("Shade canopies", 1060, 560), ("Cool roofs", 1440, 680), ("Insulation", 1120, 820)]
@@ -728,7 +758,8 @@ def match(path):
     #mt-therm { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     #mt-therm img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0.88; }
     #mt-scan { position: absolute; left: 0; top: 0; width: 6px; height: 1080px; background: #fff6e0; box-shadow: 0 0 30px 10px rgba(255, 220, 160, 0.7); }
-    #mt-legend { left: 1180px; top: 170px; width: 540px; padding: 22px 26px; }
+    #mt-legend { left: 1180px; top: 170px; width: 540px; }
+    #mt-legend::before { display: none; }
     #mt-legend .bar { height: 14px; margin: 14px 0 8px; background: linear-gradient(90deg, #1c3f6e, #2f8f9d, #e2c35a, #e2703a, #b8261f); }
     #mt-legend .ends { display: flex; justify-content: space-between; font-size: 28px; color: rgba(234, 247, 244, 0.8); }
     #mt-legend .h { font-size: 28px; font-weight: 500; }
@@ -745,7 +776,7 @@ def match(path):
         <div id="mt-scan"></div>
       </div>
       <div id="mt-scrim"></div>
-      <div id="mt-legend" class="holo">{corners()}<div class="h">Surface temperature</div><div class="bar"></div><div class="ends"><span>Cool</span><span>Hot</span></div><div class="tag-illus" style="position:static;margin-top:10px">Illustrative</div></div>
+      <div id="mt-legend" class="ty"><div class="h">Surface temperature</div><div class="bar"></div><div class="ends"><span>Cool</span><span>Hot</span></div><div class="tag-illus" style="position:static;margin-top:10px">Illustrative</div></div>
       <div id="mt-peak">54°C<small>PEAK · ILLUSTRATIVE</small></div>
       {"".join(f'<div class="tool" id="mt-tool{i}" style="left:{x}px;top:{y}px"><div class="dot"></div><div class="lab">{t}</div></div>' for i, (t, x, y) in enumerate(tools))}
 """
@@ -764,7 +795,8 @@ def match(path):
     else:
         tab = shapes("home")["tablet"]
         css += """
-    #mt-card { left: 1200px; top: 170px; width: 520px; }
+    #mt-card { left: 1340px; top: 170px; width: 400px; }
+    #mt-card .t { font-size: 52px; }
     #mt-scrim { background: linear-gradient(270deg, rgba(4, 10, 12, 0.7) 0%, rgba(4, 10, 12, 0.2) 34%, rgba(4, 10, 12, 0) 50%),
       linear-gradient(180deg, rgba(4, 10, 12, 0.5) 0%, rgba(4, 10, 12, 0) 24%); }
     #mt-tab { width: 886px; height: 600px; }
@@ -783,8 +815,9 @@ def match(path):
     #ui-voice .done { position: absolute; left: 0; width: 886px; top: 430px; font-size: 44px; font-weight: 500; opacity: 0; }
     #ui-voice .wave { position: absolute; left: 293px; top: 314px; display: flex; gap: 8px; align-items: center; height: 30px; }
     #ui-voice .wave i { display: block; width: 8px; height: 12px; background: var(--hud); }
-    #mt-tools { position: absolute; left: 1330px; top: 640px; }
-    #mt-tools .chip2 { position: relative; margin-bottom: 16px; opacity: 0; }
+    #mt-tools { position: absolute; left: 1340px; top: 600px; }
+    #mt-tools .tl { position: relative; margin-bottom: 18px; opacity: 0; font-size: 32px; color: #f4fbf9; padding-left: 18px; border-left: 3px solid var(--hud);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6); }
 """
         labels = ["Full name", "Emirates ID", "Date of birth", "Card number", "Mobile", "Email", "Emirate", "Area",
                   "Nationality", "Policy number", "Expiry date", "Preferred clinic"]
@@ -801,7 +834,7 @@ def match(path):
         </div></div>
       </div>
       <div id="mt-scrim"></div>
-      <div id="mt-tools"><div class="chip2" id="mt-tl0"><i></i>Large text</div><div class="chip2" id="mt-tl1"><i></i>Voice control</div><div class="chip2" id="mt-tl2"><i></i>Simple steps</div></div>
+      <div id="mt-tools"><div class="tl" id="mt-tl0">Large text</div><div class="tl" id="mt-tl1">Voice control</div><div class="tl" id="mt-tl2">Simple steps</div></div>
 """
         p1js = f"""
       H.map("mt-tab", 886, 600, {json.dumps(tab)});
@@ -826,18 +859,19 @@ def match(path):
     html = f"""
     <div id="mt-p1">
 {p1}
-      <div id="mt-card" class="holo">{corners()}<div class="t">{name}</div><div class="a">{ar}</div><div class="d">{desc}</div></div>
+      <div id="mt-card" class="ty"><div class="t">{name}</div><div class="a">{ar}</div><div class="d">{desc}</div></div>
       <div id="mt-lbl" class="lbl">{p1_note}</div>
     </div>
     <div id="mt-p2">
-      <img class="bg" src="assets/plates/gallery-soft.jpg" alt="" />
-      <div id="mt-consent" class="holo">{corners()}<div class="q">Share my qualifications, experience and interests with the 2050 Institute?</div>
-        <div class="btns"><div class="b">Not now</div><div class="b ok" id="mt-allow">Allow</div></div></div>
-      <div id="mt-prof-h" class="cine">{words("Your <b>capability profile</b>")}</div>
-      <div id="mt-prof-s" class="lbl">Shared with consent</div>
+      <div id="mt-p2-plate" class="plate">
+        <img class="bg" src="assets/plates/obs-wall.jpg" alt="" />
+        <div id="mt-wall" class="map wall" data-layout-ignore><div class="wall-in">
+          <div id="mw-consent"><div class="k">PERMISSION REQUEST</div>
+            <div class="q">Share my qualifications, experience and interests with the 2050 Institute?</div>
+            <div class="btns"><div class="b">Not now</div><div class="b ok" id="mt-allow">Allow</div></div><div id="mw-tap"></div></div>
+          <div id="mw-match"><div class="hd">CAPABILITY PROFILE · SHARED WITH CONSENT</div><div class="hda">ملف القدرات</div>
       {chips}
-      <div id="mt-hxl" class="lbl">Capability match</div>
-      <svg id="mt-hx" width="720" height="280" viewBox="0 0 720 280">
+      <svg id="mt-hx" width="820" height="320" viewBox="0 0 720 280">
         <path id="mt-hs1" class="st" stroke="#8fe8d8" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"
           d="M20 40 C 130 40, 130 240, 240 240 S 350 40, 460 40 S 570 240, 680 240" />
         <path id="mt-hs2" class="st" stroke="#e6c58c" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"
@@ -846,10 +880,14 @@ def match(path):
       </svg>
       <div id="mt-st" class="mt-col"><h4>STRENGTHS</h4>{"<br>".join(strengths)}</div>
       <div id="mt-gp" class="mt-col g"><h4>TO DEVELOP</h4>{"<br>".join(gaps)}</div>
-      <div id="mt-fit"><svg width="200" height="200" viewBox="0 0 260 260"><circle cx="130" cy="130" r="112" fill="none" stroke="rgba(143,232,216,0.2)" stroke-width="12" />
+      <div id="mt-fit"><svg width="260" height="260" viewBox="0 0 260 260"><circle cx="130" cy="130" r="112" fill="none" stroke="rgba(143,232,216,0.2)" stroke-width="12" />
         <circle id="mt-arc" cx="130" cy="130" r="112" fill="none" stroke="#8fe8d8" stroke-width="12" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 130 130)" /></svg>
-        <div class="v" id="mt-fv">0%</div><div class="l tag-illus" style="position:absolute">Illustrative score</div></div>
-      {CURSOR}
+        <div class="v" id="mt-fv">0%</div><div class="l tag-illus" style="position:absolute">Illustrative fit</div></div>
+          </div>
+        </div></div>
+      </div>
+      <div id="mt-p2-vig"></div>
+      <div id="mt-p2-lbl" class="lbl">Future Jobs Observatory · your match</div>
     </div>
     {chapter("mt", "05", "Discover")}
     <div id="mt-in"></div>
@@ -864,16 +902,17 @@ def match(path):
       tl.fromTo("#mt-card", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }}, 1.0);
       // phase 2: consent, profile, match
       tl.to("#mt-p1", {{ opacity: 0, duration: 0.5, ease: "power2.in" }}, 6.6);
+      H.map("mt-wall", 2000, 840, {json.dumps(shapes("obs_wall")["wall"])});
       tl.fromTo("#mt-p2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out" }}, 6.7);
-      tl.fromTo("#mt-consent", {{ opacity: 0, scale: 0.94 }}, {{ opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }}, 6.9);
-      tl.fromTo("#mt-cursor", {{ opacity: 0, x: 1500, y: 980 }}, {{ opacity: 1, x: 1250, y: 640, duration: 1.1, ease: "power3.out" }}, 8.0);
-      tl.to("#mt-cursor", {{ scale: 0.85, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: "6px 4px" }}, 9.35);
+      tl.fromTo("#mt-p2-plate", {{ scale: 1.0 }}, {{ scale: 1.1, duration: 8.3, ease: "power1.inOut", transformOrigin: "1100px 500px" }}, 6.7);
+      tl.fromTo("#mt-p2-lbl", {{ opacity: 0, x: -20 }}, {{ opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }}, 7.0);
+      tl.fromTo("#mw-consent", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out" }}, 7.0);
+      tl.fromTo("#mw-tap", {{ opacity: 0.9, scale: 0.5 }}, {{ opacity: 0, scale: 1.6, duration: 0.6, ease: "power2.out" }}, 9.35);
       tl.to("#mt-allow", {{ backgroundColor: "#e6c58c", borderColor: "#e6c58c", duration: 0.15 }}, 9.4);
-      tl.to(["#mt-consent", "#mt-cursor"], {{ opacity: 0, scale: 0.96, duration: 0.35, ease: "power2.in" }}, 9.75);
-      H.words(tl, "#mt-prof-h", 10.0);
-      tl.fromTo("#mt-prof-s", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, 10.2);
+      tl.to("#mw-consent", {{ opacity: 0, duration: 0.35, ease: "power2.in" }}, 9.8);
+      tl.fromTo("#mw-match", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 10.0);
+      H.decipher(tl, "#mw-match .hd", 10.0, 0.8);
       for (let i = 0; i < 6; i++) tl.fromTo("#mt-pc" + i, {{ opacity: 0, x: -30 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }}, 10.3 + i * 0.12);
-      tl.fromTo("#mt-hxl", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, 11.2);
       H.draw(tl, ["#mt-hs1", "#mt-hs2"], 11.2, 1.0);
       tl.fromTo([{hide_rungs}], {{ opacity: 0, scaleY: 0 }}, {{ opacity: 1, scaleY: 1, duration: 0.3, stagger: 0.05, ease: "power2.out", svgOrigin: "0 140" }}, 11.5);
       tl.fromTo("#mt-st", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.4 }}, 12.4);
@@ -902,85 +941,102 @@ def kit():
         {"id": "m5", "type": "string", "label": "Module 5 (experience)", "default": "Supervised municipal retrofit project"},
         {"id": "partner4", "type": "string", "label": "Fourth partner tile", "default": "Sector specialists"},
     ]
+    sh = shapes("kit_screen")
+    q = sh["s4"]
+    cx, cy = (q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2
     kinds = ["Knowledge", "Learning", "Credential", "Training", "Experience"]
     rows = ""
     for i in range(5):
         n = i + 1
         new = ""
         if n in (2, 4):
-            new = f'<div class="n" data-var-text="m{n}new">{variables[3 if n == 2 else 6]["default"]}</div><div class="upd" id="kt-u{n}">UPDATED</div>'
-        rows += (f'<div class="mod" id="kt-m{n}" style="top:{150 + i * 118}px"><div class="no">0{n}</div><div class="k">{kinds[i]}</div>'
+            new = f'<div class="n" data-var-text="m{n}new">{variables[3 if n == 2 else 6]["default"]}</div>'
+        upd = f'<div class="upd" id="kt-u{n}">UPDATED</div>' if n in (2, 4) else ""
+        rows += (f'<div class="mod" id="kt-m{n}" style="top:{186 + i * 112}px"><div class="no">0{n} · {kinds[i].upper()}</div>{upd}'
                  f'<div class="tx"><div class="o" data-var-text="m{n}">{variables[[1, 2, 4, 5, 7][i]]["default"]}</div>{new}</div></div>')
-    partners = ["Dubai Future Academy", "Emirates Skills", "FAHR"]
-    ptiles = "".join(f'<div class="pt" id="kt-p{i}">{p}</div>' for i, p in enumerate(partners))
-    ptiles += '<div class="pt" id="kt-p3" data-var-text="partner4">Sector specialists</div>'
+    ambient = roles()[5]
     css = """
     #root { position: absolute; inset: 0; overflow: hidden; background: #071a1b; }
-    #kt-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    #kt-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    #kt-h { left: 200px; top: 120px; font-size: 56px; }
-    #kt-case { left: 200px; top: 230px; width: 1100px; height: 780px; overflow: hidden; }
-    #kt-case .hdr { position: absolute; left: 40px; top: 36px; font-family: "Plex Mono", monospace; font-size: 28px; letter-spacing: 0.2em; color: var(--hud); }
-    .mod { position: absolute; left: 40px; width: 1020px; height: 100px; display: flex; align-items: center; gap: 24px; padding: 0 24px;
-      background: rgba(143, 232, 216, 0.06); border-left: 4px solid var(--hud); opacity: 0; }
-    .mod .no { font-family: "Plex Mono", monospace; font-size: 26px; color: var(--hud-gold); width: 40px; }
-    .mod .k { font-family: "Plex Mono", monospace; font-size: 26px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hud); width: 190px; }
-    .mod .tx { position: relative; flex: 1; height: 100px; overflow: hidden; }
-    .mod .o, .mod .n { position: absolute; left: 0; top: 0; height: 100px; display: flex; align-items: center; font-size: 28px; color: #eef9f6; white-space: nowrap; }
+    #kt-plate { transform-origin: 0 0; }
+    #kt-scrim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: linear-gradient(90deg, rgba(10, 8, 4, 0.72) 0%, rgba(10, 8, 4, 0.45) 30%, rgba(10, 8, 4, 0) 46%),
+                  linear-gradient(180deg, rgba(10, 8, 4, 0.4) 0%, rgba(10, 8, 4, 0) 22%); }
+    #kt-in { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #071a1b; }
+    #kt-out { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #071a1b; opacity: 0; }
+    #kt-scr { width: 460px; height: 800px; }
+    #kt-scr-in { position: absolute; left: 0; top: 0; width: 460px; height: 800px; color: #effaf7; overflow: hidden;
+      background: radial-gradient(120% 80% at 30% 15%, #1d4a48 0%, #0c2425 55%, #061415 100%); }
+    #kt-scr-in .k { position: absolute; left: 30px; top: 34px; font-family: "Plex Mono", monospace; font-size: 22px; letter-spacing: 0.2em; color: var(--hud-gold); }
+    #kt-scr-in .p { position: absolute; left: 30px; top: 74px; width: 400px; font-size: 40px; font-weight: 500; line-height: 1.1; }
+    .mod { position: absolute; left: 30px; width: 400px; height: 100px; border-top: 1px solid rgba(143, 232, 216, 0.35); padding-top: 10px; opacity: 0; }
+    .mod .no { font-family: "Plex Mono", monospace; font-size: 18px; letter-spacing: 0.14em; color: var(--hud); }
+    .mod .tx { position: relative; height: 70px; margin-top: 6px; overflow: hidden; }
+    .mod .o, .mod .n { position: absolute; left: 0; top: 0; width: 400px; font-size: 26px; line-height: 1.2; color: #eef9f6; }
     .mod .n { opacity: 0; color: #fff3da; }
-    .mod .upd { position: absolute; right: 0; top: 34px; font-family: "Plex Mono", monospace; font-size: 24px; letter-spacing: 0.16em; padding: 4px 10px;
+    .mod .upd { position: absolute; right: 0; top: 10px; font-family: "Plex Mono", monospace; font-size: 16px; letter-spacing: 0.14em; padding: 2px 8px;
       background: var(--hud-gold); color: #1a1406; opacity: 0; }
-    #kt-cover { position: absolute; left: 0; top: 0; width: 1100px; height: 780px; transform-origin: 50% 0; visibility: hidden;
-      background: linear-gradient(160deg, #123a3a, #071c1d); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
-    #kt-cover .t { font-size: 48px; font-weight: 300; color: #eef9f6; }
-    #kt-cover .s { font-family: "Plex Mono", monospace; font-size: 28px; letter-spacing: 0.2em; color: var(--hud-gold); }
-    #kt-ev { position: absolute; left: 1380px; top: 800px; width: 340px; line-height: 1.4; font-family: "Plex Mono", monospace; font-size: 26px; letter-spacing: 0.06em; color: var(--hud-gold); opacity: 0; }
-    #kt-ph { left: 1380px; top: 230px; width: 340px; white-space: normal; font-size: 34px; font-weight: 500; color: #eef9f6; opacity: 0; }
-    #kt-pn { left: 1380px; top: 320px; width: 340px; white-space: normal; line-height: 1.3; opacity: 0; }
-    .pt { position: absolute; left: 1380px; width: 340px; height: 84px; display: flex; align-items: center; padding: 0 20px; font-size: 28px; white-space: nowrap; color: #eef9f6;
-      border: 1px solid var(--hud-line); background: rgba(7, 24, 26, 0.7); opacity: 0; }
-    #kt-p0 { top: 400px; } #kt-p1 { top: 494px; } #kt-p2 { top: 588px; } #kt-p3 { top: 682px; }
-    #kt-cover { transform: scaleY(0); }
-""" + CHAPTER_CSS
-    css = css.replace("    #kt-cover { transform: scaleY(0); }\n", "")
+    #kt-ready { position: absolute; left: 0; top: 0; width: 460px; height: 800px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; background: linear-gradient(160deg, #164443, #071c1d); visibility: hidden; }
+    #kt-ready .t { font-size: 44px; font-weight: 300; text-align: center; line-height: 1.2; }
+    #kt-ready .s { font-family: "Plex Mono", monospace; font-size: 20px; letter-spacing: 0.2em; color: var(--hud-gold); }
+    #kt-h { left: 200px; top: 150px; font-size: 56px; }
+    #kt-path { left: 200px; top: 226px; font-size: 40px; color: var(--hud-gold); font-weight: 400; }
+    #kt-pl { left: 200px; top: 420px; }
+    .kt-pn { position: absolute; left: 200px; font-size: 38px; font-weight: 300; color: #fbf6ec; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); opacity: 0; white-space: nowrap; }
+    #kt-tbc { left: 200px; top: 720px; }
+    #kt-ev { left: 200px; top: 820px; font-size: 46px; width: 640px; }
+""" + SCREEN_CSS + CHAPTER_CSS
+    pn = ["Dubai Future Academy", "Emirates Skills", "FAHR"]
+    pn_html = "".join(f'<div class="kt-pn" id="kt-p{i}" style="top:{480 + i * 56}px">{t}</div>' for i, t in enumerate(pn))
+    pn_html += '<div class="kt-pn" id="kt-p3" style="top:648px" data-var-text="partner4">Sector specialists</div>'
     html = f"""
-    <img id="kt-bg" src="assets/plates/gallery-soft.jpg" alt="" />
-    <div id="kt-all">
-      <div id="kt-h" class="cine">{words("Your <b>Future Career Kit</b> ·")} <span class="w" data-var-text="path">Climate Retrofitter</span></div>
-      <div id="kt-case" class="holo">{corners()}<div class="hdr">PERSONALISED PATHWAY · 5 MODULES</div>{rows}
-        <div id="kt-cover"><div class="t">Kit ready · your pathway starts here</div><div class="s">FUTURE CAREER KIT</div></div></div>
-      <div id="kt-ph" class="cine" style="font-size:34px">Proposed learning partners</div>
-      <div id="kt-pn" class="tag-illus">To be confirmed with each partner</div>
-      {ptiles}
-      <div id="kt-ev">AS THE PROFESSION EVOLVES, SO DOES YOUR PATHWAY</div>
+    <div id="kt-plate" class="plate">
+      <img class="bg" src="assets/plates/kit-screen.jpg" alt="" />
+      <div id="kt-scr" class="map" data-layout-ignore><div id="kt-scr-in">
+        <div class="k">FUTURE CAREER KIT</div><div class="p" data-var-text="path">Climate Retrofitter</div>
+        {rows}
+        <div id="kt-ready"><div class="t">Kit ready.<br>Your pathway<br>starts here.</div><div class="s">FUTURE CAREER KIT</div></div>
+      </div></div>
     </div>
+    <div id="kt-scrim"></div>
+    <div id="kt-h" class="cine">{words("Your <b>Future Career Kit</b>")}</div>
+    <div id="kt-path" class="cine" data-var-text="path">Climate Retrofitter</div>
+    <div id="kt-pl" class="lbl">Proposed learning partners</div>
+    {pn_html}
+    <div id="kt-tbc" class="tag-illus">To be confirmed with each partner</div>
+    <div id="kt-ev" class="cine">{words("As the profession evolves,")}<br>{words("<b>so does your pathway.</b>")}</div>
     {chapter("kt", "06", "Career Kit")}
+    <div id="kt-in"></div>
+    <div id="kt-out"></div>
 """
-    js = """
-      tl.fromTo("#kt-bg", { scale: 1.08 }, { scale: 1, duration: 18, ease: "none" }, 0);
-      tl.fromTo("#kt-bg", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0);
-""" + chapter_js("kt", 0.6, 17.3) + """
+    js = f"""
+      H.map("kt-scr", 460, 800, {json.dumps(q)});
+      tl.fromTo("#kt-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.8, ease: "power2.out" }}, 0);
+      tl.fromTo("#kt-plate", {{ scale: 1.0, x: 110 }}, {{ scale: 1.36, x: 0, duration: 17.2, ease: "power1.inOut", transformOrigin: "0px {cy:.1f}px" }}, 0);
+{chapter_js("kt", 0.6, 17.0)}
       H.words(tl, "#kt-h", 0.9);
-      tl.fromTo("#kt-case", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 2.2);
-      [3.2, 4.2, 5.0, 6.0, 7.2].forEach((t, i) => {
-        tl.fromTo("#kt-m" + (i + 1), { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, t);
-      });
-      tl.fromTo(["#kt-ph", "#kt-pn"], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 7.7);
-      tl.fromTo(".pt", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.12, ease: "expo.out" }, 7.9);
-      function update(n, t) {
-        tl.to("#kt-m" + n + " .o", { y: -60, opacity: 0, duration: 0.3, ease: "power3.in" }, t);
-        tl.set("#kt-m" + n + " .o", { visibility: "hidden" }, t + 0.31);
-        tl.fromTo("#kt-m" + n + " .n", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, t + 0.22);
-        tl.fromTo("#kt-u" + n, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, t + 0.3);
-        tl.fromTo("#kt-m" + n, { borderLeftColor: "#e6c58c", backgroundColor: "rgba(230,197,140,0.22)" },
-          { borderLeftColor: "#8fe8d8", backgroundColor: "rgba(143,232,216,0.06)", duration: 1.4, ease: "power2.out" }, t + 0.25);
-      }
-      tl.fromTo("#kt-ev", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 9.3);
+      tl.fromTo("#kt-path", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, 1.6);
+      [3.2, 4.2, 5.0, 6.0, 7.2].forEach((t, i) => {{
+        tl.fromTo("#kt-m" + (i + 1), {{ opacity: 0, x: -24 }}, {{ opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }}, t);
+      }});
+      tl.fromTo("#kt-pl", {{ opacity: 0, x: -20 }}, {{ opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }}, 7.7);
+      tl.fromTo(".kt-pn", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.5, stagger: 0.14, ease: "power3.out" }}, 7.9);
+      tl.fromTo("#kt-tbc", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, 8.6);
+      H.words(tl, "#kt-ev", 9.3);
+      function update(n, t) {{
+        tl.to("#kt-m" + n + " .o", {{ y: -40, opacity: 0, duration: 0.3, ease: "power3.in" }}, t);
+        tl.set("#kt-m" + n + " .o", {{ visibility: "hidden" }}, t + 0.31);
+        tl.fromTo("#kt-m" + n + " .n", {{ y: 40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }}, t + 0.22);
+        tl.fromTo("#kt-u" + n, {{ opacity: 0, scale: 1.3 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }}, t + 0.3);
+        tl.fromTo("#kt-m" + n, {{ backgroundColor: "rgba(230,197,140,0.28)" }}, {{ backgroundColor: "rgba(230,197,140,0)", duration: 1.4, ease: "power2.out" }}, t + 0.25);
+      }}
       update(2, 9.6);
       update(4, 11.4);
-      tl.fromTo("#kt-cover", { scaleY: 0, visibility: "visible" }, { scaleY: 1, visibility: "visible", duration: 0.7, ease: "power3.inOut" }, 13.9);
-      tl.to(".pt", { borderColor: "#e6c58c", duration: 0.3, stagger: 0.15, ease: "power2.out" }, 15.6);
-      tl.to("#kt-all", { opacity: 0, scale: 0.96, duration: 0.5, ease: "power3.in", transformOrigin: "960px 540px" }, 17.4);
+      tl.to(["#kt-h", "#kt-path", "#kt-ev"], {{ opacity: 0, duration: 0.4, ease: "power2.in" }}, 13.5);
+      tl.fromTo("#kt-ready", {{ clipPath: "inset(0 0 100% 0)", visibility: "visible" }}, {{ clipPath: "inset(0 0 0% 0)", visibility: "visible", duration: 0.7, ease: "power3.inOut" }}, 13.9);
+      tl.to(["#kt-pl", ".kt-pn", "#kt-tbc"], {{ opacity: 0, duration: 0.4, ease: "power2.in" }}, 16.6);
+      tl.to("#kt-plate", {{ scale: 1.5, duration: 0.8, ease: "power2.in" }}, 17.2);
+      tl.fromTo("#kt-out", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.in" }}, 17.45);
 """
     write_scene("kit", css, html, js, variables)
 
@@ -1033,7 +1089,8 @@ def become(path):
     #bc-after { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     #bc-tafter { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
     #bc-scan { position: absolute; left: 0; top: 0; width: 6px; height: 1080px; background: #fff6e0; box-shadow: 0 0 30px 10px rgba(255, 220, 160, 0.7); }
-    #bc-temp { left: 1260px; top: 170px; width: 460px; padding: 26px 32px; opacity: 0; }
+    #bc-temp { left: 1230px; top: 150px; width: 520px; padding: 30px; opacity: 0;
+      background: radial-gradient(ellipse at 40% 55%, rgba(4, 10, 12, 0.62) 0%, rgba(4, 10, 12, 0.3) 55%, rgba(4, 10, 12, 0) 75%); }
     #bc-temp .v { font-size: 92px; font-weight: 300; color: #f1fbf8; }
     #bc-temp .l { font-family: "Plex Mono", monospace; font-size: 28px; letter-spacing: 0.18em; color: var(--hud); }
     .gain { position: absolute; display: flex; align-items: center; gap: 12px; opacity: 0; }
@@ -1048,7 +1105,7 @@ def become(path):
           <div id="bc-scan"></div>
         </div>
         <div id="bc-scrim"></div>
-        <div id="bc-temp" class="holo">""" + corners() + """<div class="l">PEAK SURFACE TEMPERATURE</div><div class="v" id="bc-tv">54°C</div><div class="tag-illus" style="position:static">Illustrative</div></div>
+        <div id="bc-temp" class="ty"><div class="l">PEAK SURFACE TEMPERATURE</div><div class="v" id="bc-tv">54°C</div><div class="tag-illus" style="position:static">Illustrative</div></div>
         <div class="gain" id="bc-g0" style="left:1160px;top:520px"><div class="dot"></div><div class="lab">Cool roofs</div></div>
         <div class="gain" id="bc-g1" style="left:1420px;top:700px"><div class="dot"></div><div class="lab">Shade &amp; street trees</div></div>
         <div class="gain" id="bc-g2" style="left:980px;top:380px"><div class="dot"></div><div class="lab">Rooftop solar</div></div>
@@ -1150,17 +1207,82 @@ def become(path):
       H.words(tl, "#bc-title", 10.6);
       tl.fromTo("#bc-cap", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, 12.2);
 """
+    # three moments of the pathway, each a real place in the story with one line of type
+    years = ["2027 · Learn", "2028 · Practise", "2030 · Demonstrate"]
+    wall_css = WALL_CSS + """
+    .vg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; overflow: hidden; }
+    .vg .plate { transform-origin: 0 0; }
+    .vg .sc { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: linear-gradient(0deg, rgba(4, 10, 12, 0.7) 0%, rgba(4, 10, 12, 0) 40%), linear-gradient(180deg, rgba(4, 10, 12, 0.45) 0%, rgba(4, 10, 12, 0) 20%); }
+    .vg .lab { position: absolute; left: 200px; top: 880px; font-size: 56px; font-weight: 300; color: #f1fbf8; text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55); white-space: nowrap; }
+    .vg .lab b { font-weight: 500; color: var(--hud-gold); }
+    .vg .yr { left: 200px; top: 96px; }
+    .rt { position: absolute; border: 3px solid #fff6e0; box-shadow: 0 0 18px rgba(255, 246, 224, 0.6); }
+    .rt-tag { position: absolute; font-family: "Plex Mono", monospace; font-size: 28px; letter-spacing: 0.14em; color: #fff6e0; white-space: nowrap;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
+    .mw { position: absolute; left: 70px; top: 150px; width: 820px; }
+    .mw .t { font-size: 76px; font-weight: 300; line-height: 1.1; }
+    .mw .d { font-size: 40px; color: rgba(232, 250, 246, 0.75); margin-top: 20px; }
+    .mw .bar { height: 10px; background: rgba(143, 232, 216, 0.2); margin-top: 50px; width: 700px; }
+    .mw .bar i { display: block; height: 10px; background: var(--hud); transform-origin: 0 0; }
+    .mw .ok { font-family: "Plex Mono", monospace; font-size: 44px; letter-spacing: 0.16em; color: var(--hud-gold); margin-top: 50px; }
+    #bc-year { position: absolute; left: 0; top: 380px; width: 1920px; text-align: center; font-family: "Plex", sans-serif; font-size: 240px; font-weight: 200;
+      color: #f6f1e6; letter-spacing: 0.02em; text-shadow: 0 0 60px rgba(0, 0, 0, 0.75), 0 4px 30px rgba(0, 0, 0, 0.6); opacity: 0; }
+    #bc-year small { display: block; font-family: "Plex Mono", monospace; font-size: 28px; letter-spacing: 0.3em; color: var(--hud-gold); margin-top: 0; }
+"""
+    css_extra = wall_css
+    obsw, obsw2, kq = shapes("obs_wall")["wall"], shapes("obs_wall2")["wall"], shapes("kit_screen")["s4"]
+    tab = shapes("home")["tablet"]
+
+    def wall_div(vid, inner):
+        return f'<div id="{vid}-w" class="map wall" data-layout-ignore><div class="wall-in">{inner}</div></div>'
+
+    if a:
+        vplates = [
+            ("obs-wall", wall_div("bc-v0", '<div class="hd">MODULE 3 OF 8 · LEARN</div>'
+             '<div class="mw"><div class="t">Climate adaptation</div><div class="d">Heat risk · materials · passive cooling</div>'
+             '<div class="bar"><i id="bc-p0"></i></div></div>'
+             '<img src="assets/plates/thermal-before.jpg" alt="" style="position:absolute;left:980px;top:160px;width:920px;height:518px" />'),
+             ("bc-v0-w", 2000, 840, obsw)),
+            ("thermal-before", '<div class="rt" style="left:820px;top:380px;width:300px;height:220px"></div>'
+             '<div class="rt-tag" style="left:820px;top:330px">COOL COATING · −11°C · LAB SAMPLE</div>', None),
+            ("district-before", '<div class="rt" style="left:900px;top:420px;width:260px;height:200px"></div>'
+             '<div class="rt-tag" style="left:900px;top:370px">THERMAL INSPECTION · PASSED ✓</div>', None),
+        ]
+    else:
+        vplates = [
+            ("kit-screen", '<div id="bc-v0-w" class="map gs" data-layout-ignore><div class="gs-in" style="opacity:1">'
+             '<div class="top">MODULE 3 OF 8</div><div class="en">Accessible design</div>'
+             '<div class="d">Ageing, cognition and inclusive interfaces</div><div class="bar"><i id="bc-p0"></i></div></div></div>',
+             ("bc-v0-w", 460, 800, kq)),
+            ("home", '<div id="bc-v1-w" class="map" data-layout-ignore style="width:886px;height:600px"><div style="position:absolute;left:0;top:0;width:886px;height:600px;'
+             'background:#f6f3ee;color:#1b2a2b;padding:44px 56px">'
+             '<div style="font-size:40px;font-weight:600;margin-bottom:34px">Settings · set up with Rashid</div>'
+             '<div style="font-size:36px;line-height:2.1">Text size <b style="float:right">Extra large</b><br>Voice control <b style="float:right;color:#1f8a78">On</b><br>'
+             'Steps per task <b style="float:right">3</b><br>Emergency contact <b style="float:right">Mariam</b></div></div></div>',
+             ("bc-v1-w", 886, 600, tab)),
+            ("obs-wall2", wall_div("bc-v2", '<div class="mw" style="width:1400px;top:260px"><div class="hd" style="position:static;margin-bottom:24px">CREDENTIAL · ILLUSTRATIVE</div><div class="t">Device configuration</div><div class="d">Smart-home safety set-up · assessed under supervision</div>'
+             '<div class="ok">✓ DEMONSTRATED</div></div>'),
+             ("bc-v2-w", 2000, 840, obsw2)),
+        ]
     vgs = ""
-    for i in range(3):
-        vgs += (f'<div class="vg" id="bc-v{i}">{vg_cards[i]}<div class="lab">{vig[i]} · <b>{verbs[i]}</b></div></div>')
+    vmaps = ""
+    for i, (plate, inner, mp) in enumerate(vplates):
+        vgs += (f'<div class="vg" id="bc-v{i}"><div class="plate" id="bc-vp{i}"><img class="bg" src="assets/plates/{plate}.jpg" alt="" />{inner}</div>'
+                f'<div class="sc"></div><div class="lbl yr">{years[i]}</div><div class="lab">{vig[i]} · <b>{verbs[i]}</b></div></div>')
+        if mp:
+            vmaps += f'      H.map("{mp[0]}", {mp[1]}, {mp[2]}, {json.dumps(mp[3])});\n'
+    css += css_extra + SCREEN_CSS + TY_CSS
+    if not a:
+        css += """
+    #bc-year { left: 1340px; width: 420px; top: 600px; text-align: left; font-size: 170px; }
+"""
     html = f"""
-    <img id="bc-bg" src="assets/plates/{"observatory" if a else "gallery"}-soft.jpg" alt="" />
-    <div id="bc-strip"><div id="bc-line"></div><div id="bc-fill"></div>{strip}</div>
     {vgs}
-    <div id="bc-year">2027<small>THE PATHWAY · YEAR BY YEAR · ILLUSTRATIVE</small></div>
     <div id="bc-hero">
 {hero}
     </div>
+    <div id="bc-year">2027<small>FOUR YEARS ON · ILLUSTRATIVE</small></div>
     {chapter("bc", "07", "Become")}
     <div id="bc-in"></div>
     <div id="bc-out"></div>
@@ -1172,31 +1294,28 @@ def become(path):
       tl.fromTo(sto, { v: 0 }, { v: 1, duration: 0.01, onUpdate: () => { stEl.textContent = sto.v > 0.5 ? "CONNECTED · 00:03" : "CALLING MARIAM…"; } }, 11.2);
 """
     js = f"""
-      tl.fromTo("#bc-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.7, ease: "power2.out" }}, 0);
-      tl.fromTo("#bc-bg", {{ scale: 1.06 }}, {{ scale: 1, duration: 9, ease: "none" }}, 0);
+{vmaps}
+      tl.fromTo("#bc-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.5, ease: "power2.out" }}, 0);
 {chapter_js("bc", 0.5)}
-      tl.fromTo("#bc-strip", {{ opacity: 0, y: -14 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }}, 0.3);
-      tl.fromTo("#bc-fill", {{ scaleX: 0 }}, {{ scaleX: 0 }}, 0);
-      const MS = [0.6, 2.6, 4.6, 8.0];
-      MS.forEach((t, i) => {{
-        tl.to("#bc-s" + i, {{ color: "#f1fbf8", duration: 0.3 }}, t);
-        tl.to("#bc-s" + i + " i", {{ backgroundColor: i === 3 ? "#e6c58c" : "#8fe8d8", borderColor: i === 3 ? "#e6c58c" : "#8fe8d8", duration: 0.3 }}, t);
-        tl.to("#bc-fill", {{ scaleX: [0.02, 0.33, 0.66, 1][i], duration: 0.6, ease: "power2.inOut" }}, t);
+      // three moments, hard cuts between them, each with its own slow push
+      [[0, 2.6], [2.6, 4.6], [4.6, 6.7]].forEach((w, i) => {{
+        tl.fromTo("#bc-v" + i, {{ opacity: 0 }}, {{ opacity: 1, duration: i === 0 ? 0.01 : 0.12, ease: "none" }}, w[0]);
+        tl.fromTo("#bc-vp" + i, {{ scale: 1.0 }}, {{ scale: 1.1, duration: w[1] - w[0] + 0.3, ease: "none", transformOrigin: "960px 540px" }}, w[0]);
+        tl.fromTo("#bc-v" + i + " .lab", {{ opacity: 0, y: 18, filter: "blur(8px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }}, w[0] + 0.25);
+        tl.fromTo("#bc-v" + i + " .yr", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, w[0] + 0.1);
+        if (i < 2) tl.set("#bc-v" + i, {{ opacity: 0 }}, w[1] + 0.12);
       }});
-      // three moments, hard cuts between them
-      [[0.6, 2.6], [2.6, 4.6], [4.6, 6.6]].forEach((w, i) => {{
-        tl.fromTo("#bc-v" + i, {{ opacity: 0, x: 40 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }}, w[0]);
-        tl.to("#bc-v" + i, {{ opacity: 0, duration: 0.15 }}, w[1] - 0.12);
-      }});
-      tl.fromTo("#bc-p0", {{ scaleX: 0.2 }}, {{ scaleX: 0.75, duration: 1.8, ease: "power1.inOut" }}, 0.7);
-      // the years pass
+      tl.fromTo("#bc-p0", {{ scaleX: 0.2 }}, {{ scaleX: 0.75, duration: 1.8, ease: "power1.inOut" }}, 0.4);
+      tl.fromTo(".rt", {{ opacity: 0, scale: 1.4 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "expo.out", stagger: 2.0 }}, 2.9);
+      tl.fromTo(".rt-tag", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, stagger: 2.0 }}, 3.1);
+      // four years on: the result, with the year turning over the picture
+      tl.fromTo("#bc-hero", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power2.out" }}, 6.7);
+      tl.set("#bc-v2", {{ opacity: 0 }}, 7.3);
       const yEl = document.getElementById("bc-year"), yo = {{ v: 2027 }};
-      tl.fromTo("#bc-year", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 6.6);
-      tl.fromTo(yo, {{ v: 2027 }}, {{ v: 2031, duration: 1.2, ease: "power1.inOut",
-        onUpdate: () => {{ yEl.firstChild.textContent = String(Math.round(yo.v)); }} }}, 6.75);
-      tl.to("#bc-year", {{ opacity: 0, scale: 1.05, duration: 0.35, ease: "power2.in" }}, 8.15);
-      tl.to(["#bc-strip", "#bc-bg"], {{ opacity: 0, duration: 0.4 }}, 8.2);
-      tl.fromTo("#bc-hero", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6, ease: "power2.out" }}, 8.35);
+      tl.fromTo("#bc-year", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, 6.8);
+      tl.fromTo(yo, {{ v: 2027 }}, {{ v: 2031, duration: 1.0, ease: "power1.inOut",
+        onUpdate: () => {{ yEl.firstChild.textContent = String(Math.round(yo.v)); }} }}, 6.9);
+      tl.to("#bc-year", {{ opacity: 0, filter: "blur(10px)", duration: 0.5, ease: "power2.in" }}, 8.5);
 {hero_js}
 {status_js}
       tl.to("#bc-chap", {{ opacity: 0, duration: 0.3 }}, 20.8);

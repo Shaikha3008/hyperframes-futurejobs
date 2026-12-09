@@ -62,6 +62,9 @@ def src(name):
 STILL_OPTS = {
     "gallery": dict(),
     "gallery_close": dict(),
+    "obs_wall": dict(bloom=0.35, vignette=0.28),
+    "obs_wall2": dict(bloom=0.35, vignette=0.28),
+    "kit_screen": dict(),
     "observatory": dict(bloom=0.35, vignette=0.28),
     "portals": dict(),
     "district_before": dict(bloom=0.12, warmth=1.3),

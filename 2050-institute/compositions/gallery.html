@@ -13,7 +13,7 @@
     .ga-li { position: absolute; left: 200px; font-size: 36px; font-weight: 300; color: #fbf6ec; display: flex; gap: 22px; align-items: baseline;
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5); white-space: nowrap; }
     .ga-li span { font-family: "Plex Mono", monospace; font-size: 28px; color: var(--hud-gold); letter-spacing: 0.1em; }
-    #ga-li1 { top: 770px; } #ga-li2 { top: 830px; } #ga-li3 { top: 890px; }
+    #ga-li1, #ga-li2, #ga-li3 { top: 770px; font-size: 44px; }
     #ga-lbl { left: 200px; top: 96px; color: rgba(251, 246, 236, 0.9); }
     .ga-call { position: absolute; font-size: 34px; font-weight: 500; color: #fbf6ec; white-space: nowrap; opacity: 0;
       padding: 10px 20px; background: rgba(7, 24, 26, 0.72); border-left: 4px solid var(--hud); }
@@ -64,9 +64,9 @@
     <div id="ga-lbl" class="lbl">Future Jobs Gallery · معرض وظائف المستقبل</div>
     <div id="ga-chap" class="chap"><b>02</b> — Gallery</div>
     <div id="ga-t1" class="cine"><span class="w">Welcome</span> <span class="w">to</span> <span class="w"><b>the</b></span> <span class="w"><b>2050</b></span> <span class="w"><b>Institute.</b></span></div>
-    <div id="ga-li1" class="ga-li"><span>01</span>Explore tomorrow’s professions</div>
-    <div id="ga-li2" class="ga-li"><span>02</span>Discover your potential</div>
-    <div id="ga-li3" class="ga-li"><span>03</span>Build your own pathway into the future</div>
+    <div id="ga-li1" class="ga-li">Explore tomorrow’s professions.</div>
+    <div id="ga-li2" class="ga-li">Discover your potential.</div>
+    <div id="ga-li3" class="ga-li">Build your own pathway into the future.</div>
     <div id="ga-wash"></div>
     <div id="ga-flash"></div>
   </div>
@@ -153,10 +153,12 @@
 
       // welcome, on the narration
       H.words(tl, "#ga-t1", 1.0);
-      tl.fromTo("#ga-li1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 4.1);
-      tl.fromTo("#ga-li2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 6.8);
-      tl.fromTo("#ga-li3", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 8.4);
-      H.out(tl, ["#ga-t1", "#ga-li1", "#ga-li2", "#ga-li3", "#ga-lbl"], 10.5, 0.45);
+      tl.fromTo("#ga-li1", { opacity: 0, y: 18, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 4.1);
+      tl.to("#ga-li1", { opacity: 0, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, 6.45);
+      tl.fromTo("#ga-li2", { opacity: 0, y: 18, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 6.8);
+      tl.to("#ga-li2", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 8.1);
+      tl.fromTo("#ga-li3", { opacity: 0, y: 18, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 8.4);
+      H.out(tl, ["#ga-t1", "#ga-li3", "#ga-lbl"], 10.5, 0.45);
       // two of the professions step forward
       tl.to("#ga-dim", { opacity: 0.5, duration: 0.8, ease: "power2.inOut" }, 10.8);
       tl.to(["#gs2-in", "#gs3-in", "#gs4-in", "#gs5-in", "#gs6-in", "#gs7-in", "#gs8-in", "#gs9-in"], { opacity: 0.35, duration: 0.8, ease: "power2.inOut" }, 10.8);

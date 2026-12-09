@@ -279,7 +279,43 @@ def still_gallery_close(sc):
     return M, cam, screens
 
 
+def still_obs_wall(sc, side):
+    """Close three-quarter views of the observatory data wall, for content shown in the room."""
+    M, cam, shapes = still_observatory(sc)
+    s0 = 34.0
+    if side == "left":
+        ox, oy, _ = place_xy(s0 - 17.0, -5.6)
+        cam.location = (ox, oy, 1.8)
+        tx, ty, _ = place_xy(s0, 1.0)
+        W.look_at(cam, (tx, ty, 5.4))
+        cam.data.lens = 26
+    else:
+        ox, oy, _ = place_xy(s0 - 17.5, 5.4)
+        cam.location = (ox, oy, 2.5)
+        tx, ty, _ = place_xy(s0, 2.2)
+        W.look_at(cam, (tx, ty, 5.4))
+        cam.data.lens = 28
+    return M, cam, shapes
+
+
+def still_kit_screen(sc):
+    """One gallery monolith close up, shallow focus: the visitor's own screen."""
+    M, cam, screens = still_gallery(sc, False)
+    cx, cy, _ = place_xy(16.0, 0.2)
+    cam.location = (cx, cy, 1.9)
+    fx, fy, _ = place_xy(25.0, -5.2)
+    W.look_at(cam, (fx, fy, 2.25))
+    cam.data.lens = 34
+    cam.data.dof.use_dof = True
+    cam.data.dof.focus_distance = (Vector((fx, fy, 2.3)) - cam.location).length
+    cam.data.dof.aperture_fstop = 2.0
+    return M, cam, {"s4": screens["s4"], "s5": screens["s5"], "s6": screens["s6"], "s7": screens["s7"]}
+
+
 STILLS = {
+    "obs_wall": lambda sc: still_obs_wall(sc, "left"),
+    "obs_wall2": lambda sc: still_obs_wall(sc, "right"),
+    "kit_screen": still_kit_screen,
     "gallery": lambda sc: still_gallery(sc, False),
     "gallery_close": still_gallery_close,
     "observatory": still_observatory,
@@ -293,10 +329,13 @@ def main():
     sc = W.reset()
     sc.view_settings.exposure = -1.9
     M, cam, shapes = STILLS[name](sc)
-    if name == "observatory":
+    if name.startswith("obs"):
         sc.view_settings.exposure = -0.2
     sc.render.resolution_x, sc.render.resolution_y = (960, 540) if preview else (2240, 1260)
     sc.cycles.samples = 16 if preview else 64
+    if os.environ.get("FAST") and not preview:  # shots added late: 1080p, fewer samples, OIDN does the rest
+        sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
+        sc.cycles.samples = 40
     sc.cycles.max_bounces = 6
     sc.cycles.diffuse_bounces = 3
     os.makedirs(OUT, exist_ok=True)
