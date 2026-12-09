@@ -1,0 +1,177 @@
+<template>
+  <style>
+    #cl-lbl, #cl-cnt, #cl-chap, .cl-new .b { display: none !important; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #071a1b; }
+    #cl-in { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #fff6e6; }
+    #cl-plate { transform-origin: 0 0; }
+    #cl-scrim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: linear-gradient(0deg, rgba(10, 8, 4, 0.6) 0%, rgba(10, 8, 4, 0) 42%), linear-gradient(180deg, rgba(10, 8, 4, 0.45) 0%, rgba(10, 8, 4, 0) 22%); }
+    #cl-lbl { left: 200px; top: 96px; color: rgba(251, 246, 236, 0.92); }
+    #cl-cnt { position: absolute; left: 200px; top: 150px; font-family: "Plex Mono", monospace; font-size: 26px; letter-spacing: 0.14em; color: var(--hud-gold); opacity: 0; }
+    .cl-new { position: absolute; left: 200px; display: flex; align-items: center; gap: 22px; opacity: 0; white-space: nowrap; }
+    .cl-new .b { font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500; letter-spacing: 0.16em; padding: 8px 14px; background: var(--hud-gold); color: #1a1406; }
+    .cl-new .t { font-size: 52px; font-weight: 400; color: #fbf6ec; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+    .cl-new .a { font-family: "Plex Arabic", sans-serif; font-size: 40px; font-weight: 600; color: var(--hud-gold); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+    #cl-n1 { top: 800px; } #cl-n2 { top: 890px; }
+    #cl-ext { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+    #cl-vid, #cl-last { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #cl-dscrim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: linear-gradient(180deg, rgba(2, 8, 14, 0.7) 0%, rgba(2, 8, 14, 0.1) 34%, rgba(2, 8, 14, 0) 55%, rgba(2, 8, 14, 0.75) 100%); }
+    #cl-lock { position: absolute; left: 0; top: 150px; width: 1920px; display: flex; justify-content: center; align-items: center; gap: 44px; white-space: nowrap; color: #f6f1e6; }
+    #cl-lock .ar { font-family: "Plex Arabic", sans-serif; font-size: 96px; font-weight: 700; direction: rtl; }
+    #cl-lock .bar { width: 4px; height: 110px; background: var(--hud-gold); box-shadow: 0 0 16px var(--hud-gold); }
+    #cl-lock .en { font-size: 62px; font-weight: 500; letter-spacing: 0.2em; }
+    #cl-tag { position: absolute; left: 0; top: 820px; width: 1920px; display: flex; justify-content: center; gap: 34px; font-size: 50px; font-weight: 300; color: #f6f1e6; white-space: nowrap; }
+    #cl-tag span { opacity: 0; }
+    #cl-tag b { font-weight: 500; color: var(--hud-gold); }
+    #cl-foot { position: absolute; left: 0; top: 930px; width: 1920px; text-align: center; font-size: 26px; font-weight: 300; color: rgba(191, 238, 230, 0.92); opacity: 0; }
+
+    .gs { width: 460px; height: 800px; }
+    .gs-in { position: absolute; left: 0; top: 0; width: 460px; height: 800px; padding: 44px 36px; color: #effaf7; opacity: 0;
+      background: radial-gradient(120% 80% at 30% 20%, #1d4a48 0%, #0c2425 55%, #061415 100%); }
+    .gs-in .top { font-family: "Plex Mono", monospace; font-size: 22px; letter-spacing: 0.2em; color: var(--hud); margin-bottom: 84px; }
+    .gs-in .ico { display: block; width: 150px; height: 150px; fill: none; stroke: var(--hud); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; margin: 0 0 40px -8px; }
+    .gs-in .en { font-size: 46px; font-weight: 500; line-height: 1.1; margin-bottom: 18px; }
+    .gs-in .arx { font-family: "Plex Arabic", sans-serif; direction: rtl; font-size: 40px; font-weight: 600; color: var(--hud); line-height: 1.4; margin-bottom: 26px; }
+    .gs-in .d { font-size: 28px; font-weight: 300; line-height: 1.3; color: rgba(239, 250, 247, 0.82); }
+    .gs-in .bar { position: absolute; left: 36px; right: 36px; bottom: 44px; height: 3px; background: var(--hud-line); }
+    .gs-in .bar i { display: block; height: 3px; width: 100%; background: var(--hud); transform-origin: 0 0; }
+    .gs-in.gold .top, .gs-in.gold .arx { color: var(--hud-gold); }
+    .gs-in.gold .ico { stroke: var(--hud-gold); }
+    .gs-in .newb { position: absolute; left: 36px; top: 36px; padding: 6px 14px; background: var(--hud-gold); color: #1a1406;
+      font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500; letter-spacing: 0.16em; opacity: 0; }
+
+    .chap { position: absolute; right: 200px; top: 96px; font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase; color: rgba(251, 246, 236, 0.85); white-space: nowrap; }
+    .chap b { color: var(--hud-gold); font-weight: 500; }
+  </style>
+  <div id="root" data-composition-id="closing" data-width="1920" data-height="1080">
+<div id="cl-plate" class="plate">
+      <img class="bg" src="assets/plates/gallery-close.jpg" alt="" />
+      <div id="cs6" class="map gs" data-layout-ignore><div id="cs6-in" class="gs-in"><div class="top">PROFILE 07 / 10</div><svg class="ico" viewBox="0 0 160 160" width="150" height="150"><path d="M20 30 H92 V78 H48 L32 94 V78 H20 Z" pathLength="100"/><path d="M68 92 H140 V140 H128 V154 L112 140 H68 Z" pathLength="100"/><path d="M92 60 C104 60 112 66 112 80" pathLength="100"/></svg><div class="en">Connection Worker</div><div class="arx">أخصائي التواصل الإنساني</div><div class="d">Rebuilds human connection</div><div class="bar"><i></i></div></div></div>
+      <div id="cs7" class="map gs" data-layout-ignore><div id="cs7-in" class="gs-in"><div class="top">PROFILE 08 / 10</div><svg class="ico" viewBox="0 0 160 160" width="150" height="150"><circle cx="112" cy="40" r="16" pathLength="100"/><path d="M112 12 V4 M140 40 H148 M132 20 L138 14" pathLength="100"/><path d="M18 140 V84 H58 V140 M58 140 V62 H96 V140 M18 140 H142" pathLength="100"/><path d="M118 140 V108 M118 108 C104 108 102 86 118 82 C134 86 132 108 118 108" pathLength="100"/></svg><div class="en">Urban Heat Designer</div><div class="arx">مصمم الحرارة الحضرية</div><div class="d">Designs cooler neighbourhoods</div><div class="bar"><i></i></div></div></div>
+      <div id="cs8" class="map gs" data-layout-ignore><div id="cs8-in" class="gs-in"><div class="top">PROFILE 09 / 10</div><svg class="ico" viewBox="0 0 160 160" width="150" height="150"><path d="M24 120 L80 140 L136 120 L80 100 Z" pathLength="100"/><path d="M24 92 L80 112 L136 92 L80 72 Z" pathLength="100"/><path d="M24 64 L80 84 L136 64 L80 44 Z" pathLength="100"/><path d="M80 44 V20" pathLength="100"/></svg><div class="en">Institutional Knowledge Architect</div><div class="arx">مهندس المعرفة المؤسسية</div><div class="d">Preserves expert judgement</div><div class="bar"><i></i></div></div></div>
+      <div id="cs9" class="map gs" data-layout-ignore><div id="cs9-in" class="gs-in"><div class="top">PROFILE 10 / 10</div><svg class="ico" viewBox="0 0 160 160" width="150" height="150"><path d="M80 18 L132 36 V78 C132 112 110 132 80 144 C50 132 28 112 28 78 V36 Z" pathLength="100"/><circle cx="80" cy="66" r="14" pathLength="100"/><path d="M56 112 C60 96 70 88 80 88 C90 88 100 96 104 112" pathLength="100"/></svg><div class="en">Human Experience Guardian</div><div class="arx">حارس التجربة الإنسانية</div><div class="d">Keeps services human-centred</div><div class="bar"><i></i></div></div></div>
+      <div id="cn6" class="map gs" data-layout-ignore><div id="cn6-in" class="gs-in gold"><div class="top">PROFILE 11 / 12</div><svg class="ico" viewBox="0 0 160 160" width="120" height="120"><circle cx="112" cy="40" r="16" pathLength="100"/><path d="M112 12 V4 M140 40 H148 M132 20 L138 14" pathLength="100"/><path d="M18 140 V84 H58 V140 M58 140 V62 H96 V140 M18 140 H142" pathLength="100"/><path d="M118 140 V108 M118 108 C104 108 102 86 118 82 C134 86 132 108 118 108" pathLength="100"/></svg><div class="en">Thermal Resilience Specialist</div><div class="arx">أخصائي المرونة الحرارية</div><div class="d">Added from new research signals</div><div class="newb">NEW PROFILE</div></div></div>
+      <div id="cn7" class="map gs" data-layout-ignore><div id="cn7-in" class="gs-in gold"><div class="top">PROFILE 12 / 12</div><svg class="ico" viewBox="0 0 160 160" width="120" height="120"><path d="M20 40 H140 V130 H20 Z" pathLength="100"/><path d="M20 84 H80 M80 40 V130 M80 96 H140" pathLength="100"/><circle cx="50" cy="62" r="9" pathLength="100"/><path d="M104 62 h18 v14 h-18 z" pathLength="100"/><path d="M50 110 H60 M112 112 H122" pathLength="100"/></svg><div class="en">Water Futures Designer</div><div class="arx">مصمم مستقبل المياه</div><div class="d">Added from new research signals</div><div class="newb">NEW PROFILE</div></div></div>
+    </div>
+    <div id="cl-scrim"></div>
+    <div id="cl-lbl" class="lbl">Future Jobs Gallery · update</div>
+    <div id="cl-cnt">PROFILES  10 → 12</div>
+    <div class="cl-new" id="cl-n1"><span class="b">NEW PROFILE</span><span class="t">Thermal Resilience Specialist</span><span class="a">أخصائي المرونة الحرارية</span></div>
+    <div class="cl-new" id="cl-n2"><span class="b">NEW PROFILE</span><span class="t">Water Futures Designer</span><span class="a">مصمم مستقبل المياه</span></div>
+    <div id="cl-chap" class="chap"><b>08</b> — What comes next</div>
+    <div id="cl-ext">
+      <video id="cl-vid" class="clip" src="assets/footage/closing-dusk.mp4" muted playsinline data-start="8" data-duration="11" data-hf-media-start-basis="local" data-track-index="0"></video>
+      <div id="cl-dscrim"></div>
+      <div id="cl-lock"><span class="ar">معهد 2050</span><span class="bar"></span><span class="en">THE 2050 INSTITUTE</span></div>
+      <div id="cl-tag"><span id="cl-w1">Discover the future.</span><span id="cl-w2">Develop your potential.</span><span id="cl-w3"><b>Become what comes next.</b></span></div>
+      <div id="cl-foot">A concept proposal for discussion. Partners, programmes and outcomes shown are illustrative.</div>
+    </div>
+    <div id="cl-in"></div>
+  </div>
+  <script>
+    (function () {
+
+      const H = {
+        solve(A, b) {
+          const n = b.length, M = A.map((r, i) => r.concat([b[i]]));
+          for (let c = 0; c < n; c++) {
+            let p = c;
+            for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+            const tmp = M[c]; M[c] = M[p]; M[p] = tmp;
+            for (let r = 0; r < n; r++) {
+              if (r === c) continue;
+              const f = M[r][c] / M[c][c];
+              for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+            }
+          }
+          return M.map((r, i) => r[n] / r[i]);
+        },
+        m3d(w, h, q) {
+          const s = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+          for (let i = 0; i < 4; i++) {
+            const x = s[i][0], y = s[i][1], u = q[i][0], v = q[i][1];
+            A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+            A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+          }
+          const k = H.solve(A, b);
+          return "matrix3d(" + [k[0], k[3], 0, k[6], k[1], k[4], 0, k[7], 0, 0, 1, 0, k[2], k[5], 0, 1].join(",") + ")";
+        },
+        map(id, w, h, q) { document.getElementById(id).style.transform = H.m3d(w, h, q); },
+        centre(q) { return [(q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4]; },
+        GL: "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#<>+",
+        scramble(text, p, seed) {
+          let out = "";
+          const n = text.length, k = Math.floor(p * n);
+          for (let i = 0; i < n; i++) {
+            const c = text[i];
+            if (i < k || c === " " || c === "·") { out += c; continue; }
+            const r = Math.abs(Math.sin((i + 1) * 12.9898 + seed * 78.233 + Math.floor(p * 28) * 3.17)) * 43758.5453;
+            out += H.GL[Math.floor((r - Math.floor(r)) * H.GL.length)];
+          }
+          return out;
+        },
+        decipher(tl, sel, t, dur) {
+          document.querySelectorAll(sel).forEach((el, j) => {
+            const text = el.textContent, o = { p: 0 };
+            tl.fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: "none", onUpdate: () => { el.textContent = H.scramble(text, o.p, j + text.length); } }, t);
+            tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+          });
+        },
+        words(tl, sel, t) {
+          tl.fromTo(sel + " .w", { opacity: 0, y: 22, filter: "blur(10px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: 0.07, ease: "power3.out" }, t);
+        },
+        out(tl, sel, t, d) {
+          tl.to(sel, { opacity: 0, y: -12, filter: "blur(8px)", duration: d || 0.4, ease: "power2.in" }, t);
+        },
+        count(tl, sel, a, b, t, dur, suffix) {
+          const el = document.querySelector(sel), o = { v: a };
+          tl.fromTo(o, { v: a }, { v: b, duration: dur, ease: "power2.inOut", onUpdate: () => { el.textContent = Math.round(o.v) + (suffix || ""); } }, t);
+        },
+        draw(tl, sel, t, dur, ease) {
+          tl.fromTo(sel, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut", stagger: 0.08 }, t);
+        },
+      };
+      const tl = gsap.timeline({ paused: true });
+
+      const SH = {"s0": [[1203.46, 810.56], [1096.66, 791.34], [1094.95, 526.7], [1200.07, 516.63]], "s1": [[2126.5, 884.64], [1914.32, 890.64], [1895.61, 474.94], [2104.13, 478.04]], "s2": [[884.79, 945.06], [753.09, 894.81], [757.21, 472.78], [886.55, 446.88]], "s3": [[3065.89, 1260.58], [2810.04, 1373.83], [2712.75, 233.27], [2971.0, 288.44]], "s4": [[12903.49, -9557.84], [-3540.11, 3136.96], [-2837.25, -525.69], [48344.79, 22358.44]], "s5": [[-1618.12, -357.87], [-394.78, -91.85], [-469.41, 1022.17], [-1817.44, 1184.99]], "s6": [[1354.9, 318.97], [1652.08, 276.52], [1669.93, 807.5], [1363.79, 783.52]], "s7": [[236.7, 345.37], [469.02, 378.34], [460.19, 750.24], [221.88, 768.69]], "s8": [[1061.48, 465.66], [1192.18, 457.72], [1194.96, 706.21], [1062.63, 701.84]], "s9": [[432.11, 458.55], [542.76, 472.47], [538.23, 698.09], [425.82, 705.76]]};
+      const VIS = [6, 7, 8, 9];
+      VIS.forEach(k => { if (k !== 6 && k !== 7) H.map("cs" + k, 460, 800, SH["s" + k]); });
+      ["cs6", "cn6"].forEach(id => H.map(id, 460, 800, SH.s6));
+      ["cs7", "cn7"].forEach(id => H.map(id, 460, 800, SH.s7));
+      tl.fromTo("#cl-in", { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "power2.out" }, 0);
+      tl.fromTo("#cl-plate", { scale: 1.0 }, { scale: 1.08, duration: 8.6, ease: "none", transformOrigin: "960px 560px" }, 0);
+      VIS.forEach(k => tl.fromTo("#cs" + k + "-in", { opacity: 1 }, { opacity: k === 6 || k === 7 ? 1 : 0.85, duration: 0.1 }, 0));
+      tl.fromTo("#cl-lbl", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.4);
+      tl.fromTo("#cl-chap", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.5);
+      tl.to("#cl-chap", { opacity: 0, duration: 0.4, ease: "power2.in" }, 7.6);
+
+      // first new profile: the old screen hands over, the new one deciphers in
+      tl.to("#cs6-in", { opacity: 0, duration: 0.25, ease: "power2.in" }, 0.9);
+      tl.fromTo("#cn6-in", { opacity: 0, clipPath: "inset(0 0 100% 0)" }, { opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 0.6, ease: "power2.out" }, 1.1);
+      tl.fromTo("#cn6-in .newb", { opacity: 0 }, { opacity: 1, duration: 0.2, repeat: 3, yoyo: true }, 1.6);
+      tl.set("#cn6-in .newb", { opacity: 1 }, 2.45);
+      tl.fromTo("#cl-cnt", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.2);
+      tl.fromTo("#cl-n1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 1.4);
+      H.decipher(tl, "#cl-n1 .t", 1.4, 0.9);
+      // second new profile
+      tl.to("#cs7-in", { opacity: 0, duration: 0.25, ease: "power2.in" }, 2.9);
+      tl.fromTo("#cn7-in", { opacity: 0, clipPath: "inset(0 0 100% 0)" }, { opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 0.6, ease: "power2.out" }, 3.1);
+      tl.fromTo("#cn7-in .newb", { opacity: 0 }, { opacity: 1, duration: 0.2, repeat: 3, yoyo: true }, 3.6);
+      tl.set("#cn7-in .newb", { opacity: 1 }, 4.45);
+      tl.fromTo("#cl-n2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 3.4);
+      H.decipher(tl, "#cl-n2 .t", 3.4, 0.9);
+      tl.to(["#cl-n1", "#cl-n2", "#cl-cnt", "#cl-lbl"], { opacity: 0, duration: 0.5, ease: "power2.in" }, 7.7);
+      // the institute at dusk
+      tl.fromTo("#cl-ext", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.inOut" }, 8.0);
+      tl.fromTo("#cl-lock", { opacity: 0, y: 20, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.0, ease: "power3.out" }, 8.7);
+      tl.fromTo("#cl-w1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 10.9);
+      tl.fromTo("#cl-w2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 12.4);
+      tl.fromTo("#cl-w3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 14.0);
+      tl.fromTo("#cl-foot", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 15.6);
+      window.__timelines["closing"] = tl;
+    })();
+  </script>
+</template>
