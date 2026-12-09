@@ -1,0 +1,231 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; background: #071a1b; font-family: "Plex", sans-serif; }
+.scn { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; overflow: hidden; }
+.pl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.map { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.wall-in { position: absolute; inset: 0; color: #e9f6f2; background: radial-gradient(120% 90% at 30% 20%, rgba(22,70,66,0.92), rgba(6,22,23,0.96)); overflow: hidden; }
+.wall-in::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(143,232,216,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(143,232,216,0.06) 1px, transparent 1px); background-size: 50px 50px; }
+.wh { font-family: "Plex Mono", monospace; font-size: 34px; letter-spacing: 0.16em; color: #e6c58c; }
+.wh span { color: rgba(191,238,230,0.75); margin-left: 18px; font-size: 26px; }
+.wl { position: absolute; left: 80px; top: 70px; width: 1060px; }
+.srow { display: grid; grid-template-columns: 230px 520px 240px; align-items: center; gap: 20px; padding: 14px 12px; margin-top: 12px; border-bottom: 1px solid rgba(143,232,216,0.15); opacity: 0; }
+.srow .d { font-size: 34px; font-weight: 500; } .srow .s { font-size: 24px; color: rgba(220,240,236,0.8); }
+.bar { height: 10px; background: rgba(143,232,216,0.12); } .bar i { display: block; height: 100%; background: linear-gradient(90deg, #8fe8d8, #e6c58c); transform-origin: 0 50%; }
+.wr { position: absolute; left: 1220px; top: 90px; width: 700px; }
+.ck { border-left: 4px solid #8fe8d8; padding: 14px 22px; font-size: 36px; background: rgba(143,232,216,0.08); opacity: 0; line-height: 1.3; }
+.ck em, .ecol em, .eout em, .pa em, .pb em, .pp em, .hp-r .k { display: block; font-style: normal; font-family: "Plex Mono", monospace; font-size: 22px; letter-spacing: 0.16em; color: #8fe8d8; margin-bottom: 6px; }
+.ck.gold { border-color: #e6c58c; } .ck.gold em { color: #e6c58c; }
+.arr { width: 3px; height: 50px; margin: 6px 0 6px 40px; background: #8fe8d8; transform-origin: 50% 0; }
+.cat { margin-top: 26px; font-family: "Plex Mono", monospace; font-size: 24px; color: #e6c58c; opacity: 0; }
+.ecols { position: absolute; left: 90px; top: 170px; width: 1820px; display: flex; gap: 40px; }
+.ecol { flex: 1; border-top: 6px solid; padding: 24px 26px; font-size: 40px; font-weight: 300; background: rgba(255,255,255,0.04); opacity: 0; }
+.econv { position: absolute; left: 997px; top: 370px; width: 6px; height: 90px; background: #e6c58c; transform-origin: 50% 0; }
+.eout { position: absolute; left: 90px; top: 470px; width: 1820px; text-align: center; font-size: 50px; font-weight: 400; padding: 22px; border: 2px solid rgba(230,197,140,0.7); opacity: 0; }
+.eout em { color: #e6c58c; }
+.eprof { position: absolute; left: 90px; top: 640px; font-size: 28px; color: rgba(220,240,236,0.85); opacity: 0; } .eprof b { color: #e6c58c; font-weight: 500; }
+.eval { position: absolute; left: 90px; top: 715px; font-family: "Plex Mono", monospace; font-size: 26px; letter-spacing: 0.12em; color: #8fe8d8; opacity: 0; }
+.hp-l { position: absolute; left: 80px; top: 160px; width: 720px; opacity: 0; }
+.hp-l .k { font-family: "Plex Mono", monospace; font-size: 22px; letter-spacing: 0.16em; color: #8fe8d8; margin-top: 22px; text-transform: uppercase; }
+.hp-l .v { font-size: 38px; font-weight: 300; }
+.hp-r { position: absolute; left: 900px; top: 170px; width: 1020px; }
+.prow { display: flex; justify-content: space-between; font-size: 40px; padding: 16px 20px; border-bottom: 1px solid rgba(143,232,216,0.2); opacity: 0; }
+.prow b { color: #e6c58c; font-weight: 500; }
+.hp-c { position: absolute; left: 80px; top: 650px; font-size: 40px; color: #e6c58c; opacity: 0; }
+.pa, .pb { position: absolute; top: 150px; width: 820px; font-size: 40px; font-weight: 300; line-height: 1.45; padding: 20px 26px; border-left: 4px solid #8fe8d8; background: rgba(143,232,216,0.06); opacity: 0; }
+.pa { left: 80px; } .pb { left: 1060px; border-color: #e6c58c; } .pb em { color: #e6c58c; }
+.po { position: absolute; left: 80px; top: 480px; width: 1800px; text-align: center; font-size: 42px; padding: 16px; border: 2px solid rgba(230,197,140,0.7); opacity: 0; }
+.pp { position: absolute; left: 80px; top: 600px; font-size: 32px; opacity: 0; } .pp em { color: #e6c58c; }
+.sx { position: absolute; left: 80px; top: 200px; font-size: 92px; font-weight: 300; width: 1840px; opacity: 0; }
+.sx2 { position: absolute; left: 80px; top: 420px; font-family: "Plex Mono", monospace; font-size: 30px; letter-spacing: 0.1em; color: #e6c58c; opacity: 0; }
+.pil { position: absolute; inset: 0; border: 8px solid #e6c58c; background: rgba(240,164,90,0.35); box-shadow: 0 0 60px rgba(240,164,90,0.8); }
+.chap { position: absolute; left: 150px; top: 84px; display: flex; align-items: baseline; gap: 22px; color: #fbf6ec; text-shadow: 0 2px 20px rgba(0,0,0,0.6); opacity: 0; }
+.chap .n { font-family: "Plex Mono", monospace; font-size: 30px; color: #e6c58c; letter-spacing: 0.14em; }
+.chap .en { font-size: 46px; font-weight: 400; letter-spacing: 0.02em; }
+.chap .ar { font-family: "Plex Arabic", sans-serif; font-size: 36px; color: #e6c58c; }
+.ln { position: absolute; color: #fbf6ec; font-weight: 300; text-shadow: 0 2px 24px rgba(0,0,0,0.65); white-space: nowrap; opacity: 0; }
+.ln b { font-weight: 500; color: #e6c58c; }
+.sub { position: absolute; font-size: 32px; font-weight: 300; color: rgba(251,246,236,0.92); text-shadow: 0 2px 18px rgba(0,0,0,0.7); opacity: 0; }
+.sub.low { left: 150px; top: 150px; }
+.scrimL { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,10,10,0.65) 0%, rgba(8,10,10,0) 40%); opacity: 0; }
+.scrimB { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,10,14,0.7) 0%, rgba(6,10,14,0) 50%), linear-gradient(180deg, rgba(6,10,14,0.5) 0%, rgba(6,10,14,0) 25%); opacity: 0; }
+.dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #e6c58c; box-shadow: 0 0 14px #e6c58c; opacity: 0; }
+.lead { position: absolute; height: 2px; background: rgba(230,197,140,0.9); transform-origin: 0 50%; }
+.fl { position: absolute; font-size: 36px; color: #fbf6ec; text-shadow: 0 2px 14px rgba(0,0,0,0.75); white-space: nowrap; opacity: 0; }
+.fl .n { font-family: "Plex Mono", monospace; color: #e6c58c; font-size: 26px; margin-right: 16px; }
+.fl .ar { font-family: "Plex Arabic", sans-serif; font-size: 26px; color: #e6c58c; margin-left: 16px; }
+.tag { position: absolute; left: 150px; top: 90px; font-family: "Plex Mono", monospace; font-size: 30px; letter-spacing: 0.14em; color: #fbf6ec; text-shadow: 0 2px 14px rgba(0,0,0,0.7); opacity: 0; }
+.scrimT { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,10,0.62) 0%, rgba(20,16,10,0) 26%), linear-gradient(0deg, rgba(20,16,10,0.55) 0%, rgba(20,16,10,0) 30%); opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="functions" data-start="0" data-duration="93.0" data-width="1920" data-height="1080">
+    <div class="scn" id="p-floors" style="transform-origin:50% 40%"><img class="pl" src="../assets/plates/floors.jpg"><div class="scrimL" id="sc1"></div><div class="dot" id="df1" style="left:1104.02px;top:922.67px"></div><div class="lead" id="lf1" style="left:1121.02px;top:929.67px;width:68.98000000000002px"></div><div class="fl" id="tf1" style="left:1200px;top:903.67px"><span class="n">01</span>Future Jobs Gallery</div><div class="dot" id="df2" style="left:1027.21px;top:777.7px"></div><div class="lead" id="lf2" style="left:1044.21px;top:784.7px;width:145.78999999999996px"></div><div class="fl" id="tf2" style="left:1200px;top:758.7px"><span class="n">02</span>Future Jobs Observatory</div><div class="dot" id="df3" style="left:862.5px;top:615.95px"></div><div class="lead" id="lf3" style="left:879.5px;top:622.95px;width:310.5px"></div><div class="fl" id="tf3" style="left:1200px;top:596.95px"><span class="n">03</span>Human Potential Lab</div><div class="dot" id="df4" style="left:884.46px;top:452.34px"></div><div class="lead" id="lf4" style="left:901.46px;top:459.34px;width:288.53999999999996px"></div><div class="fl" id="tf4" style="left:1200px;top:433.34px"><span class="n">04</span>Future Capabilities Studio</div><div class="dot" id="df5" style="left:932.06px;top:294.21px"></div><div class="lead" id="lf5" style="left:949.06px;top:301.21px;width:240.94000000000005px"></div><div class="fl" id="tf5" style="left:1200px;top:275.21px"><span class="n">05</span>Future Jobs Sandbox</div></div><div class="ln" id="s1a" style="top:860px;left:150px;font-size:58px">Five functions. <b>One continuous loop.</b></div><div class="sub" id="s1b" style="top:948px;left:150px">The Future Jobs Intelligence Engine connects every floor</div><div class="scn" id="p-obs" style="transform-origin:60% 45%"><img class="pl" src="../assets/plates/obs-wall.jpg"><div class="map" id="w-obs" style="width:2000px;height:840px" data-layout-ignore><div class="wall-in obs"><div class="wl"><div class="wh">FUTURE JOBS OBSERVATORY<span>· LIVE SIGNALS · 7 DOMAINS</span></div><div class="srow" id="sr0"><span class="d">Technology</span><span class="s">AI agents · robotics · autonomous systems</span><span class="bar"><i id="sb0" style="width:62%"></i></span></div><div class="srow" id="sr1"><span class="d">Environment</span><span class="s">Extreme heat · water scarcity · adaptation</span><span class="bar"><i id="sb1" style="width:94%"></i></span></div><div class="srow" id="sr2"><span class="d">Healthcare</span><span class="s">Longevity · preventive health</span><span class="bar"><i id="sb2" style="width:55%"></i></span></div><div class="srow" id="sr3"><span class="d">Society</span><span class="s">Ageing · isolation · digital inclusion</span><span class="bar"><i id="sb3" style="width:48%"></i></span></div><div class="srow" id="sr4"><span class="d">Economy</span><span class="s">Emerging industries · new markets</span><span class="bar"><i id="sb4" style="width:40%"></i></span></div><div class="srow" id="sr5"><span class="d">Government</span><span class="s">Agentic operations · human oversight</span><span class="bar"><i id="sb5" style="width:70%"></i></span></div><div class="srow" id="sr6"><span class="d">Culture</span><span class="s">Digital heritage · knowledge preservation</span><span class="bar"><i id="sb6" style="width:33%"></i></span></div></div><div class="wr" id="chain"><div class="ck" id="c1"><em>SIGNAL</em>Increasing extreme heat</div><div class="arr" id="a1"></div><div class="ck" id="c2"><em>NATIONAL NEED</em>Climate-resilient, liveable cities</div><div class="arr" id="a2"></div><div class="ck gold" id="c3"><em>EMERGING PROFESSIONS</em>Climate Retrofitter<br>Urban Heat Designer<br>Thermal Resilience Specialist</div><div class="cat" id="c4">→ UAE Future Professions Catalogue · updated continuously</div></div></div></div></div><div class="chap" id="ch2"><span class="n">01</span><span class="en">Future Jobs Observatory</span><span class="ar">مرصد وظائف المستقبل</span></div><div class="sub low" id="s2a">Discovering what work the future will need</div><div class="scn" id="p-eng" style="transform-origin:40% 50%"><img class="pl" src="../assets/plates/obs-wall2.jpg"><div class="map" id="w-eng" style="width:2000px;height:840px" data-layout-ignore><div class="wall-in"><div class="wh" style="position:absolute;left:90px;top:70px">FUTURE JOBS INTELLIGENCE ENGINE<span>· محرك ذكاء وظائف المستقبل</span></div><div class="ecols"><div class="ecol" id="ec0" style="border-color:#609FBD"><em style="color:#609FBD">OCCUPATIONAL INTELLIGENCE</em>What work will be needed</div><div class="ecol" id="ec1" style="border-color:#E6C58C"><em style="color:#E6C58C">TALENT INTELLIGENCE</em>What people could become</div><div class="ecol" id="ec2" style="border-color:#6FC3AE"><em style="color:#6FC3AE">LEARNING INTELLIGENCE</em>How they can get there</div></div><div class="econv" id="econv"></div><div class="eout" id="eout"><em>OUTPUT</em>Career recommendations &amp; personalised pathways</div><div class="eprof" id="eprof">PROFILE · Climate Retrofitter — capabilities, employers, training, demand horizon, confidence <b>· evolves as evidence arrives</b></div><div class="eval" id="eval">AI supports identification · experts &amp; employers validate</div></div></div></div><div class="chap" style="top:960px" id="ch3"><span class="n">02</span><span class="en">Intelligence Engine</span><span class="ar">محرك الذكاء</span></div><div class="scn" id="p-hpl" style="transform-origin:55% 45%"><img class="pl" src="../assets/plates/potential-lab.jpg"><div class="scrimT"></div><div class="map" id="w-hpl" style="width:2000px;height:786px" data-layout-ignore><div class="wall-in"><div class="wh" style="position:absolute;left:80px;top:60px">DYNAMIC HUMAN CAPABILITY PROFILE<span>· ILLUSTRATIVE</span></div><div class="hp-l" id="hpl"><div class="k">Participant</div><div class="v">Facilities manager · government entity</div><div class="k">Experience</div><div class="v">9 years · building operations</div><div class="k">Interests</div><div class="v">Sustainability · problem-solving</div></div><div class="hp-r"><div class="k">POTENTIAL FUTURES · FIT (FICTIONAL SCORES)</div><div class="prow" id="pr0"><span>Climate Retrofitter</span><b>84%</b></div><div class="prow" id="pr1"><span>Thermal Resilience Specialist</span><b>76%</b></div><div class="prow" id="pr2"><span>Workplace Redesigner</span><b>68%</b></div><div class="prow" id="pr3"><span>Institutional Knowledge Architect</span><b>63%</b></div></div><div class="hp-c" id="hpc">Chosen with a career adviser → Climate Retrofitter</div></div></div></div><div class="chap" id="ch4"><span class="n">03</span><span class="en">Human Potential Lab</span><span class="ar">مختبر الإمكانات البشرية</span></div><div class="ln" id="s4a" style="top:900px;left:150px;font-size:54px">They choose. <b>No one is assigned.</b></div><div class="scn" id="p-std" style="transform-origin:55% 45%"><img class="pl" src="../assets/plates/studio.jpg"><div class="scrimT"></div><div class="map" id="w-std" style="width:2000px;height:756px" data-layout-ignore><div class="wall-in"><div class="wh" style="position:absolute;left:80px;top:56px">CLIMATE RETROFITTER · PERSONALISED PATHWAYS</div><div class="pa" id="pa"><em>PARTICIPANT A · MECHANICAL ENGINEER</em>Climate adaptation<br>Sustainable materials<br>Environmental policy</div><div class="pb" id="pb"><em>PARTICIPANT B · FACILITIES MANAGER</em>Energy auditing<br>Building systems<br>Climate risk assessment</div><div class="po" id="po">Common outcome · demonstrated professional competencies</div><div class="pp" id="pp"><em>PROPOSED PARTNERS · TO BE CONFIRMED</em>Dubai Future Academy · FAHR · Emirates Skills · Universities · Industry</div></div></div></div><div class="chap" id="ch5"><span class="n">04</span><span class="en">Future Capabilities Studio</span><span class="ar">استوديو قدرات المستقبل</span></div><div class="ln" id="s5a" style="top:880px;left:150px;font-size:54px">Future Skills Passport</div><div class="sub" id="s5b" style="top:960px;left:150px">Projects · simulations · practical assessments · experience</div><div class="scn" id="p-sbx" style="transform-origin:60% 50%"><img class="pl" src="../assets/plates/sandbox.jpg"><div class="scrimT"></div><div class="map" id="w-sbx" style="width:2000px;height:760px" data-layout-ignore><div class="wall-in"><div class="wh" style="position:absolute;left:80px;top:60px">FUTURE JOBS SANDBOX · PILOT CHALLENGE</div><div class="sx" id="sx1">Cool a neighbourhood for tomorrow's heat</div><div class="sx2" id="sx2">Host · municipality (proposed) &nbsp;·&nbsp; Team · Climate Retrofitter cohort</div></div></div><div class="map" id="m-pil" style="width:400px;height:400px" data-layout-ignore><div class="pil"></div></div></div><div class="chap" id="ch6"><span class="n">05</span><span class="en">Future Jobs Sandbox</span><span class="ar">بيئة تجريب وظائف المستقبل</span></div><div class="sub low" id="s6a">A real-world pilot space</div><div class="scn" id="p-tb" style="transform-origin:50% 50%"><img class="pl" src="../assets/plates/thermal-before.jpg"></div><div class="scn" id="p-ta" style="transform-origin:50% 50%"><img class="pl" src="../assets/plates/thermal-after.jpg"></div><div class="scn" id="p-da" style="transform-origin:50% 50%"><img class="pl" src="../assets/plates/district-after.jpg"></div><div class="scrimB" id="sc7"></div><div class="tag" id="tg1">PILOT DISTRICT · SURFACE HEAT · BEFORE</div><div class="tag" id="tg2">AFTER RETROFIT · ILLUSTRATIVE</div><div class="ln" id="q1" style="top:760px;left:150px;font-size:64px">Is the person ready?</div><div class="ln" id="q2" style="top:850px;left:150px;font-size:64px">Is the profession <b>valuable enough to exist?</b></div>
+  </div>
+  <script>
+
+      const H = {
+        solve(A, b) {
+          const n = b.length, M = A.map((r, i) => r.concat([b[i]]));
+          for (let c = 0; c < n; c++) {
+            let p = c;
+            for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+            const tmp = M[c]; M[c] = M[p]; M[p] = tmp;
+            for (let r = 0; r < n; r++) {
+              if (r === c) continue;
+              const f = M[r][c] / M[c][c];
+              for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+            }
+          }
+          return M.map((r, i) => r[n] / r[i]);
+        },
+        m3d(w, h, q) {
+          const s = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+          for (let i = 0; i < 4; i++) {
+            const x = s[i][0], y = s[i][1], u = q[i][0], v = q[i][1];
+            A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+            A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+          }
+          const k = H.solve(A, b);
+          return "matrix3d(" + [k[0], k[3], 0, k[6], k[1], k[4], 0, k[7], 0, 0, 1, 0, k[2], k[5], 0, 1].join(",") + ")";
+        },
+        map(id, w, h, q) { document.getElementById(id).style.transform = H.m3d(w, h, q); },
+        centre(q) { return [(q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4]; },
+        GL: "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#<>+",
+        scramble(text, p, seed) {
+          let out = "";
+          const n = text.length, k = Math.floor(p * n);
+          for (let i = 0; i < n; i++) {
+            const c = text[i];
+            if (i < k || c === " " || c === "·") { out += c; continue; }
+            const r = Math.abs(Math.sin((i + 1) * 12.9898 + seed * 78.233 + Math.floor(p * 28) * 3.17)) * 43758.5453;
+            out += H.GL[Math.floor((r - Math.floor(r)) * H.GL.length)];
+          }
+          return out;
+        },
+        decipher(tl, sel, t, dur) {
+          document.querySelectorAll(sel).forEach((el, j) => {
+            const text = el.textContent, o = { p: 0 };
+            tl.fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: "none", onUpdate: () => { el.textContent = H.scramble(text, o.p, j + text.length); } }, t);
+            tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+          });
+        },
+        words(tl, sel, t) {
+          tl.fromTo(sel + " .w", { opacity: 0, y: 22, filter: "blur(10px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: 0.07, ease: "power3.out" }, t);
+        },
+        out(tl, sel, t, d) {
+          tl.to(sel, { opacity: 0, y: -12, filter: "blur(8px)", duration: d || 0.4, ease: "power2.in" }, t);
+        },
+        count(tl, sel, a, b, t, dur, suffix) {
+          const el = document.querySelector(sel), o = { v: a };
+          tl.fromTo(o, { v: a }, { v: b, duration: dur, ease: "power2.inOut", onUpdate: () => { el.textContent = Math.round(o.v) + (suffix || ""); } }, t);
+        },
+        draw(tl, sel, t, dur, ease) {
+          tl.fromTo(sel, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut", stagger: 0.08 }, t);
+        },
+      };
+
+    const tl = gsap.timeline({ paused: true });
+        tl.set("#p-floors", {opacity:0}, 0); tl.to("#p-floors", {opacity:1, duration:0.6, ease:"power2.out"}, 0); tl.fromTo("#p-floors", {scale:1.0}, {scale:1.07, duration:13.4, ease:"none"}, 0); tl.to("#p-floors", {opacity:0, duration:0.5}, 12.9);
+    tl.set("#sc1",{opacity:0},0); tl.to("#sc1",{opacity:1,duration:1},0.5); tl.to("#sc1",{opacity:0,duration:0.5},12.9);
+    tl.fromTo("#df1",{opacity:0,scale:0},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},2.4);tl.fromTo("#lf1",{scaleX:0},{scaleX:1,duration:0.5,ease:"expo.out"},2.5);tl.fromTo("#tf1",{opacity:0,x:-16},{opacity:1,x:0,duration:0.6,ease:"expo.out"},2.65);
+    tl.to(["#df1","#lf1","#tf1"],{opacity:0,duration:0.4},12.8);
+    tl.fromTo("#df2",{opacity:0,scale:0},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},3.0999999999999996);tl.fromTo("#lf2",{scaleX:0},{scaleX:1,duration:0.5,ease:"expo.out"},3.1999999999999997);tl.fromTo("#tf2",{opacity:0,x:-16},{opacity:1,x:0,duration:0.6,ease:"expo.out"},3.3499999999999996);
+    tl.to(["#df2","#lf2","#tf2"],{opacity:0,duration:0.4},12.8);
+    tl.fromTo("#df3",{opacity:0,scale:0},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},3.8);tl.fromTo("#lf3",{scaleX:0},{scaleX:1,duration:0.5,ease:"expo.out"},3.9);tl.fromTo("#tf3",{opacity:0,x:-16},{opacity:1,x:0,duration:0.6,ease:"expo.out"},4.05);
+    tl.to(["#df3","#lf3","#tf3"],{opacity:0,duration:0.4},12.8);
+    tl.fromTo("#df4",{opacity:0,scale:0},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},4.5);tl.fromTo("#lf4",{scaleX:0},{scaleX:1,duration:0.5,ease:"expo.out"},4.6);tl.fromTo("#tf4",{opacity:0,x:-16},{opacity:1,x:0,duration:0.6,ease:"expo.out"},4.75);
+    tl.to(["#df4","#lf4","#tf4"],{opacity:0,duration:0.4},12.8);
+    tl.fromTo("#df5",{opacity:0,scale:0},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},5.199999999999999);tl.fromTo("#lf5",{scaleX:0},{scaleX:1,duration:0.5,ease:"expo.out"},5.299999999999999);tl.fromTo("#tf5",{opacity:0,x:-16},{opacity:1,x:0,duration:0.6,ease:"expo.out"},5.449999999999999);
+    tl.to(["#df5","#lf5","#tf5"],{opacity:0,duration:0.4},12.8);
+    tl.fromTo("#s1a", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 8.6);
+    tl.to("#s1a", {opacity:0, duration:0.4, ease:"power2.in"}, 12.7);
+    tl.fromTo("#s1b", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 9.3);
+    tl.to("#s1b", {opacity:0, duration:0.4, ease:"power2.in"}, 12.7);
+    tl.set("#p-obs", {opacity:0}, 0); tl.to("#p-obs", {opacity:1, duration:0.6, ease:"power2.out"}, 13); tl.fromTo("#p-obs", {scale:1.0}, {scale:1.06, duration:15.6, ease:"none"}, 13); tl.to("#p-obs", {opacity:0, duration:0.5}, 28.1);
+    H.map("w-obs", 2000, 840, [[395.32, 271.69], [1792.08, 162.02], [1871.97, 822.23], [351.07, 819.07]]);
+    tl.set("#w-obs",{opacity:0},0); tl.to("#w-obs",{opacity:1,duration:0.8},13.6); tl.to("#w-obs",{opacity:0,duration:0.5},28.0);
+    tl.fromTo("#sr0",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"expo.out"},14.4); tl.fromTo("#sb0",{scaleX:0},{scaleX:1,duration:1.2,ease:"expo.out"},14.6);
+    tl.fromTo("#sr1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"expo.out"},14.75); tl.fromTo("#sb1",{scaleX:0},{scaleX:1,duration:1.2,ease:"expo.out"},14.95);
+    tl.fromTo("#sr2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"expo.out"},15.1); tl.fromTo("#sb2",{scaleX:0},{scaleX:1,duration:1.2,ease:"expo.out"},15.299999999999999);
+    tl.fromTo("#sr3",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"expo.out"},15.45); tl.fromTo("#sb3",{scaleX:0},{scaleX:1,duration:1.2,ease:"expo.out"},15.649999999999999);
+    tl.fromTo("#sr4",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"expo.out"},15.8); tl.fromTo("#sb4",{scaleX:0},{scaleX:1,duration:1.2,ease:"expo.out"},16.0);
+    tl.fromTo("#sr5",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"expo.out"},16.15); tl.fromTo("#sb5",{scaleX:0},{scaleX:1,duration:1.2,ease:"expo.out"},16.35);
+    tl.fromTo("#sr6",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"expo.out"},16.5); tl.fromTo("#sb6",{scaleX:0},{scaleX:1,duration:1.2,ease:"expo.out"},16.7);
+    tl.to("#sr1",{backgroundColor:"rgba(230,197,140,0.18)",duration:0.5},19.6);
+    tl.fromTo("#c1", {opacity:0, y:18}, {opacity:1, y:0, duration:0.6, ease:"expo.out"}, 20.2);
+    tl.fromTo("#c2", {opacity:0, y:18}, {opacity:1, y:0, duration:0.6, ease:"expo.out"}, 21.6);
+    tl.fromTo("#c3", {opacity:0, y:18}, {opacity:1, y:0, duration:0.6, ease:"expo.out"}, 22.9);
+    tl.fromTo("#c4", {opacity:0, y:18}, {opacity:1, y:0, duration:0.6, ease:"expo.out"}, 24.6);
+    tl.fromTo("#a1",{scaleY:0},{scaleY:1,duration:0.5},21.1); tl.fromTo("#a2",{scaleY:0},{scaleY:1,duration:0.5},22.5);
+    tl.fromTo("#ch2", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 13.6);
+    tl.to("#ch2", {opacity:0, duration:0.4, ease:"power2.in"}, 27.9);
+    tl.fromTo("#s2a", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 14.2);
+    tl.to("#s2a", {opacity:0, duration:0.4, ease:"power2.in"}, 27.9);
+    tl.set("#p-eng", {opacity:0}, 0); tl.to("#p-eng", {opacity:1, duration:0.6, ease:"power2.out"}, 28.5); tl.fromTo("#p-eng", {scale:1.04}, {scale:1.0, duration:12.4, ease:"none"}, 28.5); tl.to("#p-eng", {opacity:0, duration:0.5}, 40.4);
+    H.map("w-eng", 2000, 840, [[223.14, 34.18], [1743.62, 280.35], [1799.94, 870.52], [142.52, 905.65]]);
+    tl.set("#w-eng",{opacity:0},0); tl.to("#w-eng",{opacity:1,duration:0.8},29.0); tl.to("#w-eng",{opacity:0,duration:0.5},40.4);
+    tl.fromTo("#ec0", {opacity:0, y:30}, {opacity:1, y:0, duration:0.6, ease:"expo.out"}, 29.8);
+    tl.fromTo("#ec1", {opacity:0, y:30}, {opacity:1, y:0, duration:0.6, ease:"expo.out"}, 30.7);
+    tl.fromTo("#ec2", {opacity:0, y:30}, {opacity:1, y:0, duration:0.6, ease:"expo.out"}, 31.6);
+    tl.fromTo("#econv",{scaleY:0},{scaleY:1,duration:0.7,ease:"expo.out"},33.2);
+    tl.fromTo("#eout", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 33.6);
+    tl.fromTo("#eprof", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 35.6);
+    tl.fromTo("#eval", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 37.6);
+    tl.fromTo("#ch3", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 29.0);
+    tl.to("#ch3", {opacity:0, duration:0.4, ease:"power2.in"}, 40.3);
+    tl.set("#p-hpl", {opacity:0}, 0); tl.to("#p-hpl", {opacity:1, duration:0.6, ease:"power2.out"}, 40.5); tl.fromTo("#p-hpl", {scale:1.0}, {scale:1.14, duration:14.4, ease:"none"}, 40.5); tl.to("#p-hpl", {opacity:0, duration:0.5}, 54.4);
+    H.map("w-hpl", 2000, 786, [[870.02, 374.4], [1524.93, 304.32], [1526.83, 637.51], [869.8, 614.96]]);
+    tl.set("#w-hpl",{opacity:0},0); tl.to("#w-hpl",{opacity:1,duration:0.8},41.2); tl.to("#w-hpl",{opacity:0,duration:0.5},54.4);
+    tl.fromTo("#hpl", {opacity:0, y:20}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 42.0);
+    tl.fromTo("#pr0", {opacity:0, y:16}, {opacity:1, y:0, duration:0.5, ease:"expo.out"}, 44.5);
+    tl.fromTo("#pr1", {opacity:0, y:16}, {opacity:1, y:0, duration:0.5, ease:"expo.out"}, 45.0);
+    tl.fromTo("#pr2", {opacity:0, y:16}, {opacity:1, y:0, duration:0.5, ease:"expo.out"}, 45.5);
+    tl.fromTo("#pr3", {opacity:0, y:16}, {opacity:1, y:0, duration:0.5, ease:"expo.out"}, 46.0);
+    tl.to("#pr0",{backgroundColor:"rgba(230,197,140,0.25)",duration:0.5},49.8);
+    tl.fromTo("#hpc", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 50.6);
+    tl.fromTo("#ch4", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 41.0);
+    tl.to("#ch4", {opacity:0, duration:0.4, ease:"power2.in"}, 54.3);
+    tl.fromTo("#s4a", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 51.6);
+    tl.to("#s4a", {opacity:0, duration:0.4, ease:"power2.in"}, 54.3);
+    tl.set("#p-std", {opacity:0}, 0); tl.to("#p-std", {opacity:1, duration:0.6, ease:"power2.out"}, 54.5); tl.fromTo("#p-std", {scale:1.0}, {scale:1.12, duration:16.4, ease:"none"}, 54.5); tl.to("#p-std", {opacity:0, duration:0.5}, 70.4);
+    H.map("w-std", 2000, 756, [[930.51, 337.84], [1584.2, 258.48], [1582.99, 603.41], [930.55, 581.02]]);
+    tl.set("#w-std",{opacity:0},0); tl.to("#w-std",{opacity:1,duration:0.8},55.2); tl.to("#w-std",{opacity:0,duration:0.5},70.4);
+    tl.fromTo("#pa", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 56.4);
+    tl.fromTo("#pb", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 58.0);
+    tl.fromTo("#po", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 60.2);
+    tl.fromTo("#pp", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 62.6);
+    tl.fromTo("#ch5", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 55.0);
+    tl.to("#ch5", {opacity:0, duration:0.4, ease:"power2.in"}, 70.3);
+    tl.fromTo("#s5a", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 65.0);
+    tl.to("#s5a", {opacity:0, duration:0.4, ease:"power2.in"}, 70.3);
+    tl.fromTo("#s5b", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 65.6);
+    tl.to("#s5b", {opacity:0, duration:0.4, ease:"power2.in"}, 70.3);
+    tl.set("#p-sbx", {opacity:0}, 0); tl.to("#p-sbx", {opacity:1, duration:0.6, ease:"power2.out"}, 70.5); tl.fromTo("#p-sbx", {scale:1.0}, {scale:1.1, duration:10.4, ease:"none"}, 70.5); tl.to("#p-sbx", {opacity:0, duration:0.5}, 80.4);
+    H.map("w-sbx", 2000, 760, [[860.96, 252.29], [1522.73, 218.26], [1506.02, 534.34], [863.17, 489.96]]);
+    H.map("m-pil",400,400,[[840.8, 622.69], [980.89, 642.01], [871.0, 676.28], [723.66, 652.29]]);
+    tl.set("#w-sbx",{opacity:0},0); tl.to("#w-sbx",{opacity:1,duration:0.8},71.0); tl.to("#w-sbx",{opacity:0,duration:0.5},80.4);
+    tl.set("#m-pil",{opacity:0},0); tl.to("#m-pil",{opacity:1,duration:0.6,repeat:3,yoyo:true},73.4); tl.to("#m-pil",{opacity:0,duration:0.4},80.0);
+    tl.fromTo("#sx1", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 72.0);
+    tl.fromTo("#sx2", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 73.0);
+    tl.fromTo("#ch6", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 70.9);
+    tl.to("#ch6", {opacity:0, duration:0.4, ease:"power2.in"}, 80.3);
+    tl.fromTo("#s6a", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 71.6);
+    tl.to("#s6a", {opacity:0, duration:0.4, ease:"power2.in"}, 80.3);
+    tl.set("#p-tb", {opacity:0}, 0); tl.to("#p-tb", {opacity:1, duration:0.6, ease:"power2.out"}, 80.5); tl.fromTo("#p-tb", {scale:1.0}, {scale:1.05, duration:5.2, ease:"none"}, 80.5); tl.to("#p-tb", {opacity:0, duration:0.5}, 85.2);
+    tl.set("#p-ta", {opacity:0}, 0); tl.to("#p-ta", {opacity:1, duration:0.6, ease:"power2.out"}, 85.2); tl.fromTo("#p-ta", {scale:1.05}, {scale:1.09, duration:4.4, ease:"none"}, 85.2); tl.to("#p-ta", {opacity:0, duration:0.5}, 89.10000000000001);
+    tl.set("#p-da", {opacity:0}, 0); tl.to("#p-da", {opacity:1, duration:0.6, ease:"power2.out"}, 89.1); tl.fromTo("#p-da", {scale:1.0}, {scale:1.05, duration:4.0, ease:"none"}, 89.1); tl.to("#p-da", {opacity:0, duration:0.5}, 92.6);
+    tl.set("#sc7",{opacity:0},0); tl.to("#sc7",{opacity:1,duration:0.6},80.6); tl.to("#sc7",{opacity:0,duration:0.4},92.8);
+    tl.fromTo("#tg1", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 81.0);
+    tl.to("#tg1", {opacity:0, duration:0.4, ease:"power2.in"}, 85.2);
+    tl.fromTo("#tg2", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 85.6);
+    tl.to("#tg2", {opacity:0, duration:0.4, ease:"power2.in"}, 89.0);
+    tl.fromTo("#q1", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 87.2);
+    tl.to("#q1", {opacity:0, duration:0.4, ease:"power2.in"}, 92.7);
+    tl.fromTo("#q2", {opacity:0, y:24}, {opacity:1, y:0, duration:0.7, ease:"expo.out"}, 89.6);
+    tl.to("#q2", {opacity:0, duration:0.4, ease:"power2.in"}, 92.7);
+    tl.set({}, {}, 93.0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["functions"] = tl;
+  </script>
+</template>
