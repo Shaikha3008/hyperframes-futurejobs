@@ -23,7 +23,7 @@ def shapes(name):
 
 
 def track(shot):
-    p = os.path.join(ROOT, "blender", "out", shot, "track.json")
+    p = os.environ.get("TRACK") or os.path.join(ROOT, "blender", "out", shot, "track.json")
     d = json.load(open(p))
     n = max(int(k) for k in d)
     out = []

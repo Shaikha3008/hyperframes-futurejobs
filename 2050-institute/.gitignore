@@ -5,3 +5,4 @@ renders/work-*/
 blender/out/
 blender/__pycache__/
 build/__pycache__/
+renders/DRAFT-*
