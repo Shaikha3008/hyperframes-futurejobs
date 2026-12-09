@@ -1,0 +1,303 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #efe6d6;
+    }
+    #ga-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #ga-wall {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 860px;
+      background: linear-gradient(180deg, #f1e9da 0%, #ece3d2 100%);
+    }
+    #ga-floor {
+      position: absolute;
+      left: 0;
+      top: 860px;
+      width: 1920px;
+      height: 220px;
+      background: #e3d7c2;
+    }
+    #ga-skirting {
+      position: absolute;
+      left: 0;
+      top: 852px;
+      width: 1920px;
+      height: 8px;
+      background: #d4c6ad;
+    }
+    #ga-strip {
+      position: absolute;
+      left: 0;
+      top: 200px;
+      width: 3800px;
+      height: 760px;
+    }
+    #ga-sign {
+      position: absolute;
+      left: 0;
+      top: -62px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #9b8c72;
+      white-space: nowrap;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    #ga-sign .ar {
+      letter-spacing: 0;
+      font-weight: 600;
+      font-size: 30px;
+    }
+    .ga-scr {
+      position: absolute;
+      top: 0;
+      width: 330px;
+      height: 560px;
+      background: var(--teal-deep);
+      border-radius: 4px;
+      padding: 30px 28px;
+      color: #f4eee3;
+      border: 4px solid #132b2c;
+    }
+    .ga-refl {
+      position: absolute;
+      top: 664px;
+      width: 330px;
+      height: 90px;
+      background: linear-gradient(180deg, rgba(19, 43, 44, 0.18), rgba(19, 43, 44, 0));
+    }
+    .ga-ico {
+      display: block;
+      margin: 0 0 18px -6px;
+      fill: none;
+      stroke: var(--teal-pale);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ga-ico * {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+    .ga-en {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .ga-ar {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--teal-pale);
+      line-height: 1.4;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .ga-g {
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: #cfdcd7;
+    }
+    #ga-figsvg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #ga-title {
+      left: 140px;
+      top: 54px;
+      font-size: 72px;
+    }
+    #ga-phr {
+      position: absolute;
+      left: 140px;
+      top: 70px;
+      display: flex;
+      gap: 34px;
+      align-items: center;
+      font-size: 44px;
+      font-weight: 400;
+      color: var(--teal-deep);
+      white-space: nowrap;
+    }
+    #ga-phr .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    #ga-flash {
+      position: absolute;
+      inset: 0;
+      background: #fff6e6;
+    }
+    #ga-out {
+      position: absolute;
+      inset: 0;
+      background: var(--teal-deep);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="gallery" data-width="1920" data-height="1080">
+    <div id="ga-cam">
+      <div id="ga-wall"></div>
+      <div id="ga-skirting"></div>
+      <div id="ga-floor"></div>
+      <div id="ga-strip">
+        <div id="ga-sign"><span>FUTURE JOBS GALLERY</span><span class="ar">معرض وظائف المستقبل</span></div>
+        <div class="ga-scr" id="ga-s0" style="left:0px">
+          <svg class="ga-ico" viewBox="0 0 160 160" width="150" height="150"><circle cx="80" cy="80" r="18" pathLength="100"/><circle cx="30" cy="34" r="12" pathLength="100"/><circle cx="130" cy="34" r="12" pathLength="100"/><circle cx="30" cy="126" r="12" pathLength="100"/><circle cx="130" cy="126" r="12" pathLength="100"/><path d="M40 42 L66 68 M120 42 L94 68 M40 118 L66 92 M120 118 L94 92" pathLength="100"/></svg>
+          <div class="ga-en">AI Manager</div>
+          <div class="ga-ar ar">مدير الذكاء الاصطناعي</div>
+          <div class="ga-g">Leads teams of AI agents</div>
+        </div>
+        <div class="ga-refl" style="left:0px"></div>
+        <div class="ga-scr" id="ga-s1" style="left:380px">
+          <svg class="ga-ico" viewBox="0 0 160 160" width="150" height="150"><path d="M30 30 H100 V130 H30 Z" pathLength="100"/><path d="M44 56 H86 M44 76 H86 M44 96 H70" pathLength="100"/><circle cx="108" cy="104" r="22" pathLength="100"/><path d="M124 120 L142 138" pathLength="100"/></svg>
+          <div class="ga-en">Electronic Auditor</div>
+          <div class="ga-ar ar">المدقق الإلكتروني</div>
+          <div class="ga-g">Audits algorithms for fairness</div>
+        </div>
+        <div class="ga-refl" style="left:380px"></div>
+        <div class="ga-scr" id="ga-s2" style="left:760px">
+          <svg class="ga-ico" viewBox="0 0 160 160" width="150" height="150"><path d="M20 40 H140 V130 H20 Z" pathLength="100"/><path d="M20 84 H80 M80 40 V130 M80 96 H140" pathLength="100"/><circle cx="50" cy="62" r="9" pathLength="100"/><path d="M104 62 h18 v14 h-18 z" pathLength="100"/><path d="M50 110 H60 M112 112 H122" pathLength="100"/></svg>
+          <div class="ga-en">Workplace Redesigner</div>
+          <div class="ga-ar ar">مصمم بيئات العمل</div>
+          <div class="ga-g">Redesigns work for people and AI</div>
+        </div>
+        <div class="ga-refl" style="left:760px"></div>
+        <div class="ga-scr" id="ga-s3" style="left:1140px">
+          <svg class="ga-ico" viewBox="0 0 160 160" width="150" height="150"><path d="M80 128 C40 98 22 76 22 56 C22 38 36 26 52 26 C64 26 74 34 80 44 C86 34 96 26 108 26 C124 26 138 38 138 56 C138 76 120 98 80 128 Z" pathLength="100"/><path d="M36 74 H62 L72 56 L86 92 L96 74 H124" pathLength="100"/></svg>
+          <div class="ga-en">Longevity Coach</div>
+          <div class="ga-ar ar">مدرب طول العمر</div>
+          <div class="ga-g">Guides longer, healthier lives</div>
+        </div>
+        <div class="ga-refl" style="left:1140px"></div>
+        <div class="ga-scr" id="ga-s4" style="left:1520px">
+          <svg class="ga-ico" viewBox="0 0 160 160" width="150" height="150"><path d="M20 30 H92 V78 H48 L32 94 V78 H20 Z" pathLength="100"/><path d="M68 92 H140 V140 H128 V154 L112 140 H68 Z" pathLength="100"/><path d="M92 60 C104 60 112 66 112 80" pathLength="100"/></svg>
+          <div class="ga-en">Connection Worker</div>
+          <div class="ga-ar ar">أخصائي التواصل الإنساني</div>
+          <div class="ga-g">Rebuilds human connection</div>
+        </div>
+        <div class="ga-refl" style="left:1520px"></div>
+        <div class="ga-scr" id="ga-s5" style="left:1900px">
+          <svg class="ga-ico" viewBox="0 0 160 160" width="150" height="150"><circle cx="112" cy="40" r="16" pathLength="100"/><path d="M112 12 V4 M140 40 H148 M132 20 L138 14" pathLength="100"/><path d="M18 140 V84 H58 V140 M58 140 V62 H96 V140 M18 140 H142" pathLength="100"/><path d="M118 140 V108 M118 108 C104 108 102 86 118 82 C134 86 132 108 118 108" pathLength="100"/></svg>
+          <div class="ga-en">Urban Heat Designer</div>
+          <div class="ga-ar ar">مصمم الحرارة الحضرية</div>
+          <div class="ga-g">Designs cooler neighbourhoods</div>
+        </div>
+        <div class="ga-refl" style="left:1900px"></div>
+        <div class="ga-scr" id="ga-s6" style="left:2280px">
+          <svg class="ga-ico" viewBox="0 0 160 160" width="150" height="150"><path d="M24 76 L80 32 L136 76" pathLength="100"/><path d="M36 68 V136 H124 V68" pathLength="100"/><path d="M50 84 H110 M50 98 H110 M50 112 H110" pathLength="100"/><path d="M18 64 L80 18 L142 64" pathLength="100"/></svg>
+          <div class="ga-en">Climate Retrofitter</div>
+          <div class="ga-ar ar">أخصائي التحديث المناخي</div>
+          <div class="ga-g">Adapts buildings to future climate</div>
+        </div>
+        <div class="ga-refl" style="left:2280px"></div>
+        <div class="ga-scr" id="ga-s7" style="left:2660px">
+          <svg class="ga-ico" viewBox="0 0 160 160" width="150" height="150"><path d="M50 24 H110 V112 H50 Z" pathLength="100"/><path d="M72 100 H88" pathLength="100"/><path d="M80 78 C64 66 60 58 60 52 C60 44 70 40 80 50 C90 40 100 44 100 52 C100 58 96 66 80 78 Z" pathLength="100"/><path d="M18 120 C40 112 60 118 76 132 H120 C130 132 132 144 120 144 H70" pathLength="100"/></svg>
+          <div class="ga-en">Care Technologist</div>
+          <div class="ga-ar ar">تقني الرعاية</div>
+          <div class="ga-g">Makes technology work for care</div>
+        </div>
+        <div class="ga-refl" style="left:2660px"></div>
+        <div class="ga-scr" id="ga-s8" style="left:3040px">
+          <svg class="ga-ico" viewBox="0 0 160 160" width="150" height="150"><path d="M24 120 L80 140 L136 120 L80 100 Z" pathLength="100"/><path d="M24 92 L80 112 L136 92 L80 72 Z" pathLength="100"/><path d="M24 64 L80 84 L136 64 L80 44 Z" pathLength="100"/><path d="M80 44 V20" pathLength="100"/></svg>
+          <div class="ga-en">Institutional Knowledge Architect</div>
+          <div class="ga-ar ar">مهندس المعرفة المؤسسية</div>
+          <div class="ga-g">Preserves expert judgement</div>
+        </div>
+        <div class="ga-refl" style="left:3040px"></div>
+        <div class="ga-scr" id="ga-s9" style="left:3420px">
+          <svg class="ga-ico" viewBox="0 0 160 160" width="150" height="150"><path d="M80 18 L132 36 V78 C132 112 110 132 80 144 C50 132 28 112 28 78 V36 Z" pathLength="100"/><circle cx="80" cy="66" r="14" pathLength="100"/><path d="M56 112 C60 96 70 88 80 88 C90 88 100 96 104 112" pathLength="100"/></svg>
+          <div class="ga-en">Human Experience Guardian</div>
+          <div class="ga-ar ar">حارس التجربة الإنسانية</div>
+          <div class="ga-g">Keeps services human-centred</div>
+        </div>
+        <div class="ga-refl" style="left:3420px"></div>
+
+      </div>
+      <svg id="ga-figsvg" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <g id="ga-fig"><g id="ga-fig-bob">
+            <defs><linearGradient id="ga-abaya" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3a3d" /><stop offset="0.45" stop-color="#18181a" /><stop offset="1" stop-color="#0c0c0d" /></linearGradient></defs>
+            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
+            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#ga-abaya)" />
+            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#232326" />
+            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#26262a" />
+            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#0a0a0b" />
+            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#141416" />
+            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#3b3b3f" />
+            <path d="M5 318 C5 328 20 333 60 333 C100 333 115 328 115 318" stroke="#c99d59" stroke-width="3" fill="none" />
+            <path d="M10 203 L20 203 M100 203 L110 203" stroke="#c99d59" stroke-width="3" />
+        </g></g>
+      </svg>
+    </div>
+    <div id="ga-title" class="ttl">
+      <span class="w">Welcome</span> <span class="w">to</span> <span class="w">the</span> <span class="w"><b>2050</b></span> <span class="w"><b>Institute</b></span>
+    </div>
+    <div id="ga-phr">
+      <span id="ga-p1">Explore tomorrow’s professions</span><span class="dot" id="ga-d1"></span>
+      <span id="ga-p2">Discover your potential</span><span class="dot" id="ga-d2"></span>
+      <span id="ga-p3">Build your own <b style="color: var(--gold); font-weight: 600">pathway</b></span>
+    </div>
+    <div id="ga-flash"></div>
+    <div id="ga-out"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // land from the doorway flash, slightly large, settle
+      tl.fromTo("#ga-flash", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
+      tl.fromTo("#ga-cam", { scale: 1.08, transformOrigin: "960px 540px" }, { scale: 1, duration: 1.0, ease: "expo.out" }, 0);
+
+      // camera tracks along the wall of screens
+      tl.fromTo("#ga-strip", { x: 260 }, { x: -1675, duration: 11, ease: "power2.inOut" }, 0.2);
+
+      // each screen draws its glimpse as it passes
+      for (let i = 0; i < 10; i++) {
+        tl.to("#ga-s" + i + " .ga-ico *", { strokeDashoffset: 0, duration: 1.0, stagger: 0.06, ease: "power2.out" }, 0.3 + i * 0.95);
+      }
+
+      // the graduate walks in the foreground and stops between two screens
+      tl.fromTo("#ga-fig", { x: 40, y: 734, scale: 1.32, svgOrigin: "60 336" }, { x: 900, duration: 10.8, ease: "power1.out" }, 0);
+      tl.fromTo("#ga-fig-bob", { y: 0 }, { y: -8, duration: 0.36, repeat: 27, yoyo: true, ease: "sine.inOut" }, 0);
+
+      // titles
+      tl.fromTo("#ga-title .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power3.out" }, 1.0);
+      tl.to("#ga-title", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.85);
+      tl.fromTo("#ga-p1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 4.1);
+      tl.fromTo("#ga-d1", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 6.6);
+      tl.fromTo("#ga-p2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 6.8);
+      tl.fromTo("#ga-d2", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 8.2);
+      tl.fromTo("#ga-p3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 8.4);
+      tl.to("#ga-phr", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 11.0);
+
+      // she stops between Climate Retrofitter and Care Technologist
+      tl.to(["#ga-s0", "#ga-s1", "#ga-s2", "#ga-s3", "#ga-s4", "#ga-s5", "#ga-s8", "#ga-s9"], { opacity: 0.35, duration: 0.6, ease: "power2.out" }, 11.3);
+      tl.to("#ga-s6", { borderColor: "#c99d59", duration: 0.4, ease: "power2.out" }, 11.4);
+      tl.to("#ga-s7", { borderColor: "#a8d5cd", duration: 0.4, ease: "power2.out" }, 11.7);
+
+      // travel through the Climate Retrofitter screen into the research centre
+      tl.to("#ga-fig", { opacity: 0, duration: 0.4, ease: "power2.in" }, 13.3);
+      tl.to("#ga-cam", { scale: 14, transformOrigin: "800px 738px", duration: 1.3, ease: "power3.in" }, 13.6);
+      tl.to("#ga-out", { opacity: 1, duration: 0.25, ease: "power2.in" }, 14.7);
+
+      window.__timelines["gallery"] = tl;
+    })();
+  </script>
+</template>

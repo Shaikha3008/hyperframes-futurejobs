@@ -1,0 +1,286 @@
+<html data-composition-variables='[
+  {"id":"path","type":"string","label":"Profession","default":"Climate Retrofitter"},
+  {"id":"m1","type":"string","label":"Module 1 (knowledge)","default":"Study guide: climate adaptation"},
+  {"id":"m2","type":"string","label":"Module 2 (learning)","default":"Building diagnostics &amp; thermal performance"},
+  {"id":"m2new","type":"string","label":"Module 2 after update","default":"Thermal performance + AI heat mapping"},
+  {"id":"m3","type":"string","label":"Module 3 (credential)","default":"Relevant sustainability credentials"},
+  {"id":"m4","type":"string","label":"Module 4 (training)","default":"Specialist training: retrofit methods"},
+  {"id":"m4new","type":"string","label":"Module 4 after update","default":"Retrofit for extreme-heat materials"},
+  {"id":"m5","type":"string","label":"Module 5 (experience)","default":"Supervised municipal retrofit project"},
+  {"id":"partner4","type":"string","label":"Fourth partner tile","default":"Sector specialists"}
+]'>
+<body>
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--ivory);
+    }
+    #kt-all {
+      position: absolute;
+      inset: 0;
+    }
+    #kt-title {
+      left: 140px;
+      top: 54px;
+      font-size: 68px;
+      white-space: nowrap;
+    }
+    #kt-sub {
+      position: absolute;
+      left: 144px;
+      top: 140px;
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--teal);
+    }
+    #kt-case {
+      position: absolute;
+      left: 130px;
+      top: 206px;
+      width: 960px;
+      height: 820px;
+      background: var(--teal-deep);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    #kt-lid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 960px;
+      height: 56px;
+      border-bottom: 3px solid #2c4b4c;
+    }
+    #kt-clasp {
+      position: absolute;
+      left: 430px;
+      top: 8px;
+      width: 100px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--gold);
+    }
+    .kt-slot {
+      position: absolute;
+      left: 30px;
+      width: 900px;
+      height: 128px;
+      border: 2px dashed #2f5051;
+      border-radius: 8px;
+    }
+    .kt-mod {
+      position: absolute;
+      left: 30px;
+      width: 900px;
+      height: 128px;
+      background: #f4eee3;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 0 30px;
+      overflow: hidden;
+    }
+    .kt-mod svg {
+      flex: none;
+      fill: none;
+      stroke: var(--teal-deep);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .kt-mod .tx {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .kt-mod .ty {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--teal);
+    }
+    .kt-mod .nm {
+      position: relative;
+      width: 100%;
+      height: 44px;
+    }
+    .kt-mod .nm span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 34px;
+      font-weight: 400;
+      color: var(--teal-deep);
+      white-space: nowrap;
+    }
+    .kt-mod .upd {
+      position: absolute;
+      right: 24px;
+      top: 16px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #132b2c;
+      background: var(--gold);
+      padding: 4px 14px;
+      border-radius: 4px;
+    }
+    #kt-ph {
+      position: absolute;
+      left: 1210px;
+      top: 230px;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--teal-deep);
+    }
+    #kt-pn {
+      position: absolute;
+      left: 1210px;
+      top: 274px;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--ink-soft);
+    }
+    .kt-p {
+      position: absolute;
+      left: 1210px;
+      width: 580px;
+      height: 96px;
+      border: 3px solid var(--teal-deep);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      font-size: 34px;
+      font-weight: 500;
+      color: var(--teal-deep);
+      background: #f8f3ea;
+    }
+    #kt-ev {
+      position: absolute;
+      left: 1210px;
+      top: 840px;
+      width: 580px;
+      font-size: 34px;
+      font-weight: 300;
+      line-height: 1.25;
+      color: var(--teal-deep);
+    }
+    #kt-ev b {
+      font-weight: 600;
+      color: #9a7232;
+    }
+    #kt-cover {
+      position: absolute;
+      left: 0;
+      top: 56px;
+      width: 960px;
+      height: 764px;
+      background: #1b3a3b;
+      transform-origin: 50% 0;
+    }
+    #kt-ready {
+      position: absolute;
+      left: 0;
+      top: 380px;
+      width: 960px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 500;
+      color: #f4eee3;
+    }
+  </style>
+  <div id="root" data-composition-id="kit" data-width="1920" data-height="1080">
+    <div id="kt-all">
+      <div id="kt-title" class="ttl">Your <b>Future Career Kit</b></div>
+      <div id="kt-sub"><span data-var-text="path">Climate Retrofitter</span> pathway · personalised to your profile</div>
+      <div id="kt-case">
+        <div id="kt-lid"><div id="kt-clasp"></div></div>
+        <div class="kt-slot" style="top: 80px"></div>
+        <div class="kt-slot" style="top: 224px"></div>
+        <div class="kt-slot" style="top: 368px"></div>
+        <div class="kt-slot" style="top: 512px"></div>
+        <div class="kt-slot" style="top: 656px"></div>
+        <div class="kt-mod" id="kt-m1" style="top: 80px">
+          <svg width="64" height="64" viewBox="0 0 64 64"><path d="M8 12 H28 C31 12 32 14 32 16 V54 C32 52 30 50 28 50 H8 Z M56 12 H36 C33 12 32 14 32 16 V54 C32 52 34 50 36 50 H56 Z" /></svg>
+          <div class="tx"><div class="ty">Knowledge</div><div class="nm"><span data-var-text="m1">Study guide: climate adaptation</span></div></div>
+        </div>
+        <div class="kt-mod" id="kt-m2" style="top: 224px">
+          <svg width="64" height="64" viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="34" rx="3" /><path d="M24 54 H40 M32 44 V54 M16 34 L26 24 L34 30 L48 18" /></svg>
+          <div class="tx"><div class="ty">Learning</div><div class="nm"><span class="o" data-var-text="m2">Building diagnostics &amp; thermal performance</span><span class="n" data-var-text="m2new">Thermal performance + AI heat mapping</span></div></div>
+          <div class="upd" id="kt-u2">Updated</div>
+        </div>
+        <div class="kt-mod" id="kt-m3" style="top: 368px">
+          <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="26" r="16" /><path d="M22 38 L18 58 L32 50 L46 58 L42 38" /><path d="M25 26 L30 31 L40 21" /></svg>
+          <div class="tx"><div class="ty">Credentials</div><div class="nm"><span data-var-text="m3">Relevant sustainability credentials</span></div></div>
+        </div>
+        <div class="kt-mod" id="kt-m4" style="top: 512px">
+          <svg width="64" height="64" viewBox="0 0 64 64"><path d="M14 50 L36 28 M30 14 C38 8 50 10 54 18 L44 22 L42 30 L50 34 C46 42 36 44 30 38" /><circle cx="14" cy="50" r="5" /></svg>
+          <div class="tx"><div class="ty">Specialised training</div><div class="nm"><span class="o" data-var-text="m4">Specialist training: retrofit methods</span><span class="n" data-var-text="m4new">Retrofit for extreme-heat materials</span></div></div>
+          <div class="upd" id="kt-u4">Updated</div>
+        </div>
+        <div class="kt-mod" id="kt-m5" style="top: 656px">
+          <svg width="64" height="64" viewBox="0 0 64 64"><path d="M8 54 H56 M14 54 V26 L32 12 L50 26 V54 M26 54 V38 H38 V54" /></svg>
+          <div class="tx"><div class="ty">Practical experience</div><div class="nm"><span data-var-text="m5">Supervised municipal retrofit project</span></div></div>
+        </div>
+        <div id="kt-cover"><div id="kt-ready">Kit ready · your pathway starts here</div></div>
+      </div>
+
+      <div id="kt-ph">Proposed learning partners</div>
+      <div id="kt-pn">To be confirmed with each partner</div>
+      <div class="kt-p" id="kt-p1" style="top: 340px">Dubai Future Academy</div>
+      <div class="kt-p" id="kt-p2" style="top: 456px">Emirates Skills</div>
+      <div class="kt-p" id="kt-p3" style="top: 572px">FAHR</div>
+      <div class="kt-p" id="kt-p4" style="top: 688px"><span data-var-text="partner4">Sector specialists</span></div>
+      <div id="kt-ev">As the profession <b>evolves</b>, your pathway evolves with it.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // enter: case rises into place, title per word
+      tl.fromTo("#kt-case", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0.1);
+      tl.fromTo("#kt-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 1.0);
+      tl.fromTo("#kt-sub", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.5);
+      tl.set(".kt-mod .n, .kt-mod .upd", { opacity: 0 }, 0);
+
+      // modules slot in as they are named
+      const at = [3.2, 4.2, 5.0, 6.0, 7.2];
+      at.forEach((t, i) => {
+        tl.fromTo("#kt-m" + (i + 1), { x: 1000, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: "expo.out" }, t);
+      });
+
+      // proposed partners
+      tl.fromTo(["#kt-ph", "#kt-pn"], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 7.7);
+      tl.fromTo(".kt-p", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.12, ease: "expo.out" }, 7.9);
+
+      // the pathway evolves: two modules update in place
+      function update(n, t) {
+        tl.to("#kt-m" + n + " .o", { y: -44, opacity: 0, duration: 0.3, ease: "power3.in" }, t);
+        tl.fromTo("#kt-m" + n + " .n", { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, t + 0.22);
+        tl.fromTo("#kt-u" + n, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, t + 0.3);
+        tl.fromTo("#kt-m" + n, { backgroundColor: "#f6e6c6" }, { backgroundColor: "#f4eee3", duration: 1.2, ease: "power2.out" }, t + 0.25);
+      }
+      tl.fromTo("#kt-ev", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 9.3);
+      update(2, 9.6);
+      update(4, 11.4);
+
+      // close the kit and hand off
+      tl.fromTo("#kt-cover", { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power3.inOut" }, 13.9);
+      tl.set(".kt-mod", { autoAlpha: 0 }, 14.6);
+      tl.fromTo("#kt-ready", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 14.5);
+      tl.to("#kt-clasp", { backgroundColor: "#a8d5cd", duration: 0.3, ease: "power3.out" }, 14.6);
+      tl.to(".kt-p", { borderColor: "#529a87", duration: 0.3, stagger: 0.15, ease: "power2.out" }, 15.6);
+      tl.to("#kt-all", { x: -420, opacity: 0, filter: "blur(16px)", duration: 0.45, ease: "power3.in" }, 17.5);
+
+      window.__timelines["kit"] = tl;
+    })();
+  </script>
+</template>
+</body>
+</html>

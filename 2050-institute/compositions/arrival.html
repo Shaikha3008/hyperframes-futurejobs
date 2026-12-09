@@ -1,0 +1,342 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f6ebd8;
+    }
+    #ar-cam,
+    #ar-world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #ar-world svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #ar-sign {
+      position: absolute;
+      left: 560px;
+      top: 254px;
+      width: 800px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      font-size: 30px;
+      color: var(--sand);
+      white-space: nowrap;
+    }
+    #ar-sign .en {
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      font-size: 28px;
+    }
+    #ar-sign .ar {
+      font-weight: 700;
+      font-size: 32px;
+    }
+    #ar-sign .bar {
+      width: 2px;
+      height: 30px;
+      background: var(--gold);
+    }
+    .ar-t {
+      left: 140px;
+      top: 64px;
+      color: var(--teal-deep);
+    }
+    #ar-flash {
+      position: absolute;
+      inset: 0;
+      background: #fff6e6;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="arrival" data-width="1920" data-height="1080">
+    <div id="ar-cam">
+    <div id="ar-world">
+      <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+        <defs>
+          <radialGradient id="ar-sky" cx="50%" cy="72%" r="85%">
+            <stop offset="0" stop-color="#f8ecd6" />
+            <stop offset="0.55" stop-color="#eef0e4" />
+            <stop offset="1" stop-color="#d6e8e8" />
+          </radialGradient>
+          <pattern id="ar-fins" width="24" height="84" patternUnits="userSpaceOnUse">
+            <rect width="24" height="84" fill="#3c5a5a" />
+            <rect x="0" y="0" width="24" height="30" fill="#5f8584" opacity="0.55" />
+            <rect x="0" y="0" width="9" height="84" fill="#e9dfcd" />
+            <rect x="9" y="0" width="2" height="84" fill="#cdbfa6" />
+          </pattern>
+          <linearGradient id="ar-plaza" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e2d6c1" />
+            <stop offset="1" stop-color="#ece2d1" />
+          </linearGradient>
+          <linearGradient id="ar-abaya" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3a3a3d" />
+            <stop offset="0.45" stop-color="#18181a" />
+            <stop offset="1" stop-color="#0c0c0d" />
+          </linearGradient>
+          <linearGradient id="ar-doorlight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffaf0" />
+            <stop offset="1" stop-color="#f6e6c8" />
+          </linearGradient>
+          <clipPath id="ar-plaza-clip"><rect x="0" y="720" width="1920" height="360" /></clipPath>
+          <clipPath id="ar-portal-clip">
+            <path d="M840 720 L840 540 A120 120 0 0 1 1080 540 L1080 720 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- sky -->
+        <rect width="1920" height="740" fill="url(#ar-sky)" />
+        <!-- distant city -->
+        <g fill="#e2dbcd">
+          <rect x="70" y="560" width="46" height="160" />
+          <rect x="126" y="610" width="64" height="110" />
+          <rect x="1720" y="540" width="40" height="180" />
+          <rect x="1770" y="600" width="70" height="120" />
+          <path d="M1650 720 L1650 600 L1668 560 L1686 600 L1686 720 Z" />
+          <path d="M200 720 L200 640 L240 600 L280 640 L280 720 Z" />
+        </g>
+
+        <!-- plaza -->
+        <rect x="0" y="718" width="1920" height="362" fill="url(#ar-plaza)" />
+        <g clip-path="url(#ar-plaza-clip)" stroke="#d3c6ae" stroke-width="2">
+          <line x1="960" y1="712" x2="-1300" y2="1080" />
+          <line x1="960" y1="712" x2="-700" y2="1080" />
+          <line x1="960" y1="712" x2="-160" y2="1080" />
+          <line x1="960" y1="712" x2="380" y2="1080" />
+          <line x1="960" y1="712" x2="820" y2="1080" />
+          <line x1="960" y1="712" x2="1100" y2="1080" />
+          <line x1="960" y1="712" x2="1540" y2="1080" />
+          <line x1="960" y1="712" x2="2080" y2="1080" />
+          <line x1="960" y1="712" x2="2620" y2="1080" />
+          <line x1="960" y1="712" x2="3220" y2="1080" />
+          <line x1="0" y1="736" x2="1920" y2="736" />
+          <line x1="0" y1="760" x2="1920" y2="760" />
+          <line x1="0" y1="792" x2="1920" y2="792" />
+          <line x1="0" y1="836" x2="1920" y2="836" />
+          <line x1="0" y1="898" x2="1920" y2="898" />
+          <line x1="0" y1="984" x2="1920" y2="984" />
+        </g>
+        <!-- central walkway -->
+        <path d="M900 720 L1020 720 L1260 1080 L660 1080 Z" fill="#efe6d6" />
+        <!-- building shadow on plaza (sun upper-left) -->
+        <path d="M1620 720 L1700 720 L1920 790 L1920 860 Z" fill="#cdbfa6" opacity="0.55" />
+
+        <!-- building -->
+        <g id="ar-building">
+          <rect x="300" y="300" width="1320" height="420" fill="url(#ar-fins)" />
+          <g id="ar-glow" opacity="0">
+            <rect x="300" y="636" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
+            <rect x="300" y="552" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
+            <rect x="300" y="468" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
+            <rect x="300" y="384" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
+            <rect x="300" y="300" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
+          </g>
+          <!-- floor slabs -->
+          <g fill="#f3ebdc">
+            <rect x="290" y="378" width="1340" height="8" />
+            <rect x="290" y="462" width="1340" height="8" />
+            <rect x="290" y="546" width="1340" height="8" />
+            <rect x="290" y="630" width="1340" height="8" />
+          </g>
+          <!-- side stone piers -->
+          <rect x="280" y="300" width="40" height="420" fill="#efe6d6" />
+          <rect x="1600" y="300" width="40" height="420" fill="#d8cbb4" />
+          <!-- canopy + fascia (signage band) -->
+          <rect x="200" y="244" width="1520" height="58" fill="#f6efe2" />
+          <rect x="200" y="300" width="1520" height="10" fill="#cdbfa6" opacity="0.8" />
+          <!-- portal surround -->
+          <path d="M800 720 L800 540 A160 160 0 0 1 1120 540 L1120 720 Z" fill="#f2e9d9" />
+          <path d="M1080 720 L1080 540 A120 120 0 0 0 1060 474 L1092 452 A160 160 0 0 1 1120 540 L1120 720 Z" fill="#dacdb7" />
+          <!-- portal interior -->
+          <g clip-path="url(#ar-portal-clip)">
+            <rect x="840" y="400" width="240" height="320" fill="url(#ar-doorlight)" />
+            <!-- hint of the gallery inside -->
+            <g fill="#132b2c" opacity="0.85">
+              <rect x="862" y="560" width="26" height="70" />
+              <rect x="898" y="556" width="28" height="78" />
+              <rect x="994" y="556" width="28" height="78" />
+              <rect x="1032" y="560" width="26" height="70" />
+            </g>
+            <rect x="840" y="690" width="240" height="30" fill="#efe1c7" />
+            <!-- glass doors -->
+            <g id="ar-door-l">
+              <rect x="840" y="400" width="120" height="320" fill="#a8d5cd" opacity="0.35" />
+              <rect x="956" y="400" width="4" height="320" fill="#132b2c" opacity="0.6" />
+            </g>
+            <g id="ar-door-r">
+              <rect x="960" y="400" width="120" height="320" fill="#a8d5cd" opacity="0.35" />
+              <rect x="960" y="400" width="4" height="320" fill="#132b2c" opacity="0.6" />
+            </g>
+          </g>
+        </g>
+
+        <!-- palms -->
+        <g id="ar-palms">
+          <g transform="translate(560 720) scale(0.55)">
+            <ellipse cx="90" cy="4" rx="120" ry="10" fill="#cdbfa6" opacity="0.5" />
+            <path d="M-6 0 L6 0 L4 -230 L-3 -230 Z" fill="#8a7458" />
+            <g fill="#5e7f5b">
+              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
+              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
+              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
+              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
+              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
+              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
+              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
+              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
+            </g>
+          </g>
+          <g transform="translate(1360 720) scale(0.55)">
+            <ellipse cx="90" cy="4" rx="120" ry="10" fill="#cdbfa6" opacity="0.5" />
+            <path d="M-6 0 L6 0 L4 -230 L-3 -230 Z" fill="#8a7458" />
+            <g fill="#5e7f5b">
+              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
+              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
+              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
+              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
+              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
+              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
+              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
+              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
+            </g>
+          </g>
+          <g transform="translate(300 860) scale(1.05)">
+            <ellipse cx="110" cy="6" rx="150" ry="14" fill="#cdbfa6" opacity="0.5" />
+            <path d="M-8 0 L8 0 L5 -230 L-4 -230 Z" fill="#8a7458" />
+            <g fill="#56775a">
+              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
+              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
+              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
+              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
+              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
+              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
+              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
+              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
+            </g>
+          </g>
+          <g transform="translate(1620 860) scale(1.05)">
+            <ellipse cx="110" cy="6" rx="150" ry="14" fill="#cdbfa6" opacity="0.5" />
+            <path d="M-8 0 L8 0 L5 -230 L-4 -230 Z" fill="#8a7458" />
+            <g fill="#56775a">
+              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
+              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
+              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
+              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
+              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
+              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
+              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
+              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
+            </g>
+          </g>
+        </g>
+
+        <!-- the graduate (back view): feet at local (60,336) -->
+        <g id="ar-fig">
+          <g id="ar-fig-bob">
+            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
+            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#ar-abaya)" />
+            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#232326" />
+            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#26262a" />
+            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#0a0a0b" />
+            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#141416" />
+            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#3b3b3f" />
+            <path d="M5 318 C5 328 20 333 60 333 C100 333 115 328 115 318" stroke="#c99d59" stroke-width="3" fill="none" />
+            <path d="M10 203 L20 203" stroke="#c99d59" stroke-width="3" />
+            <path d="M100 203 L110 203" stroke="#c99d59" stroke-width="3" />
+          </g>
+        </g>
+      </svg>
+      <div id="ar-sign">
+        <span class="ar">معهد 2050</span><span class="bar"></span><span class="en">THE 2050 INSTITUTE</span>
+      </div>
+    </div>
+    </div>
+
+    <div id="ar-t1" class="ttl ar-t">
+      <span class="w">The</span> <span class="w">world</span> <span class="w">is</span> <span class="w">changing.</span>
+    </div>
+    <div id="ar-t2" class="ttl ar-t">
+      <span class="w">New</span> <span class="w">professions</span> <span class="w">are</span> <span class="w"><b>emerging.</b></span>
+    </div>
+    <div id="ar-t3" class="ttl ar-t">
+      <span class="w">What</span> <span class="w">if</span> <span class="w">you</span> <span class="w">could</span> <span class="w">discover</span> <span class="w"><b>your</b></span> <span class="w"><b>future</b></span><br />
+      <span class="w">before</span> <span class="w">it</span> <span class="w">arrives?</span>
+    </div>
+    <div id="ar-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const words = (sel) => document.querySelectorAll(sel + " .w");
+
+      // Graduate walks from the foreground to the portal (perspective: scale shrinks toward horizon)
+      tl.fromTo(
+        "#ar-fig",
+        { x: 700, y: 724, scale: 1.05, svgOrigin: "60 336" },
+        { x: 900, y: 386, scale: 0.3, duration: 10.2, ease: "power1.out" },
+        0,
+      );
+      tl.fromTo(
+        "#ar-fig-bob",
+        { y: 0 },
+        { y: -7, duration: 0.34, repeat: 27, yoyo: true, ease: "sine.inOut" },
+        0,
+      );
+
+      // Camera: slow push toward the portal, then zoom through the door
+      tl.fromTo(
+        "#ar-world",
+        { scale: 1, transformOrigin: "960px 300px" },
+        { scale: 1.07, duration: 10.4, ease: "power1.inOut" },
+        0,
+      );
+      // she steps through the doorway
+      tl.to("#ar-fig", { y: 372, scale: 0.27, opacity: 0, duration: 0.6, ease: "power1.in" }, 10.2);
+      tl.fromTo(
+        "#ar-cam",
+        { scale: 1, transformOrigin: "960px 640px" },
+        { scale: 11, duration: 1.25, ease: "power3.in" },
+        10.55,
+      );
+      tl.to("#ar-flash", { opacity: 1, duration: 0.3, ease: "power2.in" }, 11.6);
+
+      // Signage lights (Arabic, then English)
+      tl.to("#ar-sign .ar", { color: "#132b2c", duration: 0.5, ease: "power2.out" }, 2.6);
+      tl.fromTo("#ar-sign .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "expo.out" }, 2.9);
+      tl.to("#ar-sign .en", { color: "#132b2c", duration: 0.5, ease: "power2.out" }, 3.0);
+
+      // Floors light bottom-up on "new professions are emerging"
+      tl.to("#ar-glow", { opacity: 1, duration: 0.01 }, 3.9);
+      tl.fromTo(
+        "#ar-glow rect",
+        { opacity: 0 },
+        { opacity: 0.5, duration: 0.6, stagger: 0.25, ease: "power2.out" },
+        3.9,
+      );
+
+      // Titles: per-word blur-in, hold, blur-out
+      tl.fromTo(words("#ar-t1"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power3.out" }, 1.2);
+      tl.to("#ar-t1", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.25);
+      tl.fromTo(words("#ar-t2"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power3.out" }, 3.5);
+      tl.to("#ar-t2", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 7.25);
+      tl.fromTo(words("#ar-t3"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power3.out" }, 7.6);
+      tl.to("#ar-t3", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 10.9);
+
+      // Doors part as she arrives
+      tl.to("#ar-door-l", { x: -118, duration: 0.8, ease: "power2.inOut" }, 9.7);
+      tl.to("#ar-door-r", { x: 118, duration: 0.8, ease: "power2.inOut" }, 9.7);
+
+      window.__timelines["arrival"] = tl;
+    })();
+  </script>
+</template>

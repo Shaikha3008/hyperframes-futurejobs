@@ -1,0 +1,294 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #2a4a4b; }
+    #cl-atr { position: absolute; inset: 0; background: #efe6d6; }
+    #cl-atr .floor { position: absolute; left: 0; top: 820px; width: 1920px; height: 260px; background: #e3d7c2; }
+    #cl-atr .sign { position: absolute; left: 150px; top: 92px; font-size: 28px; font-weight: 600; letter-spacing: 0.22em; color: #9b8c72; white-space: nowrap; }
+    .cl-scr { position: absolute; top: 150px; width: 300px; height: 560px; background: var(--teal-deep); border: 4px solid #132b2c; border-radius: 4px; padding: 26px 24px; color: #f4eee3; }
+    .cl-scr .ga-ico { display: block; fill: none; stroke: var(--teal-pale); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; margin: 0 0 16px -6px; }
+    .cl-scr .en { font-size: 32px; font-weight: 500; line-height: 1.15; margin-bottom: 8px; }
+    .cl-scr .ar { font-size: 28px; font-weight: 600; color: var(--teal-pale); line-height: 1.4; font-family: "Plex Arabic", sans-serif; }
+    .cl-new { position: absolute; left: 24px; bottom: 26px; font-size: 28px; font-weight: 600; color: #132b2c; background: var(--gold); padding: 4px 14px; border-radius: 4px; }
+    .cl-scr.isnew { border-color: var(--gold); }
+    #cl-figs { position: absolute; left: 0; top: 0; }
+    #cl-ext { position: absolute; inset: 0; }
+    #cl-world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #cl-world svg { position: absolute; left: 0; top: 0; }
+    #cl-sign { position: absolute; left: 560px; top: 254px; width: 800px; height: 46px; display: flex; align-items: center; justify-content: center; gap: 26px; color: #132b2c; white-space: nowrap; }
+    #cl-sign .en { font-weight: 600; letter-spacing: 0.24em; font-size: 28px; }
+    #cl-sign .ar { font-weight: 700; font-size: 32px; }
+    #cl-sign .bar { width: 2px; height: 30px; background: var(--gold); }
+    #cl-scrim { position: absolute; inset: 0; background: #132b2c; opacity: 0; }
+    #cl-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f4eee3; }
+    #cl-lock { display: flex; align-items: center; gap: 44px; white-space: nowrap; }
+    #cl-lock .ar { font-size: 96px; font-weight: 700; }
+    #cl-lock .bar { width: 4px; height: 110px; background: var(--gold); }
+    #cl-lock .en { font-size: 64px; font-weight: 600; letter-spacing: 0.16em; }
+    #cl-tag { display: flex; gap: 30px; margin-top: 64px; font-size: 48px; font-weight: 300; white-space: nowrap; }
+    #cl-tag b { font-weight: 600; color: var(--gold); }
+    #cl-foot { position: absolute; left: 0; bottom: 70px; width: 1920px; text-align: center; font-size: 28px; font-weight: 300; color: var(--teal-pale); }
+  </style>
+  <div id="root" data-composition-id="closing" data-width="1920" data-height="1080">
+    <div id="cl-atr">
+      <div class="floor"></div>
+      <div class="sign">FUTURE JOBS GALLERY · معرض وظائف المستقبل</div>
+      <div class="cl-scr" id="cl-s0" style="left:150px"><svg class="ga-ico" viewBox="0 0 160 160" width="120" height="120"><circle cx="80" cy="80" r="18" pathLength="100"/><circle cx="30" cy="34" r="12" pathLength="100"/><circle cx="130" cy="34" r="12" pathLength="100"/><circle cx="30" cy="126" r="12" pathLength="100"/><circle cx="130" cy="126" r="12" pathLength="100"/><path d="M40 42 L66 68 M120 42 L94 68 M40 118 L66 92 M120 118 L94 92" pathLength="100"/></svg><div class="en">AI Manager</div><div class="ar">مدير الذكاء الاصطناعي</div></div><div class="cl-scr isnew" id="cl-s1" style="left:490px"><svg class="ga-ico" viewBox="0 0 160 160" width="120" height="120"><circle cx="112" cy="40" r="16" pathLength="100"/><path d="M112 12 V4 M140 40 H148 M132 20 L138 14" pathLength="100"/><path d="M18 140 V84 H58 V140 M58 140 V62 H96 V140 M18 140 H142" pathLength="100"/><path d="M118 140 V108 M118 108 C104 108 102 86 118 82 C134 86 132 108 118 108" pathLength="100"/></svg><div class="en">Thermal Resilience Specialist</div><div class="ar">أخصائي المرونة الحرارية</div><div class="cl-new">New profile</div></div><div class="cl-scr" id="cl-s2" style="left:830px"><svg class="ga-ico" viewBox="0 0 160 160" width="120" height="120"><path d="M20 30 H92 V78 H48 L32 94 V78 H20 Z" pathLength="100"/><path d="M68 92 H140 V140 H128 V154 L112 140 H68 Z" pathLength="100"/><path d="M92 60 C104 60 112 66 112 80" pathLength="100"/></svg><div class="en">Connection Worker</div><div class="ar">أخصائي التواصل الإنساني</div></div><div class="cl-scr isnew" id="cl-s3" style="left:1170px"><svg class="ga-ico" viewBox="0 0 160 160" width="120" height="120"><path d="M20 40 H140 V130 H20 Z" pathLength="100"/><path d="M20 84 H80 M80 40 V130 M80 96 H140" pathLength="100"/><circle cx="50" cy="62" r="9" pathLength="100"/><path d="M104 62 h18 v14 h-18 z" pathLength="100"/><path d="M50 110 H60 M112 112 H122" pathLength="100"/></svg><div class="en">Water Futures Designer</div><div class="ar">مصمم مستقبل المياه</div><div class="cl-new">New profile</div></div><div class="cl-scr" id="cl-s4" style="left:1510px"><svg class="ga-ico" viewBox="0 0 160 160" width="120" height="120"><path d="M80 18 L132 36 V78 C132 112 110 132 80 144 C50 132 28 112 28 78 V36 Z" pathLength="100"/><circle cx="80" cy="66" r="14" pathLength="100"/><path d="M56 112 C60 96 70 88 80 88 C90 88 100 96 104 112" pathLength="100"/></svg><div class="en">Human Experience Guardian</div><div class="ar">حارس التجربة الإنسانية</div></div>
+      <svg id="cl-figs" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <g id="clv1"><defs><linearGradient id="clv1-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" /><stop offset="0.45" stop-color="#ece7dd" /><stop offset="1" stop-color="#d2cabb" /></linearGradient></defs>
+            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
+            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#clv1-body)" />
+            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#f3efe7" />
+            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#f4f1ea" />
+            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#cfc7b6" />
+            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#fbfaf7" />
+            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#ffffff" />
+            <ellipse cx="60" cy="24" rx="23" ry="6" fill="none" stroke="#1b1b1b" stroke-width="5" /></g><g id="clv2"><defs><linearGradient id="clv2-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3a3d" /><stop offset="0.45" stop-color="#18181a" /><stop offset="1" stop-color="#0c0c0d" /></linearGradient></defs>
+            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
+            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#clv2-body)" />
+            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#232326" />
+            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#26262a" />
+            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#0a0a0b" />
+            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#141416" />
+            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#3b3b3f" />
+            <path d="M5 318 C5 328 20 333 60 333 C100 333 115 328 115 318" stroke="#c99d59" stroke-width="3" fill="none" /><path d="M10 203 L20 203 M100 203 L110 203" stroke="#c99d59" stroke-width="3" /></g><g id="clv3"><defs><linearGradient id="clv3-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9c8a8" /><stop offset="0.45" stop-color="#bba582" /><stop offset="1" stop-color="#97815e" /></linearGradient></defs>
+            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
+            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#clv3-body)" />
+            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#c7b591" />
+            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#cdb994" />
+            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#8f7a57" />
+            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#e2dfd8" />
+            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#f2f0ec" />
+            <path d="M5 318 C5 328 20 333 60 333 C100 333 115 328 115 318" stroke="#132b2c" stroke-width="3" fill="none" /><path d="M10 203 L20 203 M100 203 L110 203" stroke="#132b2c" stroke-width="3" /></g>
+      </svg>
+    </div>
+    <div id="cl-ext">
+      <div id="cl-world">
+        <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+        <defs>
+          <radialGradient id="cl-sky" cx="50%" cy="72%" r="85%">
+            <stop offset="0" stop-color="#f1c48a" />
+            <stop offset="0.5" stop-color="#9fb7b0" />
+            <stop offset="1" stop-color="#2a4a4b" />
+          </radialGradient>
+          <pattern id="cl-fins" width="24" height="84" patternUnits="userSpaceOnUse">
+            <rect width="24" height="84" fill="#f2c77d" />
+            <rect x="0" y="0" width="24" height="30" fill="#f8dca6" opacity="0.7" />
+            <rect x="0" y="0" width="9" height="84" fill="#c9b99c" />
+            <rect x="9" y="0" width="2" height="84" fill="#cdbfa6" />
+          </pattern>
+          <linearGradient id="cl-plaza" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e2d6c1" />
+            <stop offset="1" stop-color="#ece2d1" />
+          </linearGradient>
+          <linearGradient id="cl-abaya" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3a3a3d" />
+            <stop offset="0.45" stop-color="#18181a" />
+            <stop offset="1" stop-color="#0c0c0d" />
+          </linearGradient>
+          <linearGradient id="cl-doorlight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffaf0" />
+            <stop offset="1" stop-color="#f6e6c8" />
+          </linearGradient>
+          <clipPath id="cl-plaza-clip"><rect x="0" y="720" width="1920" height="360" /></clipPath>
+          <clipPath id="cl-portal-clip">
+            <path d="M840 720 L840 540 A120 120 0 0 1 1080 540 L1080 720 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- sky -->
+        <rect width="1920" height="740" fill="url(#cl-sky)" />
+        <!-- distant city -->
+        <g fill="#7f9893">
+          <rect x="70" y="560" width="46" height="160" />
+          <rect x="126" y="610" width="64" height="110" />
+          <rect x="1720" y="540" width="40" height="180" />
+          <rect x="1770" y="600" width="70" height="120" />
+          <path d="M1650 720 L1650 600 L1668 560 L1686 600 L1686 720 Z" />
+          <path d="M200 720 L200 640 L240 600 L280 640 L280 720 Z" />
+        </g>
+
+        <!-- plaza -->
+        <rect x="0" y="718" width="1920" height="362" fill="#b9a88a" />
+        <g clip-path="url(#cl-plaza-clip)" stroke="#d3c6ae" stroke-width="2">
+          <line x1="960" y1="712" x2="-1300" y2="1080" />
+          <line x1="960" y1="712" x2="-700" y2="1080" />
+          <line x1="960" y1="712" x2="-160" y2="1080" />
+          <line x1="960" y1="712" x2="380" y2="1080" />
+          <line x1="960" y1="712" x2="820" y2="1080" />
+          <line x1="960" y1="712" x2="1100" y2="1080" />
+          <line x1="960" y1="712" x2="1540" y2="1080" />
+          <line x1="960" y1="712" x2="2080" y2="1080" />
+          <line x1="960" y1="712" x2="2620" y2="1080" />
+          <line x1="960" y1="712" x2="3220" y2="1080" />
+          <line x1="0" y1="736" x2="1920" y2="736" />
+          <line x1="0" y1="760" x2="1920" y2="760" />
+          <line x1="0" y1="792" x2="1920" y2="792" />
+          <line x1="0" y1="836" x2="1920" y2="836" />
+          <line x1="0" y1="898" x2="1920" y2="898" />
+          <line x1="0" y1="984" x2="1920" y2="984" />
+        </g>
+        <!-- central walkway -->
+        <path d="M900 720 L1020 720 L1260 1080 L660 1080 Z" fill="#cbbb9d" />
+        <!-- building shadow on plaza (sun upper-left) -->
+        <path d="M1620 720 L1700 720 L1920 790 L1920 860 Z" fill="#cdbfa6" opacity="0.55" />
+
+        <!-- building -->
+        <g id="cl-building">
+          <rect x="300" y="300" width="1320" height="420" fill="url(#cl-fins)" />
+          <g id="cl-glow" opacity="0.35">
+            <rect x="300" y="636" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
+            <rect x="300" y="552" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
+            <rect x="300" y="468" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
+            <rect x="300" y="384" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
+            <rect x="300" y="300" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
+          </g>
+          <!-- floor slabs -->
+          <g fill="#f3ebdc">
+            <rect x="290" y="378" width="1340" height="8" />
+            <rect x="290" y="462" width="1340" height="8" />
+            <rect x="290" y="546" width="1340" height="8" />
+            <rect x="290" y="630" width="1340" height="8" />
+          </g>
+          <!-- side stone piers -->
+          <rect x="280" y="300" width="40" height="420" fill="#efe6d6" />
+          <rect x="1600" y="300" width="40" height="420" fill="#d8cbb4" />
+          <!-- canopy + fascia (signage band) -->
+          <rect x="200" y="244" width="1520" height="58" fill="#f6efe2" />
+          <rect x="200" y="300" width="1520" height="10" fill="#cdbfa6" opacity="0.8" />
+          <!-- portal surround -->
+          <path d="M800 720 L800 540 A160 160 0 0 1 1120 540 L1120 720 Z" fill="#f2e9d9" />
+          <path d="M1080 720 L1080 540 A120 120 0 0 0 1060 474 L1092 452 A160 160 0 0 1 1120 540 L1120 720 Z" fill="#dacdb7" />
+          <!-- portal interior -->
+          <g clip-path="url(#cl-portal-clip)">
+            <rect x="840" y="400" width="240" height="320" fill="url(#cl-doorlight)" />
+            <!-- hint of the gallery inside -->
+            <g fill="#132b2c" opacity="0.85">
+              <rect x="862" y="560" width="26" height="70" />
+              <rect x="898" y="556" width="28" height="78" />
+              <rect x="994" y="556" width="28" height="78" />
+              <rect x="1032" y="560" width="26" height="70" />
+            </g>
+            <rect x="840" y="690" width="240" height="30" fill="#efe1c7" />
+            <!-- glass doors -->
+            <g id="cl-door-l">
+              <rect x="840" y="400" width="120" height="320" fill="#a8d5cd" opacity="0.35" />
+              <rect x="956" y="400" width="4" height="320" fill="#132b2c" opacity="0.6" />
+            </g>
+            <g id="cl-door-r">
+              <rect x="960" y="400" width="120" height="320" fill="#a8d5cd" opacity="0.35" />
+              <rect x="960" y="400" width="4" height="320" fill="#132b2c" opacity="0.6" />
+            </g>
+          </g>
+        </g>
+
+        <!-- palms -->
+        <g id="cl-palms">
+          <g transform="translate(560 720) scale(0.55)">
+            <ellipse cx="90" cy="4" rx="120" ry="10" fill="#cdbfa6" opacity="0.5" />
+            <path d="M-6 0 L6 0 L4 -230 L-3 -230 Z" fill="#8a7458" />
+            <g fill="#3d5a45">
+              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
+              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
+              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
+              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
+              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
+              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
+              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
+              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
+            </g>
+          </g>
+          <g transform="translate(1360 720) scale(0.55)">
+            <ellipse cx="90" cy="4" rx="120" ry="10" fill="#cdbfa6" opacity="0.5" />
+            <path d="M-6 0 L6 0 L4 -230 L-3 -230 Z" fill="#8a7458" />
+            <g fill="#3d5a45">
+              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
+              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
+              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
+              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
+              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
+              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
+              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
+              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
+            </g>
+          </g>
+          <g transform="translate(300 860) scale(1.05)">
+            <ellipse cx="110" cy="6" rx="150" ry="14" fill="#cdbfa6" opacity="0.5" />
+            <path d="M-8 0 L8 0 L5 -230 L-4 -230 Z" fill="#8a7458" />
+            <g fill="#36533f">
+              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
+              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
+              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
+              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
+              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
+              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
+              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
+              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
+            </g>
+          </g>
+          <g transform="translate(1620 860) scale(1.05)">
+            <ellipse cx="110" cy="6" rx="150" ry="14" fill="#cdbfa6" opacity="0.5" />
+            <path d="M-8 0 L8 0 L5 -230 L-4 -230 Z" fill="#8a7458" />
+            <g fill="#36533f">
+              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
+              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
+              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
+              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
+              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
+              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
+              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
+              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
+            </g>
+          </g>
+        </g>
+
+        
+      </svg>
+        <div id="cl-sign"><span class="ar">معهد 2050</span><span class="bar"></span><span class="en">THE 2050 INSTITUTE</span></div>
+      </div>
+      <div id="cl-scrim"></div>
+      <div id="cl-card">
+        <div id="cl-lock"><span class="ar">معهد 2050</span><span class="bar"></span><span class="en">THE 2050 INSTITUTE</span></div>
+        <div id="cl-tag"><span id="cl-g1">Discover the future.</span><span id="cl-g2">Develop your potential.</span><span id="cl-g3"><b>Become what comes next.</b></span></div>
+      </div>
+      <div id="cl-foot">Concept proposal for discussion · Partners, programmes and outcomes shown are illustrative</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#cl-ext", { autoAlpha: 0 });
+      gsap.set(["#cl-lock", "#cl-g1", "#cl-g2", "#cl-g3", "#cl-foot"], { opacity: 0 });
+      tl.fromTo("#cl-atr", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+
+      // new visitors arrive; new profiles land on the gallery wall
+      tl.fromTo("#clv1", { x: 1960, y: 720, scale: 1.1, svgOrigin: "60 336" }, { x: 1240, duration: 3.4, ease: "power1.out" }, 0);
+      tl.fromTo("#clv2", { x: 2140, y: 735, scale: 1.0, svgOrigin: "60 336" }, { x: 1480, duration: 3.4, ease: "power1.out" }, 0.2);
+      tl.fromTo("#clv3", { x: 2320, y: 740, scale: 1.12, svgOrigin: "60 336" }, { x: 1660, duration: 3.4, ease: "power1.out" }, 0.4);
+      tl.fromTo(["#clv1 > *", "#clv2 > *", "#clv3 > *"], { y: 0 }, { y: -6, duration: 0.34, repeat: 9, yoyo: true, ease: "sine.inOut" }, 0);
+      tl.fromTo(".cl-scr .ga-ico *", { strokeDasharray: "100 120", strokeDashoffset: 0 }, { strokeDashoffset: 0, duration: 0.1 }, 0);
+      tl.fromTo(".cl-scr.isnew", { rotationY: 90, transformPerspective: 1200 }, { rotationY: 0, duration: 0.6, stagger: 0.4, ease: "expo.out" }, 1.1);
+      tl.fromTo(".cl-new", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.4, ease: "expo.out" }, 1.5);
+
+      // pull back to the institute at dusk
+      tl.set("#cl-ext", { autoAlpha: 1 }, 3.2);
+      tl.fromTo("#cl-ext", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 3.2);
+      tl.fromTo("#cl-world", { scale: 3.2, transformOrigin: "960px 600px" }, { scale: 1, duration: 2.6, ease: "power3.out" }, 3.2);
+      tl.set("#cl-atr", { autoAlpha: 0 }, 3.85);
+      tl.fromTo("#cl-glow", { opacity: 0.35 }, { opacity: 1, duration: 2.0, ease: "power2.inOut" }, 3.4);
+
+      // the mark
+      tl.to("#cl-sign", { opacity: 0, duration: 0.4, ease: "power2.in" }, 5.3);
+      tl.to("#cl-scrim", { opacity: 0.82, duration: 0.6, ease: "power2.inOut" }, 5.4);
+      tl.fromTo("#cl-lock .ar", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 5.8);
+      tl.set("#cl-lock", { opacity: 1 }, 5.8);
+      tl.fromTo("#cl-lock .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "expo.out" }, 6.05);
+      tl.fromTo("#cl-lock .en", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 6.2);
+      tl.fromTo("#cl-g1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 8.0);
+      tl.fromTo("#cl-g2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 9.5);
+      tl.fromTo("#cl-g3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 11.05);
+      tl.fromTo("#cl-foot", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 11.7);
+
+      window.__timelines["closing"] = tl;
+    })();
+  </script>
+</template>
