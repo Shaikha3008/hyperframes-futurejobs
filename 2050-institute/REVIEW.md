@@ -55,6 +55,9 @@ texts as variables, so the two roots mount the same files with different values.
   collided with the canopy during the push, montage frames stacked, the consent card was too small
   and too brief, kit modules were visible outside the case, gold text failed contrast on light
   grounds, the kit had a dead stretch, and a toggle overlapped its label.
+- **Rendered files:** both are 120.0 s, 1920×1080, H.264 + AAC, about 27 MB each. Measured loudness
+  is −18.6 LUFS integrated with a −1.2 dBFS peak: no clipping, and slightly quiet for social but fine
+  for a meeting-room screen.
 - **Sound** was measured, not heard. Voice is local Kokoro TTS (voice `af_heart`, speed 0.95), and
   scenes are cued to sentence pauses found with FFmpeg. Sound effects are from the bundled Pixabay set.
 
