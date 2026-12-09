@@ -1,168 +1,147 @@
-<html data-composition-variables='[{"id":"pick","type":"enum","label":"Chosen path","default":"a","options":[{"value":"a","label":"Climate Retrofitter"},{"value":"b","label":"Care Technologist"}]}]'>
+<html data-composition-variables='[{"id": "pick", "type": "enum", "label": "Chosen path", "default": "a", "options": [{"value": "a", "label": "Climate Retrofitter"}, {"value": "b", "label": "Care Technologist"}]}]'>
 <body>
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #efe6d6;
-    }
-    #ch-cam {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 1080px;
-    }
-    #ch-svg {
-      position: absolute;
-      left: 0;
-      top: 0;
-    }
-    .ch-lab {
-      position: absolute;
-      top: 918px;
-      width: 520px;
-      text-align: center;
-    }
-    .ch-lab .en {
-      font-size: 40px;
-      font-weight: 500;
-      color: var(--teal-deep);
-    }
-    .ch-lab .ar {
-      font-size: 30px;
-      font-weight: 600;
-      color: var(--ink-soft);
-      direction: rtl;
-    }
-    #ch-t1,
-    #ch-t2 {
-      left: 0;
-      width: 1920px;
-      text-align: center;
-      top: 46px;
-      font-size: 64px;
-    }
+#root { position: absolute; inset: 0; overflow: hidden; background: #f0e4cf; }
+    #ch-plate { transform-origin: 0 0; }
+    .ch-port { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .ch-port img { position: absolute; }
+    #ch-rims { position: absolute; left: 0; top: 0; }
+    #ch-tab { width: 886px; height: 600px; }
+    .ch-ui { position: absolute; left: 0; top: 0; width: 886px; height: 600px; background: radial-gradient(circle at 50% 45%, #12403e 0%, #061a1b 75%); }
+    .ch-ui .q { position: absolute; left: 0; width: 886px; top: 90px; text-align: center; font-size: 52px; font-weight: 300; color: #eaf7f4; }
+    .ch-ui .mic { position: absolute; left: 383px; top: 250px; width: 120px; height: 120px; border-radius: 50%; background: #8fe8d8; box-shadow: 0 0 60px #8fe8d8; }
+    #ch-rims polyline { fill: none; stroke-width: 6; stroke-dasharray: 100; stroke-dashoffset: 100; }
+    .ch-name { position: absolute; width: 640px; text-align: center; font-size: 38px; font-weight: 500; color: #fbf6ec; opacity: 0;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55); }
+    .ch-name small { display: block; font-family: "Plex Arabic", sans-serif; font-size: 32px; font-weight: 600; color: var(--hud-gold); }
+    .ch-name.t small { color: var(--hud); }
+    #ch-scrim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: linear-gradient(180deg, rgba(10, 8, 4, 0.55) 0%, rgba(10, 8, 4, 0) 30%, rgba(10, 8, 4, 0) 62%, rgba(10, 8, 4, 0.55) 100%); }
+    #ch-t1 { left: 0; width: 1920px; top: 160px; text-align: center; font-size: 62px; }
+    #ch-t2 { left: 0; width: 1920px; top: 160px; text-align: center; font-size: 62px; }
+    #ch-sel { position: absolute; font-family: "Plex Mono", monospace; font-size: 28px; letter-spacing: 0.2em; padding: 8px 16px; opacity: 0;
+      background: var(--hud-gold); color: #1a1406; }
+    #ch-wash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+    #ch-in { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #071a1b; }
+
+    .chap { position: absolute; right: 200px; top: 96px; font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase; color: rgba(251, 246, 236, 0.85); white-space: nowrap; }
+    .chap b { color: var(--hud-gold); font-weight: 500; }
   </style>
   <div id="root" data-composition-id="choose" data-width="1920" data-height="1080">
-    <div id="ch-cam">
-      <svg id="ch-svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-        <defs>
-          <clipPath id="ch-clip-a"><path d="M400 900 L400 380 A220 220 0 0 1 840 380 L840 900 Z" /></clipPath>
-          <clipPath id="ch-clip-b"><path d="M1080 900 L1080 380 A220 220 0 0 1 1520 380 L1520 900 Z" /></clipPath>
-          <linearGradient id="ch-sky-a" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fbe7bf" /><stop offset="0.7" stop-color="#f4b866" /><stop offset="1" stop-color="#ec9a4c" />
-          </linearGradient>
-          <linearGradient id="ch-sky-b" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#d4ece7" /><stop offset="1" stop-color="#8fc2b6" />
-          </linearGradient>
-        </defs>
-        <!-- floor -->
-        <rect x="0" y="900" width="1920" height="180" fill="#e3d7c2" />
-        <rect x="0" y="896" width="1920" height="6" fill="#d4c6ad" />
-
-        <!-- portal A surround -->
-        <path d="M370 900 L370 380 A250 250 0 0 1 870 380 L870 900 Z" fill="#e6dccb" />
-        <path d="M840 900 L840 380 A220 220 0 0 0 806 263 L832 246 A250 250 0 0 1 870 380 L870 900 Z" fill="#d3c4aa" />
-        <g id="ch-pa" clip-path="url(#ch-clip-a)">
-          <rect x="400" y="150" width="440" height="760" fill="url(#ch-sky-a)" />
-          <circle cx="720" cy="330" r="48" fill="#fff4dc" />
-          <g id="ch-shimmer" fill="none" stroke="#e2703a" stroke-width="3" opacity="0.7" stroke-linecap="round">
-            <path stroke-dasharray="14 10" d="M430 560 C460 548 490 572 520 560 C550 548 580 572 610 560 C640 548 670 572 700 560 C730 548 760 572 790 560 C820 548 850 572 880 560" />
-            <path stroke-dasharray="14 10" d="M410 600 C440 588 470 612 500 600 C530 588 560 612 590 600 C620 588 650 612 680 600 C710 588 740 612 770 600 C800 588 830 612 860 600" />
-          </g>
-          <rect x="400" y="680" width="130" height="220" fill="#d9713c" />
-          <rect x="400" y="670" width="130" height="12" fill="#b85b30" />
-          <rect x="540" y="640" width="150" height="260" fill="#e58a4a" />
-          <rect x="540" y="630" width="150" height="12" fill="#c46a36" />
-          <rect x="700" y="700" width="140" height="200" fill="#d9713c" />
-          <rect x="700" y="690" width="140" height="12" fill="#b85b30" />
-          <g fill="#f6e3c0">
-            <rect x="420" y="720" width="26" height="30" /><rect x="470" y="720" width="26" height="30" />
-            <rect x="560" y="680" width="26" height="30" /><rect x="610" y="680" width="26" height="30" /><rect x="560" y="740" width="26" height="30" /><rect x="610" y="740" width="26" height="30" />
-            <rect x="720" y="740" width="26" height="30" /><rect x="770" y="740" width="26" height="30" />
-          </g>
-          <path d="M530 640 L700 610 L700 618 L530 648 Z" fill="#529a87" />
-          <path d="M690 690 L840 660 L840 668 L690 698 Z" fill="#529a87" />
-          <rect id="ch-dim-a" x="380" y="140" width="480" height="780" fill="#e6dccb" opacity="0.86" />
-        </g>
-        <path id="ch-ring-a" d="M400 900 L400 380 A220 220 0 0 1 840 380 L840 900" fill="none" stroke="#c99d59" stroke-width="6" opacity="0" />
-
-        <!-- portal B surround -->
-        <path d="M1050 900 L1050 380 A250 250 0 0 1 1550 380 L1550 900 Z" fill="#e6dccb" />
-        <path d="M1520 900 L1520 380 A220 220 0 0 0 1486 263 L1512 246 A250 250 0 0 1 1550 380 L1550 900 Z" fill="#d3c4aa" />
-        <g id="ch-pb" clip-path="url(#ch-clip-b)">
-          <rect x="1080" y="150" width="440" height="760" fill="url(#ch-sky-b)" />
-          <!-- tablet with a simple, large-type call screen -->
-          <rect x="1160" y="420" width="280" height="210" rx="18" fill="#132b2c" />
-          <rect x="1174" y="434" width="252" height="182" rx="8" fill="#f4eee3" />
-          <circle cx="1240" cy="500" r="30" fill="#c99d59" />
-          <circle cx="1240" cy="490" r="11" fill="#f4eee3" /><path d="M1222 518 C1226 506 1254 506 1258 518 Z" fill="#f4eee3" />
-          <circle cx="1360" cy="500" r="30" fill="#609fbd" />
-          <circle cx="1360" cy="490" r="11" fill="#f4eee3" /><path d="M1342 518 C1346 506 1374 506 1378 518 Z" fill="#f4eee3" />
-          <rect x="1214" y="552" width="172" height="44" rx="22" fill="#529a87" />
-          <path d="M1286 566 c4 -4 8 -4 10 0 l4 4 c2 2 2 6 0 8 l-2 2 c4 6 8 10 14 14 l2 -2 c2 -2 6 -2 8 0 l4 4 c4 2 4 6 0 10" fill="none" stroke="#f4eee3" stroke-width="3" stroke-linecap="round" />
-          <!-- voice waveform -->
-          <g id="ch-wave" fill="#132b2c">
-            <rect x="1200" y="676" width="12" height="40" rx="6" /><rect x="1224" y="664" width="12" height="64" rx="6" /><rect x="1248" y="684" width="12" height="24" rx="6" />
-            <rect x="1272" y="656" width="12" height="80" rx="6" /><rect x="1296" y="672" width="12" height="48" rx="6" /><rect x="1320" y="660" width="12" height="72" rx="6" />
-            <rect x="1344" y="680" width="12" height="32" rx="6" /><rect x="1368" y="668" width="12" height="56" rx="6" /><rect x="1392" y="684" width="12" height="24" rx="6" />
-          </g>
-          <rect x="1080" y="790" width="440" height="110" fill="#7fb5a8" />
-          <rect id="ch-dim-b" x="1060" y="140" width="480" height="780" fill="#e6dccb" opacity="0.86" />
-        </g>
-        <path id="ch-ring-b" d="M1080 900 L1080 380 A220 220 0 0 1 1520 380 L1520 900" fill="none" stroke="#a8d5cd" stroke-width="6" opacity="0" />
-
-        <g id="ch-fig"><defs><linearGradient id="chf-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3a3d" /><stop offset="0.45" stop-color="#18181a" /><stop offset="1" stop-color="#0c0c0d" /></linearGradient></defs>
-            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
-            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#chf-body)" />
-            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#232326" />
-            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#26262a" />
-            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#0a0a0b" />
-            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#141416" />
-            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#3b3b3f" />
-            <path d="M5 318 C5 328 20 333 60 333 C100 333 115 328 115 318" stroke="#c99d59" stroke-width="3" fill="none" /><path d="M10 203 L20 203 M100 203 L110 203" stroke="#c99d59" stroke-width="3" /></g>
+<div id="ch-plate" class="plate">
+      <img class="bg" src="assets/plates/portals.jpg" alt="" />
+      <div class="ch-port" style="clip-path:polygon(273.9px 840.9px, 298.9px 635.3px, 348.0px 490.9px, 416.9px 388.1px, 498.4px 328.0px, 584.6px 311.0px, 667.8px 336.2px, 740.9px 401.2px, 797.7px 503.0px, 833.5px 640.0px, 844.7px 831.2px)"><img id="ch-iw" src="assets/plates/district-before.jpg" alt="" style="left:-1px;top:246px;width:1120px;height:630px" /></div>
+      <div class="ch-port" style="clip-path:polygon(1073.2px 827.4px, 1083.7px 642.1px, 1116.8px 511.6px, 1168.1px 418.3px, 1231.9px 363.4px, 1301.8px 347.6px, 1371.3px 370.1px, 1434.3px 429.0px, 1485.8px 521.5px, 1521.4px 645.9px, 1539.3px 819.5px)"><div id="ch-it" style="position:absolute;left:746px;top:272px;width:1120px;height:630px">
+        <img src="assets/plates/home.jpg" alt="" style="position:absolute;left:0;top:0;width:1120px;height:630px" />
+        <div id="ch-tab" class="map" data-layout-ignore><div class="ch-ui"><div class="q">How can I help you today?</div><div class="mic"></div></div></div></div></div>
+      <svg id="ch-rims" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <polyline id="ch-rw" points="273.9,840.9 298.9,635.3 348.0,490.9 416.9,388.1 498.4,328.0 584.6,311.0 667.8,336.2 740.9,401.2 797.7,503.0 833.5,640.0 844.7,831.2" pathLength="100" style="stroke:#f2c27a" />
+        <polyline id="ch-rt" points="1073.2,827.4 1083.7,642.1 1116.8,511.6 1168.1,418.3 1231.9,363.4 1301.8,347.6 1371.3,370.1 1434.3,429.0 1485.8,521.5 1521.4,645.9 1539.3,819.5" pathLength="100" style="stroke:#8fe8d8" />
       </svg>
-      <div class="ch-lab" id="ch-la" style="left: 360px"><div class="en">Climate Retrofitter</div><div class="ar">أخصائي التحديث المناخي</div></div>
-      <div class="ch-lab" id="ch-lb" style="left: 1040px"><div class="en">Care Technologist</div><div class="ar">تقني الرعاية</div></div>
     </div>
-    <div id="ch-t1" class="ttl"><span class="w">Two</span> <span class="w">possibilities.</span> <span class="w">Two</span> <span class="w">different</span> <span class="w">futures.</span></div>
-    <div id="ch-t2" class="ttl"><span class="w">Which</span> <span class="w">would</span> <span class="w"><b>you</b></span> <span class="w"><b>choose?</b></span></div>
+    <div id="ch-scrim"></div>
+    <div id="ch-nw" class="ch-name" style="left:239px;top:871px">Climate Retrofitter<small>أخصائي التحديث المناخي</small></div>
+    <div id="ch-nt" class="ch-name t" style="left:986px;top:857px">Care Technologist<small>تقني الرعاية</small></div>
+    <div id="ch-t1" class="cine"><span class="w">Two</span> <span class="w">possibilities.</span> <span class="w"><b>Two</b></span> <span class="w"><b>different</b></span> <span class="w"><b>futures.</b></span></div>
+    <div id="ch-t2" class="cine"><span class="w">Which</span> <span class="w">would</span> <span class="w"><b>you</b></span> <span class="w">choose?</span></div>
+    <div id="ch-sel">SELECTED</div>
+    <div id="ch-chap" class="chap"><b>04</b> — Choice</div>
+    <div id="ch-wash"></div>
+    <div id="ch-in"></div>
   </div>
   <script>
     (function () {
-      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
-      const pick = vars.pick === "b" ? "b" : "a";
+
+      const H = {
+        solve(A, b) {
+          const n = b.length, M = A.map((r, i) => r.concat([b[i]]));
+          for (let c = 0; c < n; c++) {
+            let p = c;
+            for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+            const tmp = M[c]; M[c] = M[p]; M[p] = tmp;
+            for (let r = 0; r < n; r++) {
+              if (r === c) continue;
+              const f = M[r][c] / M[c][c];
+              for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+            }
+          }
+          return M.map((r, i) => r[n] / r[i]);
+        },
+        m3d(w, h, q) {
+          const s = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+          for (let i = 0; i < 4; i++) {
+            const x = s[i][0], y = s[i][1], u = q[i][0], v = q[i][1];
+            A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+            A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+          }
+          const k = H.solve(A, b);
+          return "matrix3d(" + [k[0], k[3], 0, k[6], k[1], k[4], 0, k[7], 0, 0, 1, 0, k[2], k[5], 0, 1].join(",") + ")";
+        },
+        map(id, w, h, q) { document.getElementById(id).style.transform = H.m3d(w, h, q); },
+        centre(q) { return [(q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4]; },
+        GL: "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#<>+",
+        scramble(text, p, seed) {
+          let out = "";
+          const n = text.length, k = Math.floor(p * n);
+          for (let i = 0; i < n; i++) {
+            const c = text[i];
+            if (i < k || c === " " || c === "·") { out += c; continue; }
+            const r = Math.abs(Math.sin((i + 1) * 12.9898 + seed * 78.233 + Math.floor(p * 28) * 3.17)) * 43758.5453;
+            out += H.GL[Math.floor((r - Math.floor(r)) * H.GL.length)];
+          }
+          return out;
+        },
+        decipher(tl, sel, t, dur) {
+          document.querySelectorAll(sel).forEach((el, j) => {
+            const text = el.textContent, o = { p: 0 };
+            tl.fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: "none", onUpdate: () => { el.textContent = H.scramble(text, o.p, j + text.length); } }, t);
+            tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+          });
+        },
+        words(tl, sel, t) {
+          tl.fromTo(sel + " .w", { opacity: 0, y: 22, filter: "blur(10px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: 0.07, ease: "power3.out" }, t);
+        },
+        out(tl, sel, t, d) {
+          tl.to(sel, { opacity: 0, y: -12, filter: "blur(8px)", duration: d || 0.4, ease: "power2.in" }, t);
+        },
+        count(tl, sel, a, b, t, dur, suffix) {
+          const el = document.querySelector(sel), o = { v: a };
+          tl.fromTo(o, { v: a }, { v: b, duration: dur, ease: "power2.inOut", onUpdate: () => { el.textContent = Math.round(o.v) + (suffix || ""); } }, t);
+        },
+        draw(tl, sel, t, dur, ease) {
+          tl.fromTo(sel, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut", stagger: 0.08 }, t);
+        },
+      };
       const tl = gsap.timeline({ paused: true });
 
-      // whip in from the research room
-      tl.fromTo("#ch-cam", { x: 300, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0);
-      tl.set("#ch-fig", { x: 900, y: 728, scale: 1.0, svgOrigin: "60 336" }, 0);
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const pick = vars.pick === "b" ? "b" : "a";
+      const P = pick === "a" ? { x: 559.3, y: 576.0, top: 311.0, rim: "#ch-rw", other: "#ch-rt", name: "#ch-nw", oname: "#ch-nt", wash: "#2a1a08" }
+                             : { x: 1306.2, y: 587.5, top: 347.6, rim: "#ch-rt", other: "#ch-rw", name: "#ch-nt", oname: "#ch-nw", wash: "#071a1b" };
+      document.getElementById("ch-sel").style.left = (P.x - 70) + "px";
+      document.getElementById("ch-sel").style.top = (P.top - 70) + "px";
+      document.getElementById("ch-wash").style.background = P.wash;
+      H.map("ch-tab", 886, 600, [[324.7416666666667, 143.8675], [801.7041666666667, 147.89249999999998], [791.9274999999999, 486.29583333333335], [307.0725, 464.47333333333336]]);
+      tl.fromTo("#ch-in", { opacity: 1 }, { opacity: 0, duration: 0.7, ease: "power2.out" }, 0);
+      tl.fromTo("#ch-plate", { scale: 1.06 }, { scale: 1, duration: 6, ease: "power1.out", transformOrigin: "960px 600px" }, 0);
+      tl.fromTo(["#ch-iw", "#ch-it"], { scale: 1.15 }, { scale: 1, duration: 7, ease: "none" }, 0);
+      tl.fromTo("#ch-chap", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.5);
 
-      // "Two possibilities" — each portal lights in turn
-      tl.fromTo("#ch-t1 .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power3.out" }, 1.0);
-      tl.to("#ch-dim-a", { opacity: 0, duration: 0.6, ease: "power2.out" }, 1.05);
-      tl.fromTo("#ch-la", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.2);
-      tl.to("#ch-dim-b", { opacity: 0, duration: 0.6, ease: "power2.out" }, 2.25);
-      tl.fromTo("#ch-lb", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.4);
-      tl.fromTo("#ch-shimmer path", { strokeDashoffset: 0 }, { strokeDashoffset: -120, duration: 6, ease: "none" }, 1.0);
-      tl.fromTo("#ch-wave rect", { scaleY: 0.5, svgOrigin: "1300 696" }, { scaleY: 1.2, duration: 0.3, stagger: { each: 0.05, yoyo: true, repeat: 13 }, ease: "sine.inOut" }, 2.3);
-
-      tl.to("#ch-t1", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.35);
-      tl.fromTo("#ch-t2 .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power3.out" }, 3.55);
-
-      // the choice (hold above is the pause for an audience vote)
-      const chosen = pick === "a" ? "a" : "b";
-      const other = pick === "a" ? "b" : "a";
-      tl.to("#ch-ring-" + chosen, { opacity: 1, duration: 0.3, ease: "power2.out" }, 5.7);
-      tl.to("#ch-dim-" + other, { opacity: 0.6, duration: 0.4, ease: "power2.out" }, 5.7);
-      tl.to("#ch-l" + other, { opacity: 0.35, duration: 0.4, ease: "power2.out" }, 5.7);
-      tl.to("#ch-t2", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 6.0);
-      tl.to("#ch-fig", { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.0);
-      tl.to("#ch-cam", { scale: 7, transformOrigin: pick === "a" ? "620px 560px" : "1300px 560px", duration: 0.95, ease: "power3.in" }, 6.05);
-
+      H.draw(tl, "#ch-rims polyline", 0.5, 1.2);
+      tl.fromTo(["#ch-nw", "#ch-nt"], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "power3.out" }, 1.2);
+      H.words(tl, "#ch-t1", 1.0);
+      H.out(tl, "#ch-t1", 3.2, 0.35);
+      H.words(tl, "#ch-t2", 3.5);
+      // the choice
+      tl.to(P.rim, { strokeWidth: 12, duration: 0.35, ease: "expo.out" }, 5.6);
+      tl.to([P.other, P.oname], { opacity: 0.25, duration: 0.4, ease: "power2.out" }, 5.6);
+      tl.fromTo("#ch-sel", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 5.65);
+      tl.to(["#ch-t2", "#ch-sel", P.name, "#ch-chap"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.0);
+      tl.to("#ch-plate", { scale: 6, duration: 1.0, ease: "power3.in", transformOrigin: P.x + "px " + P.y + "px" }, 6.0);
+      tl.fromTo("#ch-wash", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.in" }, 6.65);
       window.__timelines["choose"] = tl;
     })();
   </script>

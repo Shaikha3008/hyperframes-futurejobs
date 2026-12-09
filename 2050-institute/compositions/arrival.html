@@ -1,341 +1,137 @@
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #f6ebd8;
-    }
-    #ar-cam,
-    #ar-world {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 1080px;
-    }
-    #ar-world svg {
-      position: absolute;
-      left: 0;
-      top: 0;
-    }
-    #ar-sign {
-      position: absolute;
-      left: 560px;
-      top: 254px;
-      width: 800px;
-      height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 26px;
-      font-size: 30px;
-      color: var(--sand);
-      white-space: nowrap;
-    }
-    #ar-sign .en {
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      font-size: 28px;
-    }
-    #ar-sign .ar {
-      font-weight: 700;
-      font-size: 32px;
-    }
-    #ar-sign .bar {
-      width: 2px;
-      height: 30px;
-      background: var(--gold);
-    }
-    .ar-t {
-      left: 140px;
-      top: 64px;
-      color: var(--teal-deep);
-    }
-    #ar-flash {
-      position: absolute;
-      inset: 0;
-      background: #fff6e6;
-      opacity: 0;
-    }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0d1a1b; }
+    #ar-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #ar-vid, #ar-last { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #ar-sign { width: 1260px; height: 100px; }
+    #ar-sign-in { width: 1260px; height: 100px; display: flex; align-items: center; justify-content: center; gap: 40px; white-space: nowrap; opacity: 0; }
+    #ar-sign .en { font-weight: 500; font-size: 50px; letter-spacing: 0.3em; color: #effffc;
+      text-shadow: 0 0 14px rgba(143, 232, 216, 0.95), 0 0 36px rgba(143, 232, 216, 0.55); }
+    #ar-sign .ar { font-weight: 700; font-size: 60px; color: #effffc; text-shadow: 0 0 14px rgba(143, 232, 216, 0.95), 0 0 36px rgba(143, 232, 216, 0.55); }
+    #ar-sign .bar { width: 4px; height: 64px; background: var(--hud-gold); box-shadow: 0 0 12px var(--hud-gold); }
+    #ar-scrim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: linear-gradient(180deg, rgba(4, 10, 12, 0.6) 0%, rgba(4, 10, 12, 0) 24%, rgba(4, 10, 12, 0) 46%, rgba(4, 10, 12, 0.78) 100%); }
+    #ar-flash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0;
+      background: radial-gradient(circle at 50% 52%, #fffaf0 0%, #ffeccb 40%, #f6d6a2 100%); }
+    #ar-l1 { left: 200px; top: 800px; }
+    #ar-l2 { left: 200px; top: 760px; }
+    #ar-l3 { left: 200px; top: 836px; }
+    #ar-l4 { left: 200px; top: 760px; font-size: 72px; }
+    #ar-lbl { left: 200px; top: 96px; color: rgba(251, 246, 236, 0.85); }
+
+    .chap { position: absolute; right: 200px; top: 96px; font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase; color: rgba(251, 246, 236, 0.85); white-space: nowrap; }
+    .chap b { color: var(--hud-gold); font-weight: 500; }
   </style>
   <div id="root" data-composition-id="arrival" data-width="1920" data-height="1080">
-    <div id="ar-cam">
-    <div id="ar-world">
-      <svg width="1920" height="1080" viewBox="0 0 1920 1080">
-        <defs>
-          <radialGradient id="ar-sky" cx="50%" cy="72%" r="85%">
-            <stop offset="0" stop-color="#f8ecd6" />
-            <stop offset="0.55" stop-color="#eef0e4" />
-            <stop offset="1" stop-color="#d6e8e8" />
-          </radialGradient>
-          <pattern id="ar-fins" width="24" height="84" patternUnits="userSpaceOnUse">
-            <rect width="24" height="84" fill="#3c5a5a" />
-            <rect x="0" y="0" width="24" height="30" fill="#5f8584" opacity="0.55" />
-            <rect x="0" y="0" width="9" height="84" fill="#e9dfcd" />
-            <rect x="9" y="0" width="2" height="84" fill="#cdbfa6" />
-          </pattern>
-          <linearGradient id="ar-plaza" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e2d6c1" />
-            <stop offset="1" stop-color="#ece2d1" />
-          </linearGradient>
-          <linearGradient id="ar-abaya" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#3a3a3d" />
-            <stop offset="0.45" stop-color="#18181a" />
-            <stop offset="1" stop-color="#0c0c0d" />
-          </linearGradient>
-          <linearGradient id="ar-doorlight" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fffaf0" />
-            <stop offset="1" stop-color="#f6e6c8" />
-          </linearGradient>
-          <clipPath id="ar-plaza-clip"><rect x="0" y="720" width="1920" height="360" /></clipPath>
-          <clipPath id="ar-portal-clip">
-            <path d="M840 720 L840 540 A120 120 0 0 1 1080 540 L1080 720 Z" />
-          </clipPath>
-        </defs>
-
-        <!-- sky -->
-        <rect width="1920" height="740" fill="url(#ar-sky)" />
-        <!-- distant city -->
-        <g fill="#e2dbcd">
-          <rect x="70" y="560" width="46" height="160" />
-          <rect x="126" y="610" width="64" height="110" />
-          <rect x="1720" y="540" width="40" height="180" />
-          <rect x="1770" y="600" width="70" height="120" />
-          <path d="M1650 720 L1650 600 L1668 560 L1686 600 L1686 720 Z" />
-          <path d="M200 720 L200 640 L240 600 L280 640 L280 720 Z" />
-        </g>
-
-        <!-- plaza -->
-        <rect x="0" y="718" width="1920" height="362" fill="url(#ar-plaza)" />
-        <g clip-path="url(#ar-plaza-clip)" stroke="#d3c6ae" stroke-width="2">
-          <line x1="960" y1="712" x2="-1300" y2="1080" />
-          <line x1="960" y1="712" x2="-700" y2="1080" />
-          <line x1="960" y1="712" x2="-160" y2="1080" />
-          <line x1="960" y1="712" x2="380" y2="1080" />
-          <line x1="960" y1="712" x2="820" y2="1080" />
-          <line x1="960" y1="712" x2="1100" y2="1080" />
-          <line x1="960" y1="712" x2="1540" y2="1080" />
-          <line x1="960" y1="712" x2="2080" y2="1080" />
-          <line x1="960" y1="712" x2="2620" y2="1080" />
-          <line x1="960" y1="712" x2="3220" y2="1080" />
-          <line x1="0" y1="736" x2="1920" y2="736" />
-          <line x1="0" y1="760" x2="1920" y2="760" />
-          <line x1="0" y1="792" x2="1920" y2="792" />
-          <line x1="0" y1="836" x2="1920" y2="836" />
-          <line x1="0" y1="898" x2="1920" y2="898" />
-          <line x1="0" y1="984" x2="1920" y2="984" />
-        </g>
-        <!-- central walkway -->
-        <path d="M900 720 L1020 720 L1260 1080 L660 1080 Z" fill="#efe6d6" />
-        <!-- building shadow on plaza (sun upper-left) -->
-        <path d="M1620 720 L1700 720 L1920 790 L1920 860 Z" fill="#cdbfa6" opacity="0.55" />
-
-        <!-- building -->
-        <g id="ar-building">
-          <rect x="300" y="300" width="1320" height="420" fill="url(#ar-fins)" />
-          <g id="ar-glow" opacity="0">
-            <rect x="300" y="636" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
-            <rect x="300" y="552" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
-            <rect x="300" y="468" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
-            <rect x="300" y="384" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
-            <rect x="300" y="300" width="1320" height="84" fill="#f2d8a4" opacity="0.5" />
-          </g>
-          <!-- floor slabs -->
-          <g fill="#f3ebdc">
-            <rect x="290" y="378" width="1340" height="8" />
-            <rect x="290" y="462" width="1340" height="8" />
-            <rect x="290" y="546" width="1340" height="8" />
-            <rect x="290" y="630" width="1340" height="8" />
-          </g>
-          <!-- side stone piers -->
-          <rect x="280" y="300" width="40" height="420" fill="#efe6d6" />
-          <rect x="1600" y="300" width="40" height="420" fill="#d8cbb4" />
-          <!-- canopy + fascia (signage band) -->
-          <rect x="200" y="244" width="1520" height="58" fill="#f6efe2" />
-          <rect x="200" y="300" width="1520" height="10" fill="#cdbfa6" opacity="0.8" />
-          <!-- portal surround -->
-          <path d="M800 720 L800 540 A160 160 0 0 1 1120 540 L1120 720 Z" fill="#f2e9d9" />
-          <path d="M1080 720 L1080 540 A120 120 0 0 0 1060 474 L1092 452 A160 160 0 0 1 1120 540 L1120 720 Z" fill="#dacdb7" />
-          <!-- portal interior -->
-          <g clip-path="url(#ar-portal-clip)">
-            <rect x="840" y="400" width="240" height="320" fill="url(#ar-doorlight)" />
-            <!-- hint of the gallery inside -->
-            <g fill="#132b2c" opacity="0.85">
-              <rect x="862" y="560" width="26" height="70" />
-              <rect x="898" y="556" width="28" height="78" />
-              <rect x="994" y="556" width="28" height="78" />
-              <rect x="1032" y="560" width="26" height="70" />
-            </g>
-            <rect x="840" y="690" width="240" height="30" fill="#efe1c7" />
-            <!-- glass doors -->
-            <g id="ar-door-l">
-              <rect x="840" y="400" width="120" height="320" fill="#a8d5cd" opacity="0.35" />
-              <rect x="956" y="400" width="4" height="320" fill="#132b2c" opacity="0.6" />
-            </g>
-            <g id="ar-door-r">
-              <rect x="960" y="400" width="120" height="320" fill="#a8d5cd" opacity="0.35" />
-              <rect x="960" y="400" width="4" height="320" fill="#132b2c" opacity="0.6" />
-            </g>
-          </g>
-        </g>
-
-        <!-- palms -->
-        <g id="ar-palms">
-          <g transform="translate(560 720) scale(0.55)">
-            <ellipse cx="90" cy="4" rx="120" ry="10" fill="#cdbfa6" opacity="0.5" />
-            <path d="M-6 0 L6 0 L4 -230 L-3 -230 Z" fill="#8a7458" />
-            <g fill="#5e7f5b">
-              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
-              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
-              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
-              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
-              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
-              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
-              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
-              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
-            </g>
-          </g>
-          <g transform="translate(1360 720) scale(0.55)">
-            <ellipse cx="90" cy="4" rx="120" ry="10" fill="#cdbfa6" opacity="0.5" />
-            <path d="M-6 0 L6 0 L4 -230 L-3 -230 Z" fill="#8a7458" />
-            <g fill="#5e7f5b">
-              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
-              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
-              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
-              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
-              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
-              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
-              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
-              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
-            </g>
-          </g>
-          <g transform="translate(300 860) scale(1.05)">
-            <ellipse cx="110" cy="6" rx="150" ry="14" fill="#cdbfa6" opacity="0.5" />
-            <path d="M-8 0 L8 0 L5 -230 L-4 -230 Z" fill="#8a7458" />
-            <g fill="#56775a">
-              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
-              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
-              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
-              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
-              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
-              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
-              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
-              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
-            </g>
-          </g>
-          <g transform="translate(1620 860) scale(1.05)">
-            <ellipse cx="110" cy="6" rx="150" ry="14" fill="#cdbfa6" opacity="0.5" />
-            <path d="M-8 0 L8 0 L5 -230 L-4 -230 Z" fill="#8a7458" />
-            <g fill="#56775a">
-              <path d="M0 -230 C-60 -260 -130 -250 -170 -200 C-120 -228 -60 -232 0 -226 Z" />
-              <path d="M0 -230 C60 -260 130 -250 170 -200 C120 -228 60 -232 0 -226 Z" />
-              <path d="M0 -232 C-40 -290 -100 -310 -150 -290 C-90 -285 -40 -268 0 -228 Z" />
-              <path d="M0 -232 C40 -290 100 -310 150 -290 C90 -285 40 -268 0 -228 Z" />
-              <path d="M0 -232 C-10 -290 -30 -330 -60 -350 C-30 -310 -14 -276 2 -230 Z" />
-              <path d="M0 -232 C10 -290 30 -330 60 -350 C30 -310 14 -276 -2 -230 Z" />
-              <path d="M0 -228 C-50 -220 -100 -190 -120 -150 C-80 -186 -40 -206 0 -224 Z" />
-              <path d="M0 -228 C50 -220 100 -190 120 -150 C80 -186 40 -206 0 -224 Z" />
-            </g>
-          </g>
-        </g>
-
-        <!-- the graduate (back view): feet at local (60,336) -->
-        <g id="ar-fig">
-          <g id="ar-fig-bob">
-            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
-            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#ar-abaya)" />
-            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#232326" />
-            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#26262a" />
-            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#0a0a0b" />
-            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#141416" />
-            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#3b3b3f" />
-            <path d="M5 318 C5 328 20 333 60 333 C100 333 115 328 115 318" stroke="#c99d59" stroke-width="3" fill="none" />
-            <path d="M10 203 L20 203" stroke="#c99d59" stroke-width="3" />
-            <path d="M100 203 L110 203" stroke="#c99d59" stroke-width="3" />
-          </g>
-        </g>
-      </svg>
-      <div id="ar-sign">
-        <span class="ar">معهد 2050</span><span class="bar"></span><span class="en">THE 2050 INSTITUTE</span>
-      </div>
+<div id="ar-cam">
+      <video id="ar-vid" class="clip" src="assets/footage/arrival.mp4" muted playsinline data-start="0" data-duration="10.5" data-track-index="0"></video>
+      <img id="ar-last" class="clip" src="assets/plates/arrival-last.jpg" alt="" data-start="10.45" data-duration="1.55" data-track-index="1" />
+      <div id="ar-sign" class="map" data-layout-ignore><div id="ar-sign-in"><span class="ar">معهد 2050</span><span class="bar"></span><span class="en">THE 2050 INSTITUTE</span></div></div>
     </div>
-    </div>
-
-    <div id="ar-t1" class="ttl ar-t">
-      <span class="w">The</span> <span class="w">world</span> <span class="w">is</span> <span class="w">changing.</span>
-    </div>
-    <div id="ar-t2" class="ttl ar-t">
-      <span class="w">New</span> <span class="w">professions</span> <span class="w">are</span> <span class="w"><b>emerging.</b></span>
-    </div>
-    <div id="ar-t3" class="ttl ar-t">
-      <span class="w">What</span> <span class="w">if</span> <span class="w">you</span> <span class="w">could</span> <span class="w">discover</span> <span class="w"><b>your</b></span> <span class="w"><b>future</b></span><br />
-      <span class="w">before</span> <span class="w">it</span> <span class="w">arrives?</span>
-    </div>
+    <div id="ar-scrim"></div>
+    <div id="ar-lbl" class="lbl">The 2050 Institute · concept visualisation</div>
+    <div id="ar-chap" class="chap"><b>01</b> — Arrival</div>
+    <div id="ar-l1" class="cine"><span class="w">The</span> <span class="w">world</span> <span class="w">is</span> <span class="w"><b>changing.</b></span></div>
+    <div id="ar-l2" class="cine"><span class="w">New</span> <span class="w">professions</span> <span class="w">are</span> <span class="w"><b>emerging,</b></span></div>
+    <div id="ar-l3" class="cine"><span class="w">and</span> <span class="w">the</span> <span class="w">capabilities</span> <span class="w">we</span> <span class="w">need</span> <span class="w">are</span> <span class="w"><b>evolving.</b></span></div>
+    <div id="ar-l4" class="cine"><span class="w">What</span> <span class="w">if</span> <span class="w">you</span> <span class="w">could</span> <span class="w">discover</span> <span class="w">your</span> <span class="w">future</span><br><span class="w"><b>before</b></span> <span class="w"><b>it</b></span> <span class="w"><b>arrives?</b></span></div>
     <div id="ar-flash"></div>
   </div>
   <script>
     (function () {
+
+      const H = {
+        solve(A, b) {
+          const n = b.length, M = A.map((r, i) => r.concat([b[i]]));
+          for (let c = 0; c < n; c++) {
+            let p = c;
+            for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+            const tmp = M[c]; M[c] = M[p]; M[p] = tmp;
+            for (let r = 0; r < n; r++) {
+              if (r === c) continue;
+              const f = M[r][c] / M[c][c];
+              for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+            }
+          }
+          return M.map((r, i) => r[n] / r[i]);
+        },
+        m3d(w, h, q) {
+          const s = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+          for (let i = 0; i < 4; i++) {
+            const x = s[i][0], y = s[i][1], u = q[i][0], v = q[i][1];
+            A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+            A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+          }
+          const k = H.solve(A, b);
+          return "matrix3d(" + [k[0], k[3], 0, k[6], k[1], k[4], 0, k[7], 0, 0, 1, 0, k[2], k[5], 0, 1].join(",") + ")";
+        },
+        map(id, w, h, q) { document.getElementById(id).style.transform = H.m3d(w, h, q); },
+        centre(q) { return [(q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4]; },
+        GL: "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#<>+",
+        scramble(text, p, seed) {
+          let out = "";
+          const n = text.length, k = Math.floor(p * n);
+          for (let i = 0; i < n; i++) {
+            const c = text[i];
+            if (i < k || c === " " || c === "·") { out += c; continue; }
+            const r = Math.abs(Math.sin((i + 1) * 12.9898 + seed * 78.233 + Math.floor(p * 28) * 3.17)) * 43758.5453;
+            out += H.GL[Math.floor((r - Math.floor(r)) * H.GL.length)];
+          }
+          return out;
+        },
+        decipher(tl, sel, t, dur) {
+          document.querySelectorAll(sel).forEach((el, j) => {
+            const text = el.textContent, o = { p: 0 };
+            tl.fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: "none", onUpdate: () => { el.textContent = H.scramble(text, o.p, j + text.length); } }, t);
+            tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+          });
+        },
+        words(tl, sel, t) {
+          tl.fromTo(sel + " .w", { opacity: 0, y: 22, filter: "blur(10px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: 0.07, ease: "power3.out" }, t);
+        },
+        out(tl, sel, t, d) {
+          tl.to(sel, { opacity: 0, y: -12, filter: "blur(8px)", duration: d || 0.4, ease: "power2.in" }, t);
+        },
+        count(tl, sel, a, b, t, dur, suffix) {
+          const el = document.querySelector(sel), o = { v: a };
+          tl.fromTo(o, { v: a }, { v: b, duration: dur, ease: "power2.inOut", onUpdate: () => { el.textContent = Math.round(o.v) + (suffix || ""); } }, t);
+        },
+        draw(tl, sel, t, dur, ease) {
+          tl.fromTo(sel, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut", stagger: 0.08 }, t);
+        },
+      };
       const tl = gsap.timeline({ paused: true });
-      const words = (sel) => document.querySelectorAll(sel + " .w");
 
-      // Graduate walks from the foreground to the portal (perspective: scale shrinks toward horizon)
-      tl.fromTo(
-        "#ar-fig",
-        { x: 700, y: 724, scale: 1.05, svgOrigin: "60 336" },
-        { x: 900, y: 386, scale: 0.3, duration: 10.2, ease: "power1.out" },
-        0,
-      );
-      tl.fromTo(
-        "#ar-fig-bob",
-        { y: 0 },
-        { y: -7, duration: 0.34, repeat: 27, yoyo: true, ease: "sine.inOut" },
-        0,
-      );
+      const TR = [{"s":[[916.86,743.09],[1018.46,743.03],[1018.5,751.16],[916.83,751.24]],"a":[965.26,810.07]},{"s":[[916.86,743.09],[1018.46,743.03],[1018.5,751.16],[916.83,751.24]],"a":[965.26,810.06]},{"s":[[916.86,743.09],[1018.46,743.03],[1018.5,751.16],[916.83,751.24]],"a":[965.26,810.06]},{"s":[[916.86,743.08],[1018.46,743.03],[1018.5,751.16],[916.83,751.24]],"a":[965.26,810.06]},{"s":[[916.86,743.08],[1018.46,743.03],[1018.5,751.16],[916.83,751.23]],"a":[965.26,810.06]},{"s":[[916.86,743.08],[1018.46,743.02],[1018.51,751.15],[916.83,751.23]],"a":[965.26,810.06]},{"s":[[916.86,743.07],[1018.46,743.02],[1018.51,751.15],[916.82,751.23]],"a":[965.26,810.06]},{"s":[[916.85,743.07],[1018.47,743.01],[1018.51,751.14],[916.82,751.22]],"a":[965.26,810.06]},{"s":[[916.85,743.06],[1018.47,743.0],[1018.52,751.13],[916.82,751.21]],"a":[965.26,810.05]},{"s":[[916.84,743.04],[1018.48,742.99],[1018.52,751.12],[916.81,751.2]],"a":[965.26,810.05]},{"s":[[916.84,743.03],[1018.48,742.97],[1018.53,751.11],[916.8,751.19]],"a":[965.26,810.05]},{"s":[[916.83,743.01],[1018.49,742.96],[1018.54,751.09],[916.79,751.17]],"a":[965.26,810.04]},{"s":[[916.82,742.99],[1018.5,742.93],[1018.54,751.07],[916.78,751.15]],"a":[965.26,810.03]},{"s":[[916.8,742.96],[1018.51,742.91],[1018.56,751.05],[916.77,751.12]],"a":[965.26,810.02]},{"s":[[916.79,742.93],[1018.52,742.88],[1018.57,751.02],[916.76,751.1]],"a":[965.26,810.01]},{"s":[[916.77,742.9],[1018.54,742.84],[1018.58,750.99],[916.74,751.06]],"a":[965.26,810.0]},{"s":[[916.75,742.86],[1018.56,742.8],[1018.6,750.95],[916.72,751.03]],"a":[965.25,809.99]},{"s":[[916.73,742.82],[1018.57,742.76],[1018.62,750.91],[916.7,750.99]],"a":[965.25,809.97]},{"s":[[916.71,742.77],[1018.59,742.71],[1018.64,750.87],[916.67,750.94]],"a":[965.25,809.96]},{"s":[[916.68,742.71],[1018.62,742.66],[1018.66,750.82],[916.65,750.89]],"a":[965.25,809.94]},{"s":[[916.65,742.65],[1018.64,742.6],[1018.69,750.76],[916.62,750.84]],"a":[965.25,809.92]},{"s":[[916.62,742.59],[1018.67,742.54],[1018.72,750.7],[916.59,750.78]],"a":[965.24,809.9]},{"s":[[916.58,742.52],[1018.7,742.46],[1018.75,750.64],[916.55,750.71]],"a":[965.24,809.87]},{"s":[[916.55,742.44],[1018.73,742.39],[1018.78,750.57],[916.51,750.64]],"a":[965.24,809.85]},{"s":[[916.5,742.36],[1018.77,742.3],[1018.82,750.49],[916.47,750.56]],"a":[965.23,809.82]},{"s":[[916.46,742.27],[1018.81,742.21],[1018.85,750.4],[916.43,750.48]],"a":[965.23,809.79]},{"s":[[916.41,742.17],[1018.85,742.12],[1018.9,750.31],[916.38,750.39]],"a":[965.23,809.76]},{"s":[[916.36,742.06],[1018.9,742.01],[1018.94,750.22],[916.33,750.29]],"a":[965.22,809.72]},{"s":[[916.3,741.95],[1018.94,741.9],[1018.99,750.12],[916.27,750.19]],"a":[965.22,809.68]},{"s":[[916.25,741.83],[1018.99,741.78],[1019.04,750.01],[916.21,750.08]],"a":[965.21,809.64]},{"s":[[916.18,741.71],[1019.05,741.66],[1019.09,749.89],[916.15,749.96]],"a":[965.21,809.6]},{"s":[[916.12,741.57],[1019.11,741.53],[1019.15,749.77],[916.08,749.84]],"a":[965.2,809.56]},{"s":[[916.05,741.43],[1019.17,741.38],[1019.21,749.63],[916.01,749.7]],"a":[965.2,809.51]},{"s":[[915.97,741.28],[1019.23,741.23],[1019.28,749.5],[915.94,749.57]],"a":[965.19,809.46]},{"s":[[915.89,741.12],[1019.3,741.08],[1019.34,749.35],[915.86,749.42]],"a":[965.19,809.4]},{"s":[[915.81,740.96],[1019.37,740.91],[1019.42,749.2],[915.78,749.26]],"a":[965.18,809.35]},{"s":[[915.72,740.78],[1019.45,740.74],[1019.49,749.03],[915.69,749.1]],"a":[965.17,809.29]},{"s":[[915.63,740.6],[1019.53,740.55],[1019.57,748.86],[915.6,748.93]],"a":[965.16,809.23]},{"s":[[915.54,740.4],[1019.61,740.36],[1019.65,748.69],[915.5,748.75]],"a":[965.16,809.16]},{"s":[[915.44,740.2],[1019.7,740.16],[1019.74,748.5],[915.4,748.56]],"a":[965.15,809.1]},{"s":[[915.33,739.99],[1019.79,739.95],[1019.83,748.3],[915.29,748.37]],"a":[965.14,809.03]},{"s":[[915.22,739.77],[1019.88,739.73],[1019.93,748.1],[915.18,748.16]],"a":[965.13,808.95]},{"s":[[915.1,739.54],[1019.98,739.5],[1020.03,747.89],[915.07,747.95]],"a":[965.12,808.88]},{"s":[[914.98,739.3],[1020.09,739.26],[1020.13,747.66],[914.95,747.72]],"a":[965.11,808.8]},{"s":[[914.86,739.04],[1020.19,739.01],[1020.24,747.43],[914.82,747.49]],"a":[965.1,808.72]},{"s":[[914.73,738.78],[1020.31,738.75],[1020.35,747.19],[914.69,747.25]],"a":[965.09,808.63]},{"s":[[914.59,738.51],[1020.42,738.48],[1020.47,746.94],[914.56,747.0]],"a":[965.08,808.54]},{"s":[[914.45,738.23],[1020.55,738.2],[1020.59,746.68],[914.41,746.74]],"a":[965.07,808.45]},{"s":[[914.3,737.94],[1020.67,737.91],[1020.72,746.41],[914.27,746.47]],"a":[965.06,808.35]},{"s":[[914.15,737.63],[1020.8,737.6],[1020.85,746.13],[914.11,746.18]],"a":[965.05,808.25]},{"s":[[913.99,737.32],[1020.94,737.29],[1020.99,745.84],[913.96,745.89]],"a":[965.03,808.15]},{"s":[[913.83,736.99],[1021.08,736.97],[1021.13,745.54],[913.79,745.59]],"a":[965.02,808.04]},{"s":[[913.66,736.65],[1021.23,736.63],[1021.28,745.23],[913.62,745.28]],"a":[965.01,807.93]},{"s":[[913.48,736.31],[1021.38,736.28],[1021.43,744.91],[913.45,744.96]],"a":[964.99,807.82]},{"s":[[913.3,735.95],[1021.53,735.92],[1021.58,744.58],[913.26,744.62]],"a":[964.98,807.7]},{"s":[[913.11,735.57],[1021.7,735.55],[1021.75,744.23],[913.08,744.28]],"a":[964.97,807.58]},{"s":[[912.92,735.19],[1021.86,735.17],[1021.91,743.88],[912.88,743.92]],"a":[964.95,807.46]},{"s":[[912.72,734.79],[1022.04,734.77],[1022.09,743.51],[912.68,743.55]],"a":[964.93,807.33]},{"s":[[912.51,734.38],[1022.21,734.37],[1022.26,743.14],[912.47,743.17]],"a":[964.92,807.2]},{"s":[[912.3,733.96],[1022.4,733.95],[1022.45,742.75],[912.26,742.78]],"a":[964.9,807.06]},{"s":[[912.08,733.52],[1022.59,733.51],[1022.64,742.35],[912.04,742.38]],"a":[964.88,806.92]},{"s":[[911.85,733.07],[1022.78,733.07],[1022.83,741.93],[911.81,741.97]],"a":[964.87,806.78]},{"s":[[911.61,732.61],[1022.98,732.61],[1023.04,741.51],[911.57,741.54]],"a":[964.85,806.63]},{"s":[[911.37,732.14],[1023.19,732.13],[1023.24,741.07],[911.33,741.1]],"a":[964.83,806.48]},{"s":[[911.12,731.65],[1023.4,731.65],[1023.46,740.62],[911.08,740.64]],"a":[964.81,806.32]},{"s":[[910.87,731.14],[1023.62,731.14],[1023.68,740.15],[910.83,740.18]],"a":[964.79,806.16]},{"s":[[910.6,730.63],[1023.85,730.63],[1023.9,739.68],[910.56,739.7]],"a":[964.77,805.99]},{"s":[[910.33,730.09],[1024.08,730.1],[1024.14,739.19],[910.29,739.21]],"a":[964.75,805.82]},{"s":[[910.05,729.55],[1024.32,729.55],[1024.38,738.68],[910.01,738.7]],"a":[964.73,805.65]},{"s":[[909.77,728.98],[1024.57,728.99],[1024.62,738.17],[909.72,738.18]],"a":[964.71,805.47]},{"s":[[909.47,728.41],[1024.82,728.42],[1024.88,737.63],[909.43,737.65]],"a":[964.68,805.29]},{"s":[[909.17,727.81],[1025.08,727.83],[1025.14,737.09],[909.12,737.1]],"a":[964.66,805.1]},{"s":[[908.86,727.2],[1025.34,727.22],[1025.4,736.53],[908.81,736.53]],"a":[964.64,804.91]},{"s":[[908.54,726.58],[1025.62,726.6],[1025.68,735.95],[908.49,735.95]],"a":[964.61,804.71]},{"s":[[908.21,725.94],[1025.9,725.96],[1025.96,735.36],[908.16,735.36]],"a":[964.59,804.51]},{"s":[[907.87,725.28],[1026.19,725.3],[1026.25,734.75],[907.83,734.75]],"a":[964.56,804.3]},{"s":[[907.53,724.6],[1026.48,724.63],[1026.54,734.13],[907.48,734.13]],"a":[964.53,804.09]},{"s":[[907.17,723.91],[1026.79,723.94],[1026.85,733.49],[907.12,733.48]],"a":[964.51,803.87]},{"s":[[906.81,723.2],[1027.1,723.23],[1027.16,732.84],[906.76,732.83]],"a":[964.48,803.64]},{"s":[[906.44,722.47],[1027.42,722.51],[1027.48,732.17],[906.39,732.15]],"a":[964.45,803.41]},{"s":[[906.05,721.72],[1027.74,721.76],[1027.8,731.48],[906.0,731.46]],"a":[964.42,803.18]},{"s":[[905.66,720.95],[1028.08,721.0],[1028.14,730.77],[905.61,730.75]],"a":[964.39,802.94]},{"s":[[905.26,720.17],[1028.42,720.22],[1028.48,730.05],[905.21,730.02]],"a":[964.37,802.69]},{"s":[[904.85,719.36],[1028.77,719.42],[1028.84,729.31],[904.8,729.28]],"a":[964.33,802.43]},{"s":[[904.43,718.54],[1029.13,718.6],[1029.2,728.55],[904.37,728.52]],"a":[964.3,802.17]},{"s":[[903.99,717.69],[1029.5,717.75],[1029.57,727.77],[903.94,727.73]],"a":[964.27,801.91]},{"s":[[903.55,716.83],[1029.88,716.89],[1029.95,726.97],[903.5,726.93]],"a":[964.24,801.64]},{"s":[[903.1,715.94],[1030.27,716.01],[1030.34,726.15],[903.04,726.11]],"a":[964.21,801.35]},{"s":[[902.63,715.03],[1030.66,715.1],[1030.73,725.31],[902.58,725.27]],"a":[964.17,801.07]},{"s":[[902.16,714.1],[1031.07,714.17],[1031.14,724.46],[902.1,724.41]],"a":[964.14,800.77]},{"s":[[901.67,713.14],[1031.49,713.22],[1031.56,723.58],[901.61,723.52]],"a":[964.1,800.47]},{"s":[[901.17,712.17],[1031.91,712.25],[1031.98,722.68],[901.11,722.62]],"a":[964.07,800.16]},{"s":[[900.66,711.17],[1032.35,711.26],[1032.42,721.75],[900.6,721.69]],"a":[964.03,799.85]},{"s":[[900.14,710.14],[1032.79,710.24],[1032.87,720.81],[900.08,720.75]],"a":[964.0,799.52]},{"s":[[899.61,709.09],[1033.25,709.19],[1033.32,719.84],[899.55,719.77]],"a":[963.96,799.19]},{"s":[[899.06,708.02],[1033.71,708.12],[1033.79,718.85],[899.0,718.78]],"a":[963.92,798.84]},{"s":[[898.51,706.92],[1034.19,707.03],[1034.27,717.84],[898.44,717.76]],"a":[963.88,798.49]},{"s":[[897.94,705.8],[1034.68,705.91],[1034.76,716.8],[897.87,716.72]],"a":[963.84,798.13]},{"s":[[897.35,704.65],[1035.18,704.76],[1035.26,715.74],[897.29,715.65]],"a":[963.8,797.76]},{"s":[[896.76,703.47],[1035.69,703.58],[1035.77,714.65],[896.69,714.56]],"a":[963.76,797.39]},{"s":[[896.15,702.26],[1036.21,702.38],[1036.29,713.54],[896.08,713.44]],"a":[963.72,797.0]}];
+      function quadAt(t) {
+        const f = Math.min(TR.length - 1, Math.max(0, t * 24)), i = Math.floor(f), j = Math.min(TR.length - 1, i + 1), u = f - i;
+        return TR[i].s.map((p, k) => [p[0] + (TR[j].s[k][0] - p[0]) * u, p[1] + (TR[j].s[k][1] - p[1]) * u]);
+      }
+      H.map("ar-sign", 1260, 100, quadAt(0));
+      const trk = { t: 0 };
+      tl.fromTo(trk, { t: 0 }, { t: 12, duration: 12, ease: "none", onUpdate: () => H.map("ar-sign", 1260, 100, quadAt(trk.t)) }, 0);
+      // the sign wakes as we approach
+      tl.fromTo("#ar-sign-in", { opacity: 0 }, { opacity: 0.55, duration: 0.06, ease: "none" }, 2.1);
+      tl.to("#ar-sign-in", { opacity: 0.12, duration: 0.08, ease: "none" }, 2.2);
+      tl.to("#ar-sign-in", { opacity: 1, duration: 0.35, ease: "power2.out" }, 2.34);
+      // labels
+      tl.fromTo("#ar-lbl", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 0.5);
+      tl.fromTo("#ar-chap", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.7);
 
-      // Camera: slow push toward the portal, then zoom through the door
-      tl.fromTo(
-        "#ar-world",
-        { scale: 1, transformOrigin: "960px 300px" },
-        { scale: 1.07, duration: 10.4, ease: "power1.inOut" },
-        0,
-      );
-      // she steps through the doorway
-      tl.to("#ar-fig", { y: 372, scale: 0.27, opacity: 0, duration: 0.6, ease: "power1.in" }, 10.2);
-      tl.fromTo(
-        "#ar-cam",
-        { scale: 1, transformOrigin: "960px 640px" },
-        { scale: 11, duration: 1.25, ease: "power3.in" },
-        10.55,
-      );
-      tl.to("#ar-flash", { opacity: 1, duration: 0.3, ease: "power2.in" }, 11.6);
-
-      // Signage lights (Arabic, then English)
-      tl.to("#ar-sign .ar", { color: "#132b2c", duration: 0.5, ease: "power2.out" }, 2.6);
-      tl.fromTo("#ar-sign .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "expo.out" }, 2.9);
-      tl.to("#ar-sign .en", { color: "#132b2c", duration: 0.5, ease: "power2.out" }, 3.0);
-
-      // Floors light bottom-up on "new professions are emerging"
-      tl.to("#ar-glow", { opacity: 1, duration: 0.01 }, 3.9);
-      tl.fromTo(
-        "#ar-glow rect",
-        { opacity: 0 },
-        { opacity: 0.5, duration: 0.6, stagger: 0.25, ease: "power2.out" },
-        3.9,
-      );
-
-      // Titles: per-word blur-in, hold, blur-out
-      tl.fromTo(words("#ar-t1"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power3.out" }, 1.2);
-      tl.to("#ar-t1", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.25);
-      tl.fromTo(words("#ar-t2"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power3.out" }, 3.5);
-      tl.to("#ar-t2", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 7.25);
-      tl.fromTo(words("#ar-t3"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power3.out" }, 7.6);
-      tl.to("#ar-t3", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 10.9);
-
-      // Doors part as she arrives
-      tl.to("#ar-door-l", { x: -118, duration: 0.8, ease: "power2.inOut" }, 9.7);
-      tl.to("#ar-door-r", { x: 118, duration: 0.8, ease: "power2.inOut" }, 9.7);
-
+      tl.to(["#ar-lbl", "#ar-chap"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 9.9);
+      // titles, on the narration
+      H.words(tl, "#ar-l1", 1.2);
+      H.out(tl, "#ar-l1", 2.75);
+      H.words(tl, "#ar-l2", 3.05);
+      H.words(tl, "#ar-l3", 4.95);
+      H.out(tl, ["#ar-l2", "#ar-l3"], 7.15);
+      H.words(tl, "#ar-l4", 7.45);
+      H.out(tl, "#ar-l4", 10.3, 0.3);
+      // through the door
+      tl.fromTo("#ar-cam", { scale: 1 }, { scale: 6, duration: 1.75, ease: "power3.in", transformOrigin: "963.7px 797.0px" }, 10.25);
+      tl.fromTo("#ar-flash", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.in" }, 11.3);
       window.__timelines["arrival"] = tl;
     })();
   </script>

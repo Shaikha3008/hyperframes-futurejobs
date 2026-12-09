@@ -81,53 +81,145 @@ body {
   unicode-bidi: isolate;
 }
 
-/* Big narrative title: light weight, one key word in gold/600 */
-.ttl {
+/* ---- v2: cinematic + holographic interface ---------------------------------------- */
+@font-face {
+  font-family: "Plex Mono";
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+
+:root {
+  --hud: #8fe8d8;
+  --hud-dim: rgba(143, 232, 216, 0.55);
+  --hud-line: rgba(143, 232, 216, 0.4);
+  --hud-gold: #e6c58c;
+  --glass: rgba(7, 24, 26, 0.66);
+  --glass-hi: rgba(14, 44, 46, 0.72);
+  --night: #061416;
+}
+
+.mono {
+  font-family: "Plex Mono", "Plex", monospace;
+  letter-spacing: 0.06em;
+}
+
+/* cinematic title over picture: light weight, soft shadow for legibility */
+.cine {
   position: absolute;
   font-weight: 300;
-  font-size: 76px;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-size: 64px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #fbf6ec;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
 }
-.ttl b {
-  font-weight: 600;
-  color: #9a7232;
+.cine b {
+  font-weight: 500;
+  color: var(--hud-gold);
 }
-.ttl .w {
+.cine .w {
   display: inline-block;
 }
 
-.kicker {
+/* small uppercase label with a leading rule */
+.lbl {
   position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: "Plex Mono", monospace;
   font-size: 28px;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--teal);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hud);
+  white-space: nowrap;
+}
+.lbl::before {
+  content: "";
+  width: 44px;
+  height: 2px;
+  background: currentColor;
 }
 
-/* Deep-teal interface plane */
-.panel {
+/* holographic glass panel with corner brackets */
+.holo {
   position: absolute;
-  background: var(--teal-deep);
-  color: #f4eee3;
-  border-radius: 6px;
+  background: linear-gradient(160deg, var(--glass-hi), var(--glass));
+  border: 1px solid var(--hud-line);
+  color: #eaf7f4;
+  box-shadow: 0 0 40px rgba(143, 232, 216, 0.08) inset, 0 20px 60px rgba(0, 0, 0, 0.35);
 }
+.holo .cn {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--hud);
+  border-style: solid;
+  border-width: 0;
+}
+.holo .cn.tl { left: -2px; top: -2px; border-left-width: 3px; border-top-width: 3px; }
+.holo .cn.tr { right: -2px; top: -2px; border-right-width: 3px; border-top-width: 3px; }
+.holo .cn.bl { left: -2px; bottom: -2px; border-left-width: 3px; border-bottom-width: 3px; }
+.holo .cn.br { right: -2px; bottom: -2px; border-right-width: 3px; border-bottom-width: 3px; }
 
-.chip {
+.chip2 {
   position: absolute;
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 12px 22px;
-  border-radius: 6px;
+  border: 1px solid var(--hud-line);
+  background: rgba(7, 24, 26, 0.72);
+  color: #eaf7f4;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 400;
   white-space: nowrap;
+}
+.chip2 i {
+  width: 10px;
+  height: 10px;
+  background: var(--hud);
+  display: block;
 }
 
 .tag-illus {
   position: absolute;
-  font-size: 28px;
+  font-family: "Plex Mono", monospace;
+  font-size: 26px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hud-gold);
+  white-space: nowrap;
+}
+
+/* a mapped screen: the wrapper carries the fixed perspective transform, content animates inside */
+.map {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+.plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+.plate > img.bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
 }

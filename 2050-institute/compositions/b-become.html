@@ -1,180 +1,205 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: var(--ivory); }
-    #bv-mont { position: absolute; inset: 0; }
-    #bv-strip { position: absolute; left: 140px; top: 60px; width: 1640px; height: 120px; }
-    .bv-node { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; width: 240px; margin-left: -120px; }
-    .bv-node i { width: 34px; height: 34px; border-radius: 50%; border: 4px solid #cdbfa6; background: var(--ivory); margin-top: 18px; }
-    .bv-node span { margin-top: 12px; font-size: 30px; font-weight: 500; color: var(--ink-soft); }
-    #bv-line0 { position: absolute; left: 0; top: 36px; width: 1640px; height: 4px; background: #ddd2bf; }
-    #bv-line { position: absolute; left: 0; top: 36px; width: 1640px; height: 4px; background: var(--gold); transform-origin: 0 50%; }
-    .bv-frame { position: absolute; left: 140px; top: 220px; width: 1640px; height: 740px; border-radius: 10px; overflow: hidden; }
-    .bv-cap { position: absolute; left: 40px; bottom: 34px; background: var(--teal-deep); color: #f4eee3; font-size: 30px; font-weight: 500; padding: 14px 24px; border-radius: 6px; display: flex; gap: 14px; align-items: center; }
-    #bv-year { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; background: var(--ivory); }
-    #bv-year .y { position: absolute; font-size: 220px; font-weight: 300; letter-spacing: -0.02em; color: var(--teal-deep); }
-    #bv-year .y.last { color: var(--gold); font-weight: 500; }
-    #bv-hero { position: absolute; inset: 0; }
-    #bv-hero svg { position: absolute; left: 0; top: 0; }
-    #bv-title { left: 120px; top: 56px; font-size: 80px; white-space: nowrap; }
-    #bv-sub { position: absolute; left: 124px; top: 156px; font-size: 30px; font-weight: 400; color: var(--ink-soft); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #071a1b; }
+    #bc-in { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #071a1b; }
+    #bc-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #bc-strip { position: absolute; left: 200px; top: 150px; width: 1520px; height: 60px; }
+    #bc-line { position: absolute; left: 12px; top: 11px; width: 1496px; height: 2px; background: rgba(143, 232, 216, 0.25); }
+    #bc-fill { position: absolute; left: 12px; top: 11px; width: 1496px; height: 2px; background: var(--hud); transform-origin: 0 0; }
+    .ms { position: absolute; top: 0; display: flex; flex-direction: column; gap: 14px; font-family: "Plex Mono", monospace; font-size: 28px;
+      letter-spacing: 0.18em; text-transform: uppercase; color: rgba(234, 247, 244, 0.5); }
+    .ms i { width: 24px; height: 24px; border: 2px solid var(--hud); background: #071a1b; display: block; }
+    #bc-s0 { left: 0; } #bc-s1 { left: 490px; } #bc-s2 { left: 980px; } #bc-s3 { left: 1472px; }
+    .vg { position: absolute; left: 200px; top: 290px; width: 1520px; height: 640px; opacity: 0; }
+    .vg .lab { position: absolute; left: 0; bottom: -10px; font-size: 40px; font-weight: 300; color: #f1fbf8; }
+    .vg .lab b { font-weight: 500; color: var(--hud-gold); }
+    .vg .card { position: absolute; }
+    #bc-year { position: absolute; left: 0; top: 330px; width: 1920px; text-align: center; font-family: "Plex Mono", monospace; font-size: 220px; font-weight: 400;
+      color: #f1fbf8; letter-spacing: 0.06em; opacity: 0; }
+    #bc-year small { display: block; font-size: 26px; letter-spacing: 0.3em; color: var(--hud-gold); margin-top: 10px; }
+    #bc-hero { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+    #bc-hero .plate { transform-origin: 0 0; }
+    #bc-scrim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: linear-gradient(90deg, rgba(4, 10, 12, 0.78) 0%, rgba(4, 10, 12, 0.35) 45%, rgba(4, 10, 12, 0) 66%),
+                  linear-gradient(0deg, rgba(4, 10, 12, 0.75) 0%, rgba(4, 10, 12, 0) 46%); }
+    #bc-title { left: 200px; top: 700px; font-size: 84px; line-height: 1.05; }
+    #bc-cap { left: 200px; top: 900px; }
+    #bc-out { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #fff6e6; opacity: 0; }
+    .bar2 { height: 12px; background: rgba(143, 232, 216, 0.2); margin-top: 16px; }
+    .bar2 i { display: block; height: 12px; background: var(--hud); transform-origin: 0 0; }
+    .k-h { font-family: "Plex Mono", monospace; font-size: 28px; letter-spacing: 0.2em; color: var(--hud); }
+    .k-t { font-size: 44px; font-weight: 400; color: #f1fbf8; margin-top: 10px; }
+    .k-s { font-size: 28px; color: rgba(241, 251, 248, 0.7); margin-top: 8px; }
+
+    .chap { position: absolute; right: 200px; top: 96px; font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase; color: rgba(251, 246, 236, 0.85); white-space: nowrap; }
+    .chap b { color: var(--hud-gold); font-weight: 500; }
+
+    #bc-tab { width: 886px; height: 600px; }
+    #bc-tab-in { position: absolute; left: 0; top: 0; width: 886px; height: 600px; background: #0b1d1e; color: #eaf7f4; overflow: hidden; }
+    #bc-call { position: absolute; left: 0; top: 0; width: 886px; height: 600px; }
+    #bc-call .st { position: absolute; left: 0; width: 886px; top: 40px; text-align: center; font-family: "Plex Mono", monospace; font-size: 26px; letter-spacing: 0.2em; color: var(--hud); }
+    #bc-call .av { position: absolute; width: 180px; height: 180px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 64px; font-weight: 500; color: #04201d; }
+    #bc-call .nm { position: absolute; font-size: 30px; }
+    #bc-call .tile { position: absolute; top: 120px; width: 400px; height: 300px; border-radius: 12px; overflow: hidden; opacity: 0;
+      background: radial-gradient(circle at 50% 35%, #e7c79a 0%, #8f6b49 60%, #3b2b20 100%); }
+    #bc-call .tile.b { background: radial-gradient(circle at 50% 35%, #cfe9e4 0%, #4f8a83 60%, #173634 100%); }
+    #bc-call .tile span { position: absolute; left: 16px; bottom: 12px; font-size: 24px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+    #bc-call .cc { position: absolute; left: 40px; right: 40px; bottom: 40px; padding: 14px 18px; background: rgba(0, 0, 0, 0.55); font-size: 30px; opacity: 0; }
+    #bc-ring { position: absolute; left: 323px; top: 170px; width: 240px; height: 240px; border-radius: 50%; border: 3px solid var(--hud); opacity: 0; }
+    .gain { position: absolute; display: flex; align-items: center; gap: 12px; opacity: 0; }
+    .gain .lab { font-size: 28px; padding: 6px 14px; color: #eaf7f4; background: rgba(7, 24, 26, 0.8); border-left: 4px solid var(--hud); white-space: nowrap; }
+    #bc-title { left: 1340px; top: 640px; font-size: 62px; }
+    #bc-cap { left: 1340px; top: 820px; width: 380px; white-space: normal; line-height: 1.4; }
+    #bc-cap::before { display: none; }
+    #bc-scrim { background: linear-gradient(270deg, rgba(4, 10, 12, 0.78) 0%, rgba(4, 10, 12, 0.3) 36%, rgba(4, 10, 12, 0) 52%),
+      linear-gradient(0deg, rgba(4, 10, 12, 0.55) 0%, rgba(4, 10, 12, 0) 36%); }
+    #bc-call .tile img { position: absolute; left: -80px; top: -40px; width: 640px; height: 360px; }
+    #bc-call .tile .ini { position: absolute; left: 140px; top: 90px; width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 48px; font-weight: 500; color: #04201d; background: #e6c58c; }
+    #bc-call .tile.b .ini { background: #8fe8d8; }
   </style>
   <div id="root" data-composition-id="b-become" data-width="1920" data-height="1080">
-    <div id="bv-mont">
-      <div id="bv-strip">
-        <div id="bv-line0"></div><div id="bv-line"></div>
-        <div class="bv-node" style="left: 0px"><i></i><span>Learn</span></div>
-        <div class="bv-node" style="left: 547px"><i></i><span>Practise</span></div>
-        <div class="bv-node" style="left: 1093px"><i></i><span>Demonstrate</span></div>
-        <div class="bv-node" style="left: 1640px"><i></i><span>Transition</span></div>
-      </div>
-      <div class="bv-frame" id="bv-f1"><svg width="1640" height="740" viewBox="0 0 1640 740"><rect width="1640" height="740" fill="#efe6d6"/>
-<rect x="80" y="70" width="820" height="600" fill="#e6dccb"/>
-<g font-family="Plex, sans-serif" font-size="34" font-weight="500" fill="#132b2c">
- <g class="bv-note"><rect x="130" y="120" width="300" height="200" fill="#f6d27a"/><text x="155" y="190">Bigger</text><text x="155" y="236">buttons</text></g>
- <g class="bv-note"><rect x="520" y="110" width="300" height="200" fill="#a8d5cd" transform="rotate(3 670 210)"/><text x="548" y="190" transform="rotate(3 670 210)">Voice first</text></g>
- <g class="bv-note"><rect x="140" y="400" width="300" height="200" fill="#a8d5cd" transform="rotate(-3 290 500)"/><text x="165" y="480" transform="rotate(-3 290 500)">Fewer</text><text x="165" y="526" transform="rotate(-3 290 500)">steps</text></g>
- <g class="bv-note"><rect x="530" y="390" width="300" height="200" fill="#f6d27a"/><text x="556" y="470">Read it</text><text x="556" y="516">aloud</text></g>
-</g>
-<g transform="translate(1010 80)"><rect width="520" height="580" rx="28" fill="#132b2c"/><rect x="22" y="22" width="476" height="536" rx="8" fill="#f4eee3"/>
- <text x="60" y="120" font-family="Plex, sans-serif" font-size="48" font-weight="500" fill="#132b2c">Call family</text>
- <rect x="60" y="170" width="400" height="120" rx="12" fill="#529a87"/><text x="110" y="248" font-family="Plex, sans-serif" font-size="44" font-weight="500" fill="#f4eee3">Mariam</text>
- <rect x="60" y="320" width="400" height="120" rx="12" fill="#609fbd"/><text x="110" y="398" font-family="Plex, sans-serif" font-size="44" font-weight="500" fill="#f4eee3">Khalid</text>
-</g></svg><div class="bv-cap"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M5 16 L12 23 L26 7" fill="none" stroke="#c99d59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Accessible design · studied</div></div><div class="bv-frame" id="bv-f2"><svg width="1640" height="740" viewBox="0 0 1640 740"><rect width="1640" height="740" fill="#e9e0d0"/>
-<rect y="560" width="1640" height="180" fill="#d6c9b0"/>
-<g transform="translate(560 140)"><rect width="520" height="360" rx="24" fill="#132b2c"/><rect x="20" y="20" width="480" height="320" rx="8" fill="#f4eee3"/>
- <text x="56" y="100" font-family="Plex, sans-serif" font-size="44" font-weight="500" fill="#132b2c">Book appointment</text>
- <rect x="56" y="150" width="408" height="110" rx="12" fill="#3f7f6d"/><text x="96" y="222" font-family="Plex, sans-serif" font-size="40" font-weight="500" fill="#f4eee3">Tomorrow, 10:00</text>
- <path d="M200 360 L160 440 H360 L320 360 Z" fill="#132b2c"/></g>
-<g transform="translate(328.0 256.8) scale(1.2)"><defs><linearGradient id="bvo-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" /><stop offset="0.45" stop-color="#ece7dd" /><stop offset="1" stop-color="#d2cabb" /></linearGradient></defs>
-            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
-            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#bvo-body)" />
-            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#f3efe7" />
-            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#f4f1ea" />
-            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#cfc7b6" />
-            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#fbfaf7" />
-            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#ffffff" />
-            <ellipse cx="60" cy="24" rx="23" ry="6" fill="none" stroke="#1b1b1b" stroke-width="5" /></g><g transform="translate(1174.0 290.4) scale(1.1)"><defs><linearGradient id="bvg-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3a3d" /><stop offset="0.45" stop-color="#18181a" /><stop offset="1" stop-color="#0c0c0d" /></linearGradient></defs>
-            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
-            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#bvg-body)" />
-            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#232326" />
-            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#26262a" />
-            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#0a0a0b" />
-            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#141416" />
-            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#3b3b3f" />
-            <path d="M5 318 C5 328 20 333 60 333 C100 333 115 328 115 318" stroke="#c99d59" stroke-width="3" fill="none" /><path d="M10 203 L20 203 M100 203 L110 203" stroke="#c99d59" stroke-width="3" /></g></svg><div class="bv-cap"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M5 16 L12 23 L26 7" fill="none" stroke="#c99d59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Supervised practice · completed</div></div><div class="bv-frame" id="bv-f3"><svg width="1640" height="740" viewBox="0 0 1640 740"><rect width="1640" height="740" fill="#dcebe8"/>
-<g transform="translate(560 30)"><rect width="520" height="680" rx="56" fill="#132b2c"/><rect x="24" y="24" width="472" height="632" rx="36" fill="#f4eee3"/>
- <text x="64" y="118" font-family="Plex, sans-serif" font-size="44" font-weight="600" fill="#132b2c">Settings</text>
- <g font-family="Plex, sans-serif" font-size="32" fill="#132b2c">
-  <text x="64" y="218">Large text</text><text x="64" y="328">Voice assistant</text><text x="64" y="438">Emergency contacts</text><text x="64" y="548">Family shortcuts</text>
- </g>
- <g class="bv-tog"><rect x="392" y="186" width="84" height="44" rx="22" fill="#cdbfa6"/><circle cx="414" cy="208" r="17" fill="#ffffff"/></g>
- <g class="bv-tog"><rect x="392" y="296" width="84" height="44" rx="22" fill="#cdbfa6"/><circle cx="414" cy="318" r="17" fill="#ffffff"/></g>
- <g class="bv-tog"><rect x="392" y="406" width="84" height="44" rx="22" fill="#cdbfa6"/><circle cx="414" cy="428" r="17" fill="#ffffff"/></g>
- <g class="bv-tog"><rect x="392" y="516" width="84" height="44" rx="22" fill="#cdbfa6"/><circle cx="414" cy="538" r="17" fill="#ffffff"/></g>
-</g></svg><div class="bv-cap"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M5 16 L12 23 L26 7" fill="none" stroke="#c99d59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Device configuration · demonstrated</div></div>
+<img id="bc-bg" src="assets/plates/gallery-soft.jpg" alt="" />
+    <div id="bc-strip"><div id="bc-line"></div><div id="bc-fill"></div><div class="ms" id="bc-s0"><i></i><span>Learn</span></div><div class="ms" id="bc-s1"><i></i><span>Practise</span></div><div class="ms" id="bc-s2"><i></i><span>Demonstrate</span></div><div class="ms" id="bc-s3"><i></i><span>Transition</span></div></div>
+    <div class="vg" id="bc-v0"><div class="holo card" style="left:0;top:0;width:900px;height:420px;padding:40px"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i><div class="k-h">MODULE 3 OF 8</div><div class="k-t">Accessible design</div><div class="k-s">Ageing, cognition, inclusive interfaces</div><div class="bar2"><i id="bc-p0"></i></div></div><div class="lab">Accessible design · <b>studied</b></div></div><div class="vg" id="bc-v1"><div class="holo card" style="left:0;top:0;width:900px;height:420px;padding:40px"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i><div class="k-h">PLACEMENT · SUPERVISED</div><div class="k-t">Community digital clinic</div><div class="k-s">12 residents supported · illustrative</div><div class="k-h" style="margin-top:40px">TEXT XL · VOICE ON · 3 STEPS</div></div><div class="lab">Supervised practice · <b>completed</b></div></div><div class="vg" id="bc-v2"><div class="holo card" style="left:0;top:0;width:900px;height:420px;padding:40px"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i><div class="k-h">CREDENTIAL · ILLUSTRATIVE</div><div class="k-t">Device configuration</div><div class="k-s">Smart-home safety set-up, assessed</div><div class="k-h" style="margin-top:40px;color:var(--hud-gold)">✓ DEMONSTRATED</div></div><div class="lab">Device configuration · <b>demonstrated</b></div></div>
+    <div id="bc-year">2027<small>THE PATHWAY · YEAR BY YEAR · ILLUSTRATIVE</small></div>
+    <div id="bc-hero">
+
+        <div id="bc-hp" class="plate">
+          <img class="bg" src="assets/plates/home.jpg" alt="" />
+          <div id="bc-tab" class="map" data-layout-ignore><div id="bc-tab-in"><div id="bc-call">
+            <div class="st" id="bc-st">CALLING MARIAM…</div>
+            <div id="bc-ring"></div>
+            <div class="av" id="bc-av" style="left:353px;top:200px;background:#8fe8d8">M</div>
+            <div class="tile" id="bc-t0" style="left:30px"><img src="assets/plates/gallery-soft.jpg" alt="" /><div class="ini">M</div><span>Mariam</span></div>
+            <div class="tile b" id="bc-t1" style="left:456px"><img src="assets/plates/home-soft.jpg" alt="" /><div class="ini">R</div><span>Rashid · you</span></div>
+            <div class="cc" id="bc-cc">Large captions on · “Hello, Grandad! Can you see me?”</div>
+          </div></div></div>
+        </div>
+        <div id="bc-scrim"></div>
+        <div class="gain" id="bc-g0" style="left:1340px;top:300px"><div class="lab">Voice control</div></div>
+        <div class="gain" id="bc-g1" style="left:1340px;top:380px"><div class="lab">Large captions</div></div>
+        <div class="gain" id="bc-g2" style="left:1340px;top:460px"><div class="lab">One-tap calling</div></div>
+        <div id="bc-title" class="cine"><span class="w">An</span> <span class="w">opportunity</span><br><span class="w">for</span> <span class="w"><b>everyone.</b></span></div>
+        <div id="bc-cap" class="lbl">Illustrative future</div>
+
     </div>
-    <div id="bv-year"><div class="y" id="bv-y0">2027</div><div class="y" id="bv-y1">2028</div><div class="y" id="bv-y2">2029</div><div class="y" id="bv-y3">2030</div><div class="y last" id="bv-y4">2031</div></div>
-    <div id="bv-hero">
-      <svg id="bv-hsvg" width="1920" height="1080" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#efe6d6"/>
-<rect y="820" width="1920" height="260" fill="#dccfb6"/>
-<rect x="120" y="140" width="420" height="520" fill="#dcebe8"/><rect x="120" y="140" width="420" height="520" fill="none" stroke="#e0d4bd" stroke-width="22"/><path d="M330 140 V660 M120 400 H540" stroke="#e0d4bd" stroke-width="10"/>
-<path d="M160 660 L520 660 L720 820 L-40 820 Z" fill="#f6ead2" opacity="0.6"/>
-<rect x="80" y="700" width="760" height="120" rx="10" fill="#529a87"/><rect x="80" y="660" width="760" height="60" rx="10" fill="#6aa996"/>
-<g transform="translate(900 210)"><rect width="760" height="500" rx="26" fill="#132b2c"/><rect x="24" y="24" width="712" height="452" rx="10" fill="#f4eee3"/>
- <g id="bh-call">
-  <circle cx="230" cy="200" r="90" fill="#c99d59"/><circle cx="230" cy="176" r="34" fill="#f4eee3"/><path d="M174 258 C184 222 276 222 286 258 Z" fill="#f4eee3"/>
-  <circle cx="530" cy="200" r="90" fill="#609fbd"/><circle cx="530" cy="176" r="34" fill="#f4eee3"/><path d="M474 258 C484 222 576 222 586 258 Z" fill="#f4eee3"/>
-  <text x="230" y="342" font-family="Plex, sans-serif" font-size="38" font-weight="500" text-anchor="middle" fill="#132b2c">Mariam</text>
-  <text x="530" y="342" font-family="Plex, sans-serif" font-size="38" font-weight="500" text-anchor="middle" fill="#132b2c">Khalid</text>
- </g>
- <rect id="bh-callbar" x="230" y="380" width="300" height="70" rx="35" fill="#529a87"/>
- <text id="bh-calltx" x="380" y="427" font-family="Plex, sans-serif" font-size="34" font-weight="500" text-anchor="middle" fill="#f4eee3">Calling…</text>
- <text id="bh-conn" x="380" y="427" font-family="Plex, sans-serif" font-size="34" font-weight="500" text-anchor="middle" fill="#f4eee3" opacity="0">Connected</text>
-</g>
-<path d="M1260 710 L1220 820 H1340 L1300 710 Z" fill="#132b2c"/>
-<g id="bh-hero"><g transform="translate(807.0 539.2) scale(1.55)"><defs><linearGradient id="bho-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" /><stop offset="0.45" stop-color="#ece7dd" /><stop offset="1" stop-color="#d2cabb" /></linearGradient></defs>
-            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
-            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#bho-body)" />
-            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#f3efe7" />
-            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#f4f1ea" />
-            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#cfc7b6" />
-            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#fbfaf7" />
-            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#ffffff" />
-            <ellipse cx="60" cy="24" rx="23" ry="6" fill="none" stroke="#1b1b1b" stroke-width="5" /></g></g>
-<g transform="translate(1682.0 563.2) scale(1.3)"><defs><linearGradient id="bhg-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3a3d" /><stop offset="0.45" stop-color="#18181a" /><stop offset="1" stop-color="#0c0c0d" /></linearGradient></defs>
-            <ellipse cx="120" cy="336" rx="96" ry="9" fill="#b9a98c" opacity="0.55" />
-            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#bhg-body)" />
-            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#232326" />
-            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#26262a" />
-            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#0a0a0b" />
-            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#141416" />
-            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#3b3b3f" />
-            <path d="M5 318 C5 328 20 333 60 333 C100 333 115 328 115 318" stroke="#c99d59" stroke-width="3" fill="none" /><path d="M10 203 L20 203 M100 203 L110 203" stroke="#c99d59" stroke-width="3" /></g></svg>
-      <div id="bv-title" class="ttl">An opportunity for <b>everyone</b></div>
-      <div id="bv-sub">Care Technologist · an illustrative future</div>
-    </div>
+    <div id="bc-chap" class="chap"><b>07</b> — Become</div>
+    <div id="bc-in"></div>
+    <div id="bc-out"></div>
   </div>
   <script>
     (function () {
+
+      const H = {
+        solve(A, b) {
+          const n = b.length, M = A.map((r, i) => r.concat([b[i]]));
+          for (let c = 0; c < n; c++) {
+            let p = c;
+            for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+            const tmp = M[c]; M[c] = M[p]; M[p] = tmp;
+            for (let r = 0; r < n; r++) {
+              if (r === c) continue;
+              const f = M[r][c] / M[c][c];
+              for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+            }
+          }
+          return M.map((r, i) => r[n] / r[i]);
+        },
+        m3d(w, h, q) {
+          const s = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+          for (let i = 0; i < 4; i++) {
+            const x = s[i][0], y = s[i][1], u = q[i][0], v = q[i][1];
+            A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+            A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+          }
+          const k = H.solve(A, b);
+          return "matrix3d(" + [k[0], k[3], 0, k[6], k[1], k[4], 0, k[7], 0, 0, 1, 0, k[2], k[5], 0, 1].join(",") + ")";
+        },
+        map(id, w, h, q) { document.getElementById(id).style.transform = H.m3d(w, h, q); },
+        centre(q) { return [(q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4]; },
+        GL: "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#<>+",
+        scramble(text, p, seed) {
+          let out = "";
+          const n = text.length, k = Math.floor(p * n);
+          for (let i = 0; i < n; i++) {
+            const c = text[i];
+            if (i < k || c === " " || c === "·") { out += c; continue; }
+            const r = Math.abs(Math.sin((i + 1) * 12.9898 + seed * 78.233 + Math.floor(p * 28) * 3.17)) * 43758.5453;
+            out += H.GL[Math.floor((r - Math.floor(r)) * H.GL.length)];
+          }
+          return out;
+        },
+        decipher(tl, sel, t, dur) {
+          document.querySelectorAll(sel).forEach((el, j) => {
+            const text = el.textContent, o = { p: 0 };
+            tl.fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: "none", onUpdate: () => { el.textContent = H.scramble(text, o.p, j + text.length); } }, t);
+            tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+          });
+        },
+        words(tl, sel, t) {
+          tl.fromTo(sel + " .w", { opacity: 0, y: 22, filter: "blur(10px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: 0.07, ease: "power3.out" }, t);
+        },
+        out(tl, sel, t, d) {
+          tl.to(sel, { opacity: 0, y: -12, filter: "blur(8px)", duration: d || 0.4, ease: "power2.in" }, t);
+        },
+        count(tl, sel, a, b, t, dur, suffix) {
+          const el = document.querySelector(sel), o = { v: a };
+          tl.fromTo(o, { v: a }, { v: b, duration: dur, ease: "power2.inOut", onUpdate: () => { el.textContent = Math.round(o.v) + (suffix || ""); } }, t);
+        },
+        draw(tl, sel, t, dur, ease) {
+          tl.fromTo(sel, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut", stagger: 0.08 }, t);
+        },
+      };
       const tl = gsap.timeline({ paused: true });
-      const nodes = document.querySelectorAll(".bv-node i");
-      const has = (s) => document.querySelector(s) !== null;
-      // whip in from the right, matching the kit's exit
-      tl.fromTo("#bv-mont", { x: 420, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0);
-      gsap.set(["#bv-f2", "#bv-f3", "#bv-year", "#bv-hero"], { autoAlpha: 0 });
-      gsap.set(".bv-cap", { opacity: 0 });
-      tl.fromTo("#bv-line", { scaleX: 0 }, { scaleX: 1, duration: 6.4, ease: "none" }, 0.4);
-      [0.5, 2.7, 4.8, 6.4].forEach((t, i) => {
-        tl.to(nodes[i], { backgroundColor: "#c99d59", borderColor: "#c99d59", duration: 0.25, ease: "power2.out" }, t);
-        tl.fromTo(nodes[i], { scale: 1.4 }, { scale: 1, duration: 0.4, ease: "expo.out" }, t);
-      });
-      // vignette 1
-      tl.fromTo("#bv-f1 svg", { scale: 1.06 }, { scale: 1, duration: 2.6, ease: "power1.out" }, 0);
-      tl.fromTo("#bv-f1 .bv-cap", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 1.0);
-      if (has("#bv-f1 .bv-draw")) tl.fromTo("#bv-f1 .bv-draw", { strokeDasharray: "100 120", strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 1.4, stagger: 0.3, ease: "power2.out" }, 0.6);
-      if (has("#bv-f1 .bv-note")) tl.fromTo("#bv-f1 .bv-note", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.25, ease: "back.out(1.6)" }, 0.5);
-      // cut to vignette 2
-      tl.set("#bv-f2", { autoAlpha: 1 }, 2.6);
-      tl.set("#bv-f1", { autoAlpha: 0 }, 2.6);
-      tl.fromTo("#bv-f2 svg", { scale: 1.08 }, { scale: 1, duration: 2.2, ease: "power1.out" }, 2.6);
-      tl.fromTo("#bv-f2 .bv-cap", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 3.0);
-      if (has("#bv-f2 .bv-read")) tl.fromTo("#bv-f2 .bv-read", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.3, ease: "power2.out" }, 3.0);
-      // cut to vignette 3
-      tl.set("#bv-f3", { autoAlpha: 1 }, 4.6);
-      tl.set("#bv-f2", { autoAlpha: 0 }, 4.6);
-      tl.fromTo("#bv-f3 svg", { scale: 1.08 }, { scale: 1, duration: 2.2, ease: "power1.out" }, 4.6);
-      tl.fromTo("#bv-f3 .bv-cap", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 5.1);
-      if (has("#bv-cam")) tl.fromTo("#bv-cam", { x: -40 }, { x: 30, duration: 2.0, ease: "power1.inOut" }, 4.6);
-      document.querySelectorAll(".bv-tog").forEach((g, i) => {
-        tl.to(g.querySelector("rect"), { fill: "#529a87", duration: 0.2 }, 5.0 + i * 0.35);
-        tl.to(g.querySelector("circle"), { x: 40, duration: 0.25, ease: "power3.out" }, 5.0 + i * 0.35);
-      });
 
-      // time jump: the year rolls forward
-      tl.set("#bv-year", { autoAlpha: 1 }, 6.75);
-      tl.set(["#bv-y1", "#bv-y2", "#bv-y3", "#bv-y4"], { opacity: 0 }, 6.75);
-      [0, 1, 2, 3].forEach((i) => {
-        tl.set("#bv-y" + i, { opacity: 0 }, 7.05 + i * 0.1);
-        tl.set("#bv-y" + (i + 1), { opacity: 1 }, 7.05 + i * 0.1);
+      tl.fromTo("#bc-in", { opacity: 1 }, { opacity: 0, duration: 0.7, ease: "power2.out" }, 0);
+      tl.fromTo("#bc-bg", { scale: 1.06 }, { scale: 1, duration: 9, ease: "none" }, 0);
+      tl.fromTo("#bc-chap", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.5);
+
+      tl.fromTo("#bc-strip", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+      tl.fromTo("#bc-fill", { scaleX: 0 }, { scaleX: 0 }, 0);
+      const MS = [0.6, 2.6, 4.6, 8.0];
+      MS.forEach((t, i) => {
+        tl.to("#bc-s" + i, { color: "#f1fbf8", duration: 0.3 }, t);
+        tl.to("#bc-s" + i + " i", { backgroundColor: i === 3 ? "#e6c58c" : "#8fe8d8", borderColor: i === 3 ? "#e6c58c" : "#8fe8d8", duration: 0.3 }, t);
+        tl.to("#bc-fill", { scaleX: [0.02, 0.33, 0.66, 1][i], duration: 0.6, ease: "power2.inOut" }, t);
       });
-      tl.set("#bv-mont", { autoAlpha: 0 }, 6.75);
+      // three moments, hard cuts between them
+      [[0.6, 2.6], [2.6, 4.6], [4.6, 6.6]].forEach((w, i) => {
+        tl.fromTo("#bc-v" + i, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, w[0]);
+        tl.to("#bc-v" + i, { opacity: 0, duration: 0.15 }, w[1] - 0.12);
+      });
+      tl.fromTo("#bc-p0", { scaleX: 0.2 }, { scaleX: 0.75, duration: 1.8, ease: "power1.inOut" }, 0.7);
+      // the years pass
+      const yEl = document.getElementById("bc-year"), yo = { v: 2027 };
+      tl.fromTo("#bc-year", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.6);
+      tl.fromTo(yo, { v: 2027 }, { v: 2031, duration: 1.2, ease: "power1.inOut",
+        onUpdate: () => { yEl.firstChild.textContent = String(Math.round(yo.v)); } }, 6.75);
+      tl.to("#bc-year", { opacity: 0, scale: 1.05, duration: 0.35, ease: "power2.in" }, 8.15);
+      tl.to(["#bc-strip", "#bc-bg"], { opacity: 0, duration: 0.4 }, 8.2);
+      tl.fromTo("#bc-hero", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 8.35);
 
-      // the result in the world
-      tl.set("#bv-hero", { autoAlpha: 1 }, 8.0);
-      tl.to("#bv-year", { opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power2.in" }, 7.95);
-      tl.fromTo("#bv-hsvg", { scale: 1.1, transformOrigin: "960px 600px" }, { scale: 1.0, duration: 1.4, ease: "expo.out" }, 8.0);
-      tl.fromTo("#bv-hsvg", { x: 0 }, { x: -30, duration: 12.5, ease: "power1.inOut" }, 9.1);
-      if (has("#bh-wr")) tl.fromTo("#bh-wr", { attr: { x: 0 } }, { attr: { x: 1920 }, duration: 1.4, ease: "power2.inOut" }, 8.4);
-      if (has("#bh-calltx")) tl.set("#bh-calltx", { opacity: 1 }, 8.0);
-      if (has("#bh-calltx")) tl.set("#bh-calltx", { opacity: 0 }, 9.6);
-      if (has("#bh-conn")) tl.set("#bh-conn", { opacity: 1 }, 9.6);
-      if (has("#bh-callbar")) tl.fromTo("#bh-callbar", { attr: { fill: "#529a87" } }, { attr: { fill: "#3f8a76" }, duration: 0.3 }, 9.6);
-      if (has("#bh-call")) tl.fromTo("#bh-call", { scale: 0.96, svgOrigin: "380 240" }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 9.6);
-      tl.fromTo("#bv-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 8.3);
-      tl.fromTo("#bv-sub", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 8.9);
-      // hand off to the closing
-      tl.to("#bv-hero", { opacity: 0, duration: 0.5, ease: "power2.in" }, 21.5);
+      H.map("bc-tab", 886, 600, [[556.7, 246.63], [1374.35, 253.53], [1357.59, 833.65], [526.41, 796.24]]);
+      tl.fromTo("#bc-hp", { scale: 1.26 }, { scale: 1.16, duration: 14, ease: "power1.out", transformOrigin: "1920px 540px" }, 8.4);
+      tl.fromTo("#bc-ring", { opacity: 0.9, scale: 0.75 }, { opacity: 0, scale: 1.35, duration: 0.9, repeat: 2, ease: "power1.out" }, 8.6);
+      tl.to(["#bc-av", "#bc-ring"], { opacity: 0, duration: 0.3 }, 11.2);
+      tl.call(() => {}, null, 11.2);
+      tl.fromTo(["#bc-t0", "#bc-t1"], { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.12, ease: "expo.out" }, 11.3);
+      tl.fromTo("#bc-cc", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.2);
+      for (let i = 0; i < 3; i++) tl.fromTo("#bc-g" + i, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 12.6 + i * 0.3);
+      H.words(tl, "#bc-title", 10.6);
+      tl.fromTo("#bc-cap", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 12.2);
 
+
+      const stEl = document.getElementById("bc-st"), sto = { v: 0 };
+      tl.fromTo(sto, { v: 0 }, { v: 1, duration: 0.01, onUpdate: () => { stEl.textContent = sto.v > 0.5 ? "CONNECTED · 00:03" : "CALLING MARIAM…"; } }, 11.2);
+
+      tl.to("#bc-chap", { opacity: 0, duration: 0.3 }, 20.8);
+      tl.fromTo("#bc-out", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.in" }, 21.4);
       window.__timelines["b-become"] = tl;
     })();
   </script>

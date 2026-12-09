@@ -1,0 +1,91 @@
+{
+ "gallery": [
+  {
+   "en": "AI Manager",
+   "ar": "مدير الذكاء الاصطناعي",
+   "desc": "Leads teams of AI agents",
+   "icon": "<svg class=\"ico\" viewBox=\"0 0 160 160\" width=\"150\" height=\"150\"><circle cx=\"80\" cy=\"80\" r=\"18\" pathLength=\"100\"/><circle cx=\"30\" cy=\"34\" r=\"12\" pathLength=\"100\"/><circle cx=\"130\" cy=\"34\" r=\"12\" pathLength=\"100\"/><circle cx=\"30\" cy=\"126\" r=\"12\" pathLength=\"100\"/><circle cx=\"130\" cy=\"126\" r=\"12\" pathLength=\"100\"/><path d=\"M40 42 L66 68 M120 42 L94 68 M40 118 L66 92 M120 118 L94 92\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Electronic Auditor",
+   "ar": "المدقق الإلكتروني",
+   "desc": "Audits algorithms for fairness",
+   "icon": "<svg class=\"ico\" viewBox=\"0 0 160 160\" width=\"150\" height=\"150\"><path d=\"M30 30 H100 V130 H30 Z\" pathLength=\"100\"/><path d=\"M44 56 H86 M44 76 H86 M44 96 H70\" pathLength=\"100\"/><circle cx=\"108\" cy=\"104\" r=\"22\" pathLength=\"100\"/><path d=\"M124 120 L142 138\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Workplace Redesigner",
+   "ar": "مصمم بيئات العمل",
+   "desc": "Redesigns work for people and AI",
+   "icon": "<svg class=\"ico\" viewBox=\"0 0 160 160\" width=\"150\" height=\"150\"><path d=\"M20 40 H140 V130 H20 Z\" pathLength=\"100\"/><path d=\"M20 84 H80 M80 40 V130 M80 96 H140\" pathLength=\"100\"/><circle cx=\"50\" cy=\"62\" r=\"9\" pathLength=\"100\"/><path d=\"M104 62 h18 v14 h-18 z\" pathLength=\"100\"/><path d=\"M50 110 H60 M112 112 H122\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Longevity Coach",
+   "ar": "مدرب طول العمر",
+   "desc": "Guides longer, healthier lives",
+   "icon": "<svg class=\"ico\" viewBox=\"0 0 160 160\" width=\"150\" height=\"150\"><path d=\"M80 128 C40 98 22 76 22 56 C22 38 36 26 52 26 C64 26 74 34 80 44 C86 34 96 26 108 26 C124 26 138 38 138 56 C138 76 120 98 80 128 Z\" pathLength=\"100\"/><path d=\"M36 74 H62 L72 56 L86 92 L96 74 H124\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Connection Worker",
+   "ar": "أخصائي التواصل الإنساني",
+   "desc": "Rebuilds human connection",
+   "icon": "<svg class=\"ico\" viewBox=\"0 0 160 160\" width=\"150\" height=\"150\"><path d=\"M20 30 H92 V78 H48 L32 94 V78 H20 Z\" pathLength=\"100\"/><path d=\"M68 92 H140 V140 H128 V154 L112 140 H68 Z\" pathLength=\"100\"/><path d=\"M92 60 C104 60 112 66 112 80\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Urban Heat Designer",
+   "ar": "مصمم الحرارة الحضرية",
+   "desc": "Designs cooler neighbourhoods",
+   "icon": "<svg class=\"ico\" viewBox=\"0 0 160 160\" width=\"150\" height=\"150\"><circle cx=\"112\" cy=\"40\" r=\"16\" pathLength=\"100\"/><path d=\"M112 12 V4 M140 40 H148 M132 20 L138 14\" pathLength=\"100\"/><path d=\"M18 140 V84 H58 V140 M58 140 V62 H96 V140 M18 140 H142\" pathLength=\"100\"/><path d=\"M118 140 V108 M118 108 C104 108 102 86 118 82 C134 86 132 108 118 108\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Climate Retrofitter",
+   "ar": "أخصائي التحديث المناخي",
+   "desc": "Adapts buildings to future climate",
+   "icon": "<svg class=\"ico\" viewBox=\"0 0 160 160\" width=\"150\" height=\"150\"><path d=\"M24 76 L80 32 L136 76\" pathLength=\"100\"/><path d=\"M36 68 V136 H124 V68\" pathLength=\"100\"/><path d=\"M50 84 H110 M50 98 H110 M50 112 H110\" pathLength=\"100\"/><path d=\"M18 64 L80 18 L142 64\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Care Technologist",
+   "ar": "تقني الرعاية",
+   "desc": "Makes technology work for care",
+   "icon": "<svg class=\"ico\" viewBox=\"0 0 160 160\" width=\"150\" height=\"150\"><path d=\"M50 24 H110 V112 H50 Z\" pathLength=\"100\"/><path d=\"M72 100 H88\" pathLength=\"100\"/><path d=\"M80 78 C64 66 60 58 60 52 C60 44 70 40 80 50 C90 40 100 44 100 52 C100 58 96 66 80 78 Z\" pathLength=\"100\"/><path d=\"M18 120 C40 112 60 118 76 132 H120 C130 132 132 144 120 144 H70\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Institutional Knowledge Architect",
+   "ar": "مهندس المعرفة المؤسسية",
+   "desc": "Preserves expert judgement",
+   "icon": "<svg class=\"ico\" viewBox=\"0 0 160 160\" width=\"150\" height=\"150\"><path d=\"M24 120 L80 140 L136 120 L80 100 Z\" pathLength=\"100\"/><path d=\"M24 92 L80 112 L136 92 L80 72 Z\" pathLength=\"100\"/><path d=\"M24 64 L80 84 L136 64 L80 44 Z\" pathLength=\"100\"/><path d=\"M80 44 V20\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Human Experience Guardian",
+   "ar": "حارس التجربة الإنسانية",
+   "desc": "Keeps services human-centred",
+   "icon": "<svg class=\"ico\" viewBox=\"0 0 160 160\" width=\"150\" height=\"150\"><path d=\"M80 18 L132 36 V78 C132 112 110 132 80 144 C50 132 28 112 28 78 V36 Z\" pathLength=\"100\"/><circle cx=\"80\" cy=\"66\" r=\"14\" pathLength=\"100\"/><path d=\"M56 112 C60 96 70 88 80 88 C90 88 100 96 104 112\" pathLength=\"100\"/></svg>"
+  }
+ ],
+ "closing": [
+  {
+   "en": "AI Manager",
+   "ar": "مدير الذكاء الاصطناعي",
+   "icon": "<svg class=\"ga-ico\" viewBox=\"0 0 160 160\" width=\"120\" height=\"120\"><circle cx=\"80\" cy=\"80\" r=\"18\" pathLength=\"100\"/><circle cx=\"30\" cy=\"34\" r=\"12\" pathLength=\"100\"/><circle cx=\"130\" cy=\"34\" r=\"12\" pathLength=\"100\"/><circle cx=\"30\" cy=\"126\" r=\"12\" pathLength=\"100\"/><circle cx=\"130\" cy=\"126\" r=\"12\" pathLength=\"100\"/><path d=\"M40 42 L66 68 M120 42 L94 68 M40 118 L66 92 M120 118 L94 92\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Thermal Resilience Specialist",
+   "ar": "أخصائي المرونة الحرارية",
+   "icon": "<svg class=\"ga-ico\" viewBox=\"0 0 160 160\" width=\"120\" height=\"120\"><circle cx=\"112\" cy=\"40\" r=\"16\" pathLength=\"100\"/><path d=\"M112 12 V4 M140 40 H148 M132 20 L138 14\" pathLength=\"100\"/><path d=\"M18 140 V84 H58 V140 M58 140 V62 H96 V140 M18 140 H142\" pathLength=\"100\"/><path d=\"M118 140 V108 M118 108 C104 108 102 86 118 82 C134 86 132 108 118 108\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Connection Worker",
+   "ar": "أخصائي التواصل الإنساني",
+   "icon": "<svg class=\"ga-ico\" viewBox=\"0 0 160 160\" width=\"120\" height=\"120\"><path d=\"M20 30 H92 V78 H48 L32 94 V78 H20 Z\" pathLength=\"100\"/><path d=\"M68 92 H140 V140 H128 V154 L112 140 H68 Z\" pathLength=\"100\"/><path d=\"M92 60 C104 60 112 66 112 80\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Water Futures Designer",
+   "ar": "مصمم مستقبل المياه",
+   "icon": "<svg class=\"ga-ico\" viewBox=\"0 0 160 160\" width=\"120\" height=\"120\"><path d=\"M20 40 H140 V130 H20 Z\" pathLength=\"100\"/><path d=\"M20 84 H80 M80 40 V130 M80 96 H140\" pathLength=\"100\"/><circle cx=\"50\" cy=\"62\" r=\"9\" pathLength=\"100\"/><path d=\"M104 62 h18 v14 h-18 z\" pathLength=\"100\"/><path d=\"M50 110 H60 M112 112 H122\" pathLength=\"100\"/></svg>"
+  },
+  {
+   "en": "Human Experience Guardian",
+   "ar": "حارس التجربة الإنسانية",
+   "icon": "<svg class=\"ga-ico\" viewBox=\"0 0 160 160\" width=\"120\" height=\"120\"><path d=\"M80 18 L132 36 V78 C132 112 110 132 80 144 C50 132 28 112 28 78 V36 Z\" pathLength=\"100\"/><circle cx=\"80\" cy=\"66\" r=\"14\" pathLength=\"100\"/><path d=\"M56 112 C60 96 70 88 80 88 C90 88 100 96 104 112\" pathLength=\"100\"/></svg>"
+  }
+ ]
+}

@@ -1,356 +1,217 @@
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #ece3d2;
-    }
-    #in-cam {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 1080px;
-    }
-    #in-ceil {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 70px;
-      background: #e4dac7;
-    }
-    #in-floor {
-      position: absolute;
-      left: 0;
-      top: 860px;
-      width: 1920px;
-      height: 220px;
-      background: #e0d4bd;
-    }
-    #in-wall {
-      position: absolute;
-      left: 110px;
-      top: 70px;
-      width: 1700px;
-      height: 760px;
-      background: var(--teal-deep);
-      border-radius: 4px;
-      overflow: hidden;
-      color: #f4eee3;
-      background-image: linear-gradient(rgba(168, 213, 205, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 213, 205, 0.07) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-    #in-wall .abs {
-      position: absolute;
-    }
-    #in-head {
-      left: 40px;
-      top: 26px;
-      font-size: 28px;
-      font-weight: 500;
-      color: var(--teal-pale);
-      display: flex;
-      gap: 22px;
-      white-space: nowrap;
-    }
-    .in-card {
-      position: absolute;
-      left: 40px;
-      width: 440px;
-      height: 116px;
-      background: #1b3a3b;
-      border-left: 4px solid var(--teal);
-      padding: 14px 20px;
-    }
-    .in-card .d {
-      font-size: 28px;
-      font-weight: 600;
-    }
-    .in-card .s {
-      font-size: 28px;
-      font-weight: 300;
-      color: var(--teal-pale);
-      white-space: nowrap;
-    }
-    .in-card svg {
-      position: absolute;
-      right: 18px;
-      top: 16px;
-      fill: none;
-      stroke: var(--gold);
-      stroke-width: 3;
-      stroke-linecap: round;
-    }
-    .in-occ {
-      position: absolute;
-      left: 1200px;
-      width: 440px;
-      height: 96px;
-      background: #1b3a3b;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 0 24px;
-      font-size: 30px;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .in-occ i {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--blue);
-      flex: none;
-    }
-    #in-eng-label {
-      left: 550px;
-      top: 516px;
-      width: 600px;
-      text-align: center;
-    }
-    #in-eng-label .en {
-      font-size: 30px;
-      font-weight: 500;
-    }
-    #in-eng-label .ar {
-      font-size: 28px;
-      color: var(--teal-pale);
-      direction: rtl;
-    }
-    #in-svg {
-      position: absolute;
-      left: 0;
-      top: 0;
-    }
-    #in-hx-title {
-      left: 0;
-      top: 34px;
-      width: 1700px;
-      text-align: center;
-      font-size: 40px;
-      font-weight: 300;
-    }
-    #in-hx-title b {
-      font-weight: 600;
-      color: var(--gold);
-    }
-    #in-hx-ver {
-      left: 0;
-      top: 92px;
-      width: 1700px;
-      text-align: center;
-      font-size: 28px;
-      color: var(--teal-pale);
-    }
-    .in-cap {
-      position: absolute;
-      font-size: 28px;
-      font-weight: 500;
-      color: var(--gold);
-      white-space: nowrap;
-      transform: translateX(-50%);
-    }
-    #in-stamp {
-      left: 590px;
-      top: 600px;
-      width: 520px;
-      height: 70px;
-      border: 3px solid var(--gold);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      font-size: 28px;
-      font-weight: 500;
-      color: #f4eee3;
-    }
-    #in-figs {
-      position: absolute;
-      left: 0;
-      top: 0;
-    }
+#root { position: absolute; inset: 0; overflow: hidden; background: #041012; }
+    #in-plate { transform-origin: 0 0; }
+    #in-wall { width: 2000px; height: 840px; }
+    #in-wall-in { position: absolute; left: 0; top: 0; width: 2000px; height: 840px; background: #03100f; color: #e8faf6; opacity: 0;
+      background-image: linear-gradient(rgba(143, 232, 216, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(143, 232, 216, 0.06) 1px, transparent 1px);
+      background-size: 50px 50px; }
+    #in-wall-in .hd { position: absolute; left: 60px; top: 44px; font-family: "Plex Mono", monospace; font-size: 34px; letter-spacing: 0.22em; color: var(--hud); }
+    #in-wall-in .hda { position: absolute; right: 60px; top: 34px; font-family: "Plex Arabic", sans-serif; font-size: 40px; font-weight: 600; color: var(--hud); direction: rtl; }
+    #in-live { position: absolute; left: 860px; top: 50px; font-family: "Plex Mono", monospace; font-size: 24px; letter-spacing: 0.18em; color: var(--hud-gold); }
+    .sig { position: absolute; left: 60px; width: 480px; height: 140px; border: 1px solid var(--hud-line); background: rgba(10, 40, 40, 0.55); padding: 14px 20px; opacity: 0; }
+    .sig .h { font-size: 34px; font-weight: 500; }
+    .sig .s { font-size: 24px; color: rgba(232, 250, 246, 0.7); }
+    .sig svg { position: absolute; left: 40px; bottom: 4px; }
+    .sig polyline { fill: none; stroke: var(--hud-gold); stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 100; }
+    .job { position: absolute; left: 1420px; width: 520px; height: 68px; display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 500;
+      border: 1px solid var(--hud-line); background: rgba(10, 40, 40, 0.55); padding: 0 22px; opacity: 0; }
+    .job i { width: 14px; height: 14px; background: var(--hud); display: block; }
+    #in-links { position: absolute; left: 0; top: 0; }
+    .lk { fill: none; stroke: var(--hud); stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0.8; }
+    #in-eng { position: absolute; left: 870px; top: 340px; width: 260px; height: 260px; }
+    #in-eng svg { position: absolute; left: 0; top: 0; }
+    #in-eng .r { fill: none; stroke: var(--hud); stroke-width: 3; }
+    #in-eng-l { position: absolute; left: 700px; top: 640px; width: 600px; text-align: center; font-size: 30px; font-weight: 500; opacity: 0; }
+    #in-eng-l small { display: block; font-family: "Plex Arabic", sans-serif; font-size: 28px; color: var(--hud); }
+    #in-vig { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%); }
+    #in-hud { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+    #in-hud img.bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #in-helix { position: absolute; left: 260px; top: 300px; }
+    #in-helix .st { fill: none; stroke-width: 4; }
+    #in-helix .rg { stroke-width: 5; stroke-linecap: round; }
+    #in-hd { left: 200px; top: 170px; font-size: 56px; }
+    #in-hd2 { left: 200px; top: 250px; font-size: 30px; font-weight: 400; color: var(--hud); text-shadow: none; opacity: 0; }
+    .cap { position: absolute; font-size: 32px; font-weight: 500; color: #effaf7; white-space: nowrap; padding: 8px 18px;
+      background: rgba(7, 24, 26, 0.8); border: 1px solid var(--hud-line); opacity: 0; }
+    .cap em { font-style: normal; font-family: "Plex Mono", monospace; font-size: 26px; color: var(--hud-gold); margin-left: 14px; letter-spacing: 0.14em; opacity: 0; }
+    #in-stamp { position: absolute; left: 1180px; top: 850px; display: flex; align-items: center; gap: 18px; padding: 16px 28px;
+      border: 2px solid var(--hud-gold); color: var(--hud-gold); font-size: 34px; font-weight: 500; background: rgba(20, 16, 6, 0.6); opacity: 0; }
+    #in-stamp svg { stroke: var(--hud-gold); fill: none; stroke-width: 4; }
+    #in-sent { position: absolute; left: 200px; top: 880px; font-family: "Plex Mono", monospace; font-size: 26px; letter-spacing: 0.16em; color: var(--hud); opacity: 0; }
+    #in-wash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #071a1b; }
+    #in-lbl { left: 200px; top: 96px; color: rgba(251, 246, 236, 0.9); }
+
+    .chap { position: absolute; right: 200px; top: 96px; font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase; color: rgba(251, 246, 236, 0.85); white-space: nowrap; }
+    .chap b { color: var(--hud-gold); font-weight: 500; }
   </style>
   <div id="root" data-composition-id="intel" data-width="1920" data-height="1080">
-    <div id="in-cam">
-      <div id="in-ceil"></div>
-      <div id="in-floor"></div>
-      <div id="in-wall">
-        <div id="in-head" class="abs"><span>FUTURE JOBS OBSERVATORY</span><span class="ar">مرصد وظائف المستقبل</span></div>
-
-        <div id="in-signals">
-          <div class="in-card" style="top: 100px"><div class="d">Environment</div><div class="s">Extreme heat · water scarcity</div><svg width="110" height="36" viewBox="0 0 110 36"><path pathLength="100" d="M2 32 L20 28 L38 30 L56 22 L74 18 L92 10 L108 4" /></svg></div>
-          <div class="in-card" style="top: 240px"><div class="d">Technology</div><div class="s">AI agents · autonomous systems</div><svg width="110" height="36" viewBox="0 0 110 36"><path pathLength="100" d="M2 33 L20 32 L38 30 L56 26 L74 18 L92 9 L108 3" /></svg></div>
-          <div class="in-card" style="top: 380px"><div class="d">Health</div><div class="s">Longevity · prevention</div><svg width="110" height="36" viewBox="0 0 110 36"><path pathLength="100" d="M2 30 L20 29 L38 25 L56 24 L74 17 L92 14 L108 8" /></svg></div>
-          <div class="in-card" style="top: 520px"><div class="d">Society</div><div class="s">Ageing · social isolation</div><svg width="110" height="36" viewBox="0 0 110 36"><path pathLength="100" d="M2 28 L20 27 L38 24 L56 20 L74 19 L92 12 L108 7" /></svg></div>
-        </div>
-
-        <div id="in-occs">
-          <div class="in-occ" style="top: 120px"><i></i>Climate Retrofitter</div>
-          <div class="in-occ" style="top: 250px"><i></i>Urban Heat Designer</div>
-          <div class="in-occ" style="top: 380px"><i></i>Care Technologist</div>
-          <div class="in-occ" style="top: 510px"><i></i>Longevity Coach</div>
-        </div>
-
-        <svg id="in-svg" width="1700" height="760" viewBox="0 0 1700 760">
-          <g id="in-links" fill="none" stroke="#a8d5cd" stroke-width="2.5" opacity="0.55">
-            <path class="in-l1" pathLength="100" d="M480 158 C600 158 600 330 700 330" />
-            <path class="in-l1" pathLength="100" d="M480 298 C600 298 600 330 700 330" />
-            <path class="in-l1" pathLength="100" d="M480 438 C600 438 600 330 700 330" />
-            <path class="in-l1" pathLength="100" d="M480 578 C600 578 600 330 700 330" />
-            <path class="in-l2" pathLength="100" d="M1000 330 C1100 330 1100 168 1200 168" />
-            <path class="in-l2" pathLength="100" d="M1000 330 C1100 330 1100 298 1200 298" />
-            <path class="in-l2" pathLength="100" d="M1000 330 C1100 330 1100 428 1200 428" />
-            <path class="in-l2" pathLength="100" d="M1000 330 C1100 330 1100 558 1200 558" />
-          </g>
-          <g id="in-flow" fill="none" stroke="#c99d59" stroke-width="4" stroke-linecap="round" opacity="0">
-            <path pathLength="100" stroke-dasharray="3 22" d="M480 158 C600 158 600 330 700 330" />
-            <path pathLength="100" stroke-dasharray="3 22" d="M480 298 C600 298 600 330 700 330" />
-            <path pathLength="100" stroke-dasharray="3 22" d="M480 438 C600 438 600 330 700 330" />
-            <path pathLength="100" stroke-dasharray="3 22" d="M480 578 C600 578 600 330 700 330" />
-            <path pathLength="100" stroke-dasharray="3 22" d="M1000 330 C1100 330 1100 168 1200 168" />
-            <path pathLength="100" stroke-dasharray="3 22" d="M1000 330 C1100 330 1100 298 1200 298" />
-            <path pathLength="100" stroke-dasharray="3 22" d="M1000 330 C1100 330 1100 428 1200 428" />
-            <path pathLength="100" stroke-dasharray="3 22" d="M1000 330 C1100 330 1100 558 1200 558" />
-          </g>
-          <g id="in-engine" fill="none" stroke="#a8d5cd">
-            <circle id="in-r0" cx="850" cy="330" r="44" fill="#c99d59" stroke="none" />
-            <circle id="in-r1" cx="850" cy="330" r="76" stroke-width="3" stroke-dasharray="60 18" />
-            <circle id="in-r2" cx="850" cy="330" r="114" stroke-width="2" stroke-dasharray="4 10" />
-            <circle id="in-r3" cx="850" cy="330" r="152" stroke-width="3" stroke-dasharray="140 40 20 40" />
-          </g>
-          <g id="in-helix"></g>
-        </svg>
-
-        <div id="in-eng-label" class="abs"><div class="en">Future Jobs Intelligence Engine</div><div class="ar">محرك ذكاء وظائف المستقبل</div></div>
-
-        <div id="in-hx" class="abs" style="left: 0; top: 0; width: 1700px; height: 760px">
-          <div id="in-hx-title" class="abs"><b>Climate Retrofitter</b> · capability profile</div>
-          <div id="in-hx-ver" class="abs">Profile updated with new signals</div>
-          <div class="in-cap" id="in-c1" style="left: 490px; top: 172px">Thermal diagnostics</div>
-          <div class="in-cap" id="in-c2" style="left: 770px; top: 452px">Climate risk modelling</div>
-          <div class="in-cap" id="in-c3" style="left: 1010px; top: 172px">Low-carbon materials</div>
-          <div class="in-cap" id="in-c4" style="left: 1250px; top: 452px">Community engagement</div>
-          <div id="in-stamp" class="abs">
-            <svg width="30" height="30" viewBox="0 0 30 30"><path d="M5 16 L12 23 L26 7" fill="none" stroke="#c99d59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            Validated by experts and employers
-          </div>
-        </div>
-      </div>
-
-      <svg id="in-figs" width="1920" height="1080" viewBox="0 0 1920 1080">
-        <g id="in-fk"><defs><linearGradient id="ink-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" /><stop offset="0.45" stop-color="#ece7dd" /><stop offset="1" stop-color="#d2cabb" /></linearGradient></defs>
-            
-            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#ink-body)" />
-            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#f3efe7" />
-            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#f4f1ea" />
-            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#cfc7b6" />
-            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#fbfaf7" />
-            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#ffffff" />
-            <ellipse cx="60" cy="24" rx="23" ry="6" fill="none" stroke="#1b1b1b" stroke-width="5" /></g>
-        <g id="in-fs"><defs><linearGradient id="ins-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9c8a8" /><stop offset="0.45" stop-color="#bba582" /><stop offset="1" stop-color="#97815e" /></linearGradient></defs>
-            
-            <path d="M20 88 C12 96 14 120 18 160 L4 322 C4 330 20 336 60 336 C100 336 116 330 116 322 L102 160 C106 120 108 96 100 88 Z" fill="url(#ins-body)" />
-            <path d="M36 62 C30 82 28 112 34 152 C46 162 74 162 86 152 C92 112 90 82 84 62 Z" fill="#c7b591" />
-            <path d="M14 96 C6 130 6 170 10 205 L20 205 C18 170 20 130 24 100 Z" fill="#cdb994" />
-            <path d="M106 96 C114 130 114 170 110 205 L100 205 C102 170 100 130 96 100 Z" fill="#8f7a57" />
-            <path d="M60 8 C76 8 86 22 86 40 C86 52 82 60 80 66 C92 70 100 78 102 90 L18 90 C20 78 28 70 40 66 C38 60 34 52 34 40 C34 22 44 8 60 8 Z" fill="#e2dfd8" />
-            <path d="M44 20 C50 12 58 10 64 11 C54 16 48 26 46 38 Z" fill="#f2f0ec" />
-            <path d="M5 318 C5 328 20 333 60 333 C100 333 115 328 115 318" stroke="#132b2c" stroke-width="3" fill="none" /><path d="M10 203 L20 203 M100 203 L110 203" stroke="#132b2c" stroke-width="3" /></g>
-      </svg>
+<div id="in-plate" class="plate">
+      <img class="bg" src="assets/plates/observatory.jpg" alt="" />
+      <div id="in-wall" class="map" data-layout-ignore><div id="in-wall-in">
+        <div class="hd">FUTURE JOBS OBSERVATORY</div><div class="hda">مرصد وظائف المستقبل</div>
+        <div id="in-live">● LIVE · SIGNALS UPDATING</div>
+        <svg id="in-links" width="2000" height="840" viewBox="0 0 2000 840"><path class="lk" d="M 540 220 C 760 220, 760 470, 870 470" pathLength="100" /><path class="lk" d="M 1130 470 C 1240 470, 1240 204, 1420 204" pathLength="100" /><path class="lk" d="M 540 385 C 760 385, 760 470, 870 470" pathLength="100" /><path class="lk" d="M 1130 470 C 1240 470, 1240 369, 1420 369" pathLength="100" /><path class="lk" d="M 540 550 C 760 550, 760 470, 870 470" pathLength="100" /><path class="lk" d="M 1130 470 C 1240 470, 1240 534, 1420 534" pathLength="100" /><path class="lk" d="M 540 715 C 760 715, 760 470, 870 470" pathLength="100" /><path class="lk" d="M 1130 470 C 1240 470, 1240 699, 1420 699" pathLength="100" /></svg>
+        <div class="sig" id="in-sig0" style="top:150px"><div class="h">Environment</div><div class="s">Extreme heat · water scarcity</div><svg width="400" height="70" viewBox="0 0 400 70"><polyline points="20,34.0 42,51.3 64,45.0 86,33.9 108,51.2 130,35.5 152,33.9 174,46.4 196,25.9 218,33.8 240,36.9 262,16.4 284,33.7 306,27.4 328,16.3 350,33.6 372,17.9" pathLength="100" /></svg></div><div class="sig" id="in-sig1" style="top:315px"><div class="h">Technology</div><div class="s">AI agents · autonomous systems</div><svg width="400" height="70" viewBox="0 0 400 70"><polyline points="20,48.2 42,37.9 64,56.0 86,41.1 108,40.3 130,53.6 152,33.9 174,42.6 196,46.5 218,26.8 240,44.9 262,39.4 284,29.1 306,47.2 328,32.3 350,31.5 372,44.8" pathLength="100" /></svg></div><div class="sig" id="in-sig2" style="top:480px"><div class="h">Health</div><div class="s">Longevity · prevention</div><svg width="400" height="70" viewBox="0 0 400 70"><polyline points="20,57.6 42,41.9 64,40.3 86,52.8 108,32.3 130,40.2 152,43.3 174,22.8 196,40.1 218,33.8 240,22.7 262,40.0 284,24.3 306,22.7 328,35.2 350,14.7 372,22.6" pathLength="100" /></svg></div><div class="sig" id="in-sig3" style="top:645px"><div class="h">Society</div><div class="s">Ageing · social isolation</div><svg width="400" height="70" viewBox="0 0 400 70"><polyline points="20,43.5 42,56.8 64,37.1 86,45.8 108,49.7 130,30.0 152,48.1 174,42.6 196,32.3 218,50.4 240,35.5 262,34.7 284,48.0 306,28.3 328,37.0 350,40.9 372,21.2" pathLength="100" /></svg></div>
+        <div id="in-eng"><svg width="260" height="260" viewBox="0 0 260 260"><circle id="in-r1" class="r" cx="130" cy="130" r="120" stroke-dasharray="40 14" /><circle id="in-r2" class="r" cx="130" cy="130" r="92" stroke-dasharray="8 10" style="stroke:var(--hud-gold)" /><circle id="in-r3" class="r" cx="130" cy="130" r="62" stroke-dasharray="60 20" /><circle cx="130" cy="130" r="22" style="fill:var(--hud)" /></svg></div>
+        <div id="in-eng-l">Future Jobs Intelligence Engine<small>محرك ذكاء وظائف المستقبل</small></div>
+        <div class="job" id="in-job0" style="top:170px"><i></i>Climate Retrofitter</div><div class="job" id="in-job1" style="top:335px"><i></i>Urban Heat Designer</div><div class="job" id="in-job2" style="top:500px"><i></i>Care Technologist</div><div class="job" id="in-job3" style="top:665px"><i></i>Longevity Coach</div>
+      </div></div>
     </div>
+    <div id="in-vig"></div>
+    <div id="in-hud">
+      <img class="bg" src="assets/plates/observatory-soft.jpg" alt="" />
+      <svg id="in-helix" width="1400" height="520" viewBox="0 0 1400 520"><g id="in-hx"></g></svg>
+      <div id="in-hd" class="cine"><span class="w">Climate</span> <span class="w">Retrofitter</span> <span class="w"><b>·</b></span> <span class="w"><b>capability</b></span> <span class="w"><b>profile</b></span></div>
+      <div id="in-hd2" class="cine mono">PROFILE UPDATED WITH NEW SIGNALS</div>
+      <div class="cap" id="in-cap0" style="left:300px;top:340px">Thermal diagnostics<em></em></div><div class="cap" id="in-cap1" style="left:830px;top:760px">Climate risk modelling<em>NEW SIGNAL</em></div><div class="cap" id="in-cap2" style="left:1180px;top:330px">Low-carbon materials<em></em></div><div class="cap" id="in-cap3" style="left:1420px;top:720px">Community engagement<em></em></div>
+      <div id="in-stamp"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 21 L16 31 L34 9" /></svg>Validated by experts and employers</div>
+      <div id="in-sent">UPDATE SENT TO THE FUTURE JOBS GALLERY  →</div>
+    </div>
+    <div id="in-lbl" class="lbl">Living intelligence · research, foresight, AI</div>
+    <div id="in-chap" class="chap"><b>03</b> — Intelligence</div>
+    <div id="in-wash"></div>
   </div>
   <script>
     (function () {
+
+      const H = {
+        solve(A, b) {
+          const n = b.length, M = A.map((r, i) => r.concat([b[i]]));
+          for (let c = 0; c < n; c++) {
+            let p = c;
+            for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+            const tmp = M[c]; M[c] = M[p]; M[p] = tmp;
+            for (let r = 0; r < n; r++) {
+              if (r === c) continue;
+              const f = M[r][c] / M[c][c];
+              for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+            }
+          }
+          return M.map((r, i) => r[n] / r[i]);
+        },
+        m3d(w, h, q) {
+          const s = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+          for (let i = 0; i < 4; i++) {
+            const x = s[i][0], y = s[i][1], u = q[i][0], v = q[i][1];
+            A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+            A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+          }
+          const k = H.solve(A, b);
+          return "matrix3d(" + [k[0], k[3], 0, k[6], k[1], k[4], 0, k[7], 0, 0, 1, 0, k[2], k[5], 0, 1].join(",") + ")";
+        },
+        map(id, w, h, q) { document.getElementById(id).style.transform = H.m3d(w, h, q); },
+        centre(q) { return [(q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4]; },
+        GL: "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#<>+",
+        scramble(text, p, seed) {
+          let out = "";
+          const n = text.length, k = Math.floor(p * n);
+          for (let i = 0; i < n; i++) {
+            const c = text[i];
+            if (i < k || c === " " || c === "·") { out += c; continue; }
+            const r = Math.abs(Math.sin((i + 1) * 12.9898 + seed * 78.233 + Math.floor(p * 28) * 3.17)) * 43758.5453;
+            out += H.GL[Math.floor((r - Math.floor(r)) * H.GL.length)];
+          }
+          return out;
+        },
+        decipher(tl, sel, t, dur) {
+          document.querySelectorAll(sel).forEach((el, j) => {
+            const text = el.textContent, o = { p: 0 };
+            tl.fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: "none", onUpdate: () => { el.textContent = H.scramble(text, o.p, j + text.length); } }, t);
+            tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+          });
+        },
+        words(tl, sel, t) {
+          tl.fromTo(sel + " .w", { opacity: 0, y: 22, filter: "blur(10px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: 0.07, ease: "power3.out" }, t);
+        },
+        out(tl, sel, t, d) {
+          tl.to(sel, { opacity: 0, y: -12, filter: "blur(8px)", duration: d || 0.4, ease: "power2.in" }, t);
+        },
+        count(tl, sel, a, b, t, dur, suffix) {
+          const el = document.querySelector(sel), o = { v: a };
+          tl.fromTo(o, { v: a }, { v: b, duration: dur, ease: "power2.inOut", onUpdate: () => { el.textContent = Math.round(o.v) + (suffix || ""); } }, t);
+        },
+        draw(tl, sel, t, dur, ease) {
+          tl.fromTo(sel, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut", stagger: 0.08 }, t);
+        },
+      };
       const tl = gsap.timeline({ paused: true });
 
-      // pull back from the screen into the research room
-      tl.fromTo("#in-cam", { scale: 2.1, transformOrigin: "960px 420px" }, { scale: 1, duration: 1.6, ease: "expo.out" }, 0);
-      tl.set("#in-fk", { x: 160, y: 900, scale: 1.45, svgOrigin: "60 336" }, 0);
-      tl.set("#in-fs", { x: 1520, y: 905, scale: 1.4, svgOrigin: "60 336" }, 0);
-      tl.fromTo("#in-fk", { rotation: 0 }, { rotation: -1.2, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.5);
+      H.map("in-wall", 2000, 840, [[331.85, 194.0], [1450.84, 303.37], [1471.34, 737.15], [297.87, 749.79]]);
+      tl.fromTo("#in-wash", { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "power2.out" }, 0);
+      tl.fromTo("#in-plate", { scale: 1 }, { scale: 1.1, duration: 8.2, ease: "power1.inOut", transformOrigin: "901.6px 465.6px" }, 0);
+      tl.fromTo("#in-lbl", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.6);
+      tl.fromTo("#in-chap", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.8);
 
-      // header + engine on "living intelligence engine"
-      tl.fromTo("#in-head", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.6);
-      tl.fromTo("#in-r0", { scale: 0, svgOrigin: "850 330" }, { scale: 1, duration: 0.7, ease: "expo.out" }, 1.0);
-      tl.fromTo(["#in-r1", "#in-r2", "#in-r3"], { scale: 0.4, opacity: 0, svgOrigin: "850 330" }, { scale: 1, opacity: 1, duration: 0.8, stagger: 0.12, ease: "expo.out" }, 1.15);
-      tl.fromTo("#in-r1", { rotation: 0 }, { rotation: 300, duration: 15, ease: "none" }, 1.0);
-      tl.fromTo("#in-r2", { rotation: 0 }, { rotation: -200, duration: 15, ease: "none" }, 1.0);
-      tl.fromTo("#in-r3", { rotation: 0 }, { rotation: 140, duration: 15, ease: "none" }, 1.0);
-      tl.fromTo("#in-eng-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 1.9);
-
-      // signals arrive on "research, foresight"
-      tl.fromTo(".in-card", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.12, ease: "expo.out" }, 4.9);
-      tl.fromTo(".in-card path", { strokeDasharray: "100 120", strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.9, stagger: 0.12, ease: "power2.out" }, 5.3);
-      // ... connect into the engine on "and artificial intelligence"
-      tl.fromTo(".in-l1", { strokeDasharray: "100 120", strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.8, stagger: 0.1, ease: "power2.inOut" }, 6.0);
-
-      // emerging opportunities on the right
-      tl.fromTo(".in-l2", { strokeDasharray: "100 120", strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.7, stagger: 0.1, ease: "power2.inOut" }, 8.3);
-      tl.fromTo(".in-occ", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.14, ease: "expo.out" }, 8.6);
-      tl.fromTo("#in-flow", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.0);
-      tl.fromTo("#in-flow path", { strokeDashoffset: 0 }, { strokeDashoffset: -75, duration: 5, ease: "none" }, 7.0);
-
-      // the engine opens into an evolving capability profile
-      tl.to(["#in-signals", "#in-occs", "#in-links", "#in-flow", "#in-head"], { opacity: 0.12, duration: 0.5, ease: "power2.inOut" }, 11.2);
-      tl.to(["#in-engine", "#in-eng-label"], { opacity: 0, scale: 0.6, svgOrigin: "850 330", duration: 0.5, ease: "power3.in" }, 11.2);
-
-      // helix: dots generated once, positions are a pure function of the tweened phase
-      const NS = "http://www.w3.org/2000/svg";
-      const hx = document.getElementById("in-helix");
-      const N = 27, X0 = 330, DX = 40, CY = 330, AMP = 100;
-      const GOLD = [4, 11, 17, 23];
+      // the wall comes alive
+      tl.fromTo("#in-wall-in", { opacity: 0, clipPath: "inset(0 0 100% 0)" }, { opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 0.8, ease: "power2.out" }, 0.4);
+      H.decipher(tl, "#in-wall-in .hd", 0.9, 0.9);
+      tl.fromTo("#in-live", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.2);
+      tl.to("#in-live", { opacity: 0.4, duration: 0.5, repeat: 13, yoyo: true, ease: "sine.inOut" }, 1.5);
+      for (let i = 0; i < 4; i++) {
+        tl.fromTo("#in-sig" + i, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 1.5 + i * 0.45);
+        H.draw(tl, "#in-sig" + i + " polyline", 1.8 + i * 0.45, 1.2);
+      }
+      tl.fromTo("#in-eng", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, 3.9);
+      tl.fromTo("#in-eng-l", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.3);
+      tl.fromTo("#in-r1", { rotation: 0 }, { rotation: 300, duration: 12, ease: "none", svgOrigin: "130 130" }, 3.9);
+      tl.fromTo("#in-r2", { rotation: 0 }, { rotation: -420, duration: 12, ease: "none", svgOrigin: "130 130" }, 3.9);
+      tl.fromTo("#in-r3", { rotation: 0 }, { rotation: 520, duration: 12, ease: "none", svgOrigin: "130 130" }, 3.9);
+      H.draw(tl, "#in-links .lk", 4.8, 1.4);
+      for (let i = 0; i < 4; i++) tl.fromTo("#in-job" + i, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 5.6 + i * 0.35);
+      // into the data: the capability helix
+      tl.to("#in-plate", { scale: 3.2, duration: 0.9, ease: "power3.in", transformOrigin: "901.6px 465.6px" }, 8.2);
+      tl.to(["#in-lbl", "#in-chap"], { opacity: 0, duration: 0.3 }, 8.2);
+      tl.fromTo("#in-hud", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 8.75);
+      // helix: two strands with 27 rungs, turned by a tweened phase
+      const NS = "http://www.w3.org/2000/svg", G = document.getElementById("in-hx"), N = 27, W = 1400, CY = 260, A = 170;
+      const s1 = document.createElementNS(NS, "path"), s2 = document.createElementNS(NS, "path");
+      s1.setAttribute("class", "st"); s2.setAttribute("class", "st");
+      s1.setAttribute("stroke", "#8fe8d8"); s2.setAttribute("stroke", "#e6c58c");
       const rungs = [];
       for (let i = 0; i < N; i++) {
-        const ln = document.createElementNS(NS, "line");
-        ln.setAttribute("stroke", "#a8d5cd");
-        ln.setAttribute("stroke-width", "2");
-        const a = document.createElementNS(NS, "circle");
-        const b = document.createElementNS(NS, "circle");
-        a.setAttribute("fill", "#a8d5cd");
-        b.setAttribute("fill", "#609fbd");
-        hx.appendChild(ln);
-        hx.appendChild(a);
-        hx.appendChild(b);
-        rungs.push({ ln, a, b, x: X0 + i * DX });
+        const l = document.createElementNS(NS, "line");
+        l.setAttribute("class", "rg");
+        G.appendChild(l);
+        rungs.push(l);
       }
-      const st = { phase: 0, reveal: 0, gold: 0 };
-      function draw() {
-        for (let i = 0; i < N; i++) {
-          const r = rungs[i];
-          const vis = Math.max(0, Math.min(1, st.reveal * N - i * 0.6));
-          const ph = st.phase + i * 0.42;
-          const s = Math.sin(ph), c = Math.cos(ph);
-          const ya = CY + AMP * s, yb = CY - AMP * s;
-          r.a.setAttribute("cx", r.x); r.a.setAttribute("cy", ya); r.a.setAttribute("r", 7 + 3 * c);
-          r.b.setAttribute("cx", r.x); r.b.setAttribute("cy", yb); r.b.setAttribute("r", 7 - 3 * c);
-          r.a.setAttribute("opacity", vis * (0.6 + 0.4 * c));
-          r.b.setAttribute("opacity", vis * (0.6 - 0.4 * c));
-          r.ln.setAttribute("x1", r.x); r.ln.setAttribute("x2", r.x);
-          r.ln.setAttribute("y1", ya); r.ln.setAttribute("y2", yb);
-          const g = GOLD.indexOf(i) >= 0 ? st.gold : 0;
-          r.ln.setAttribute("stroke", g > 0.5 ? "#c99d59" : "#a8d5cd");
-          r.ln.setAttribute("stroke-width", 2 + 3 * g);
-          r.ln.setAttribute("opacity", vis * (0.35 + 0.65 * g));
+      G.appendChild(s1); G.appendChild(s2);
+      const GOLD = [4, 9, 15, 20];
+      const st = { ph: 0, grow: 0, gold: 0 };
+      function helix() {
+        let d1 = "", d2 = "";
+        const span = st.grow * W;
+        for (let x = 0; x <= span; x += 10) {
+          const a = x / 70 + st.ph;
+          d1 += (x ? "L" : "M") + x + " " + (CY + A * Math.sin(a)).toFixed(1);
+          d2 += (x ? "L" : "M") + x + " " + (CY - A * Math.sin(a)).toFixed(1);
         }
+        s1.setAttribute("d", d1 || "M0 0"); s2.setAttribute("d", d2 || "M0 0");
+        rungs.forEach((l, i) => {
+          const x = 26 + i * (W - 52) / (N - 1), a = x / 70 + st.ph, depth = 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(a));
+          l.setAttribute("x1", x); l.setAttribute("x2", x);
+          l.setAttribute("y1", (CY + A * Math.sin(a)).toFixed(1)); l.setAttribute("y2", (CY - A * Math.sin(a)).toFixed(1));
+          const on = x <= span ? 1 : 0, isGold = GOLD.includes(i) && st.gold > 0.5;
+          l.setAttribute("stroke", isGold ? "#e6c58c" : "#8fe8d8");
+          l.setAttribute("opacity", (on * depth).toFixed(2));
+        });
       }
-      draw();
-      tl.fromTo(st, { reveal: 0 }, { reveal: 1, duration: 1.2, ease: "power2.out", onUpdate: draw }, 11.5);
-      tl.fromTo(st, { phase: 0 }, { phase: 6.2, duration: 4.5, ease: "none", onUpdate: draw }, 11.5);
-      tl.fromTo(st, { gold: 0 }, { gold: 1, duration: 0.5, ease: "power2.out", onUpdate: draw }, 12.6);
-      tl.fromTo("#in-hx-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 11.6);
-      tl.fromTo("#in-hx-ver", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 12.6);
-      tl.fromTo(".in-cap", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.15, ease: "expo.out" }, 12.7);
-      tl.fromTo("#in-stamp", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 13.7);
-
-      // the validated profile flows back to the gallery
-      tl.to("#in-hx", { scale: 0.12, x: 760, y: -360, opacity: 0, transformOrigin: "850px 330px", duration: 0.8, ease: "power3.in" }, 14.9);
-      tl.to("#in-helix", { scale: 0.12, x: 748, y: -290, opacity: 0, svgOrigin: "850 330", duration: 0.8, ease: "power3.in" }, 14.9);
-      tl.to(["#in-signals", "#in-occs", "#in-links", "#in-flow", "#in-head"], { opacity: 0.6, duration: 0.5, ease: "power2.out" }, 15.3);
-
+      helix();
+      tl.fromTo(st, { ph: 0 }, { ph: 6.5, duration: 7.4, ease: "none", onUpdate: helix }, 8.6);
+      tl.fromTo(st, { grow: 0 }, { grow: 1, duration: 1.6, ease: "power2.out", onUpdate: helix }, 8.75);
+      tl.fromTo(st, { gold: 0 }, { gold: 1, duration: 0.1, ease: "none", onUpdate: helix }, 10.7);
+      H.words(tl, "#in-hd", 8.9);
+      for (let i = 0; i < 4; i++) tl.fromTo("#in-cap" + i, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.4 + i * 0.3);
+      tl.fromTo("#in-hd2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.6);
+      H.decipher(tl, "#in-hd2", 10.6, 0.8);
+      tl.fromTo("#in-cap1", { borderColor: "rgba(143,232,216,0.4)" }, { borderColor: "#e6c58c", duration: 0.4 }, 10.8);
+      tl.fromTo("#in-cap1 em", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.9);
+      tl.fromTo("#in-stamp", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 13.2);
+      tl.fromTo("#in-sent", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 13.5);
+      tl.to("#in-hud", { opacity: 0, x: -200, duration: 0.45, ease: "power3.in" }, 15.5);
       window.__timelines["intel"] = tl;
     })();
   </script>

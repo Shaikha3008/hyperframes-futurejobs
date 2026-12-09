@@ -1,179 +1,203 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: var(--ivory); }
-    #mx-in { position: absolute; inset: 0; background: #f4b866; }
-    #mx-map { left: 90px; top: 120px; width: 1120px; height: 840px; overflow: hidden; }
-    #mx-read { position: absolute; right: 24px; top: 22px; background: #132b2c; color: #f4eee3; padding: 14px 22px; border-radius: 4px; }
-    #mx-read .l { font-size: 28px; font-weight: 400; color: var(--teal-pale); }
-    #mx-read .v { font-size: 64px; font-weight: 600; line-height: 1.05; }
-    #mx-read .n { font-size: 28px; font-weight: 300; color: #cfdcd7; }
-    #mx-legend { position: absolute; left: 24px; bottom: 22px; display: flex; align-items: center; gap: 14px; background: #132b2c; color: #f4eee3; font-size: 28px; padding: 8px 18px; border-radius: 4px; }
-    #mx-legend i { width: 220px; height: 16px; border-radius: 8px; background: linear-gradient(90deg, #e2703a, #f0a64a, #f6d27a, #a8d5cd, #529a87); }
-    #mx-name { left: 1290px; top: 150px; font-size: 64px; white-space: nowrap; }
-    #mx-ar { position: absolute; left: 1290px; top: 240px; font-size: 38px; font-weight: 600; color: var(--ink-soft); text-align: left; width: 560px; }
-    #mx-def { position: absolute; left: 1290px; top: 330px; width: 540px; font-size: 34px; font-weight: 300; line-height: 1.3; color: var(--teal-deep); }
-    .mx-tool { position: absolute; left: 1290px; width: 470px; height: 70px; border: 3px solid #cdbfa6; border-radius: 6px; display: flex; align-items: center; gap: 18px; padding: 0 22px; font-size: 30px; font-weight: 500; color: var(--teal-deep); background: #f8f3ea; }
-    .mx-tool i { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #cdbfa6; flex: none; }
-    #mx-tab { left: 470px; top: 110px; width: 760px; height: 820px; padding: 34px; border-radius: 34px; }
-    #mx-scr { position: absolute; left: 34px; top: 34px; right: 34px; bottom: 34px; background: #f4eee3; border-radius: 10px; overflow: hidden; color: var(--teal-deep); }
-    #mx-s1, #mx-s2 { position: absolute; inset: 0; padding: 40px 44px; }
-    #mx-s1 .hd { font-size: 30px; font-weight: 600; margin-bottom: 26px; }
-    #mx-s1 .bars i { display: block; height: 14px; background: #d6ccba; border-radius: 7px; margin-bottom: 18px; }
-    #mx-s1 .row { display: flex; gap: 14px; margin-bottom: 22px; }
-    #mx-s1 .row b { width: 140px; height: 40px; border: 2px solid #cdbfa6; border-radius: 4px; }
-    #mx-s1 .err { margin-top: 18px; font-size: 28px; font-weight: 500; color: #b4472a; background: #f6dfd4; padding: 14px 18px; border-radius: 4px; }
-    #mx-s1 .tiny { display: flex; gap: 12px; margin-top: 30px; }
-    #mx-s1 .tiny u { width: 90px; height: 30px; background: #cdbfa6; border-radius: 3px; }
-    #mx-s2 { opacity: 0; }
-    #mx-s2 .ask { font-size: 52px; font-weight: 500; line-height: 1.15; }
-    #mx-s2 .mic { width: 110px; height: 110px; border-radius: 50%; background: var(--teal); display: flex; align-items: center; justify-content: center; margin: 34px 0; }
-    #mx-s2 .say { font-size: 40px; font-weight: 300; background: #e6dccb; padding: 18px 26px; border-radius: 8px; display: inline-block; }
-    #mx-s2 .done { margin-top: 30px; font-size: 40px; font-weight: 500; color: #f4eee3; background: var(--teal); padding: 22px 26px; border-radius: 8px; display: flex; gap: 16px; align-items: center; }
-    #mx-consent { left: 560px; top: 340px; width: 800px; height: 300px; padding: 40px 44px; }
-    #mx-consent .q { font-size: 40px; font-weight: 400; line-height: 1.3; }
-    #mx-consent .btns { position: absolute; right: 36px; bottom: 30px; display: flex; gap: 18px; font-size: 30px; font-weight: 500; }
-    #mx-consent .b1 { padding: 10px 24px; color: var(--teal-pale); }
-    #mx-consent .b2 { padding: 10px 34px; background: var(--gold); color: #132b2c; border-radius: 4px; }
-    #mx-prof { position: absolute; left: 140px; top: 150px; }
-    #mx-prof .h { font-size: 40px; font-weight: 500; color: var(--teal-deep); }
-    #mx-prof .s { font-size: 28px; font-weight: 400; color: #3f8a76; }
-    .mx-chip { position: absolute; left: 140px; height: 62px; display: flex; align-items: center; padding: 0 24px; font-size: 30px; font-weight: 400; color: var(--teal-deep); background: #ebe2d2; border-radius: 4px; border-left: 5px solid #cdbfa6; white-space: nowrap; }
-    .mx-chip.hot { border-left-color: var(--gold); background: #efe3cc; }
-    #mx-gauge { position: absolute; left: 140px; top: 770px; }
-    #mx-pct { position: absolute; left: 140px; top: 838px; width: 200px; text-align: center; font-size: 48px; font-weight: 600; color: var(--teal-deep); }
-    #mx-fit { position: absolute; left: 370px; top: 822px; }
-    #mx-fit .a { font-size: 36px; font-weight: 500; color: var(--teal-deep); }
-    #mx-fit .b { font-size: 28px; font-weight: 300; color: var(--ink-soft); }
-    #mx-h { position: absolute; left: 940px; top: 150px; font-size: 40px; font-weight: 300; color: var(--teal-deep); white-space: nowrap; }
-    #mx-h b { font-weight: 600; color: #9a7232; }
-    #mx-h .x { color: #8f8572; margin: 0 8px; }
-    #mx-hx { position: absolute; left: 0; top: 0; }
-    .mx-col { position: absolute; top: 640px; width: 420px; }
-    .mx-col .hd { font-size: 30px; font-weight: 600; margin-bottom: 12px; }
-    .mx-li { display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 400; color: var(--teal-deep); margin-bottom: 12px; white-space: nowrap; }
-    .mx-li i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
-    #mx-out { position: absolute; inset: 0; background: var(--ivory); opacity: 0; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #071a1b; }
+    .plate { transform-origin: 0 0; }
+    #mt-in { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #mt-scrim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: linear-gradient(90deg, rgba(4, 10, 12, 0.75) 0%, rgba(4, 10, 12, 0.25) 42%, rgba(4, 10, 12, 0) 60%),
+                  linear-gradient(0deg, rgba(4, 10, 12, 0.55) 0%, rgba(4, 10, 12, 0) 35%); }
+    #mt-card { left: 200px; top: 620px; width: 760px; padding: 34px 40px; }
+    #mt-card .t { font-size: 52px; font-weight: 500; }
+    #mt-card .a { font-family: "Plex Arabic", sans-serif; font-size: 40px; font-weight: 600; color: var(--hud); direction: rtl; text-align: left; }
+    #mt-card .d { font-size: 30px; font-weight: 300; line-height: 1.35; margin-top: 12px; color: rgba(234, 247, 244, 0.86); }
+    #mt-lbl { left: 200px; top: 96px; }
+    #mt-p2 { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+    #mt-p2 img.bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #mt-consent { left: 560px; top: 340px; width: 800px; padding: 44px 50px; }
+    #mt-consent .q { font-size: 38px; font-weight: 400; line-height: 1.3; }
+    #mt-consent .btns { display: flex; gap: 24px; margin-top: 34px; justify-content: flex-end; }
+    #mt-consent .b { font-size: 30px; padding: 14px 34px; border: 1px solid var(--hud-line); color: #eaf7f4; }
+    #mt-consent .b.ok { background: var(--hud); color: #04201d; border-color: var(--hud); font-weight: 500; }
+    #mt-cursor { position: absolute; left: 0; top: 0; width: 46px; height: 46px; opacity: 0; }
+    #mt-prof-h { left: 200px; top: 150px; font-size: 52px; }
+    #mt-prof-s { left: 200px; top: 222px; }
+    .pchip { left: 200px; }
+    #mt-hx { position: absolute; left: 860px; top: 250px; }
+    #mt-hx line { stroke-width: 6; stroke-linecap: round; }
+    #mt-hx .st { fill: none; stroke-width: 4; }
+    .mt-col { position: absolute; font-size: 30px; line-height: 1.6; color: #eaf7f4; opacity: 0; }
+    .mt-col h4 { font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500; letter-spacing: 0.2em; color: var(--hud); margin-bottom: 6px; }
+    .mt-col.g h4 { color: var(--hud-gold); }
+    #mt-st { left: 860px; top: 600px; } #mt-gp { left: 1230px; top: 600px; }
+    #mt-fit { position: absolute; left: 1550px; top: 600px; width: 200px; height: 200px; opacity: 0; }
+    #mt-fit svg { position: absolute; left: 0; top: 0; }
+    #mt-fit .v { position: absolute; left: 0; top: 62px; width: 200px; text-align: center; font-size: 62px; font-weight: 300; color: #eaf7f4; }
+    #mt-fit .l { position: absolute; left: -70px; top: 214px; width: 340px; text-align: center; }
+    #mt-hxl { left: 860px; top: 190px; }
+    #mt-out { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #071a1b; opacity: 0; }
 
+    .chap { position: absolute; right: 200px; top: 96px; font-family: "Plex Mono", monospace; font-size: 28px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase; color: rgba(251, 246, 236, 0.85); white-space: nowrap; }
+    .chap b { color: var(--hud-gold); font-weight: 500; }
+
+    #mt-therm { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #mt-therm img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0.88; }
+    #mt-scan { position: absolute; left: 0; top: 0; width: 6px; height: 1080px; background: #fff6e0; box-shadow: 0 0 30px 10px rgba(255, 220, 160, 0.7); }
+    #mt-legend { left: 1180px; top: 170px; width: 540px; padding: 22px 26px; }
+    #mt-legend .bar { height: 14px; margin: 14px 0 8px; background: linear-gradient(90deg, #1c3f6e, #2f8f9d, #e2c35a, #e2703a, #b8261f); }
+    #mt-legend .ends { display: flex; justify-content: space-between; font-size: 28px; color: rgba(234, 247, 244, 0.8); }
+    #mt-legend .h { font-size: 28px; font-weight: 500; }
+    #mt-peak { position: absolute; left: 1180px; top: 380px; font-size: 64px; font-weight: 300; color: #ffd9a6; opacity: 0; text-shadow: 0 2px 18px rgba(0,0,0,0.6); }
+    #mt-peak small { font-family: "Plex Mono", monospace; font-size: 28px; letter-spacing: 0.16em; color: var(--hud-gold); margin-left: 12px; }
+    .tool { position: absolute; display: flex; align-items: center; gap: 12px; opacity: 0; }
+    .tool .dot { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff6e0; box-shadow: 0 0 14px rgba(255, 246, 224, 0.9); }
+    .tool .lab { font-size: 30px; font-weight: 500; color: #eaf7f4; padding: 8px 16px; background: rgba(7, 24, 26, 0.8); border-left: 4px solid var(--hud-gold); white-space: nowrap; }
   </style>
   <div id="root" data-composition-id="a-match" data-width="1920" data-height="1080">
-    
-    <div id="mx-p1">
-      <div id="mx-map" class="panel">
-        <svg width="1100" height="830" viewBox="0 0 1100 830" style="position:absolute;left:10px;top:5px">
-          <rect id="mx-street" width="1100" height="830" fill="#f0a64a"/>
-          <rect class="mx-yard" x="30" y="30" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="52" y="54" width="132" height="108" fill="#e2703a"/><rect class="mx-wall" x="52" y="54" width="132" height="108" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="244" y="30" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="266" y="54" width="120" height="96" fill="#d9612f"/><rect class="mx-wall" x="266" y="54" width="120" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="458" y="30" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="480" y="54" width="132" height="96" fill="#e8803f"/><rect class="mx-wall" x="480" y="54" width="132" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="672" y="30" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="694" y="54" width="120" height="108" fill="#de6934"/><rect class="mx-wall" x="694" y="54" width="120" height="108" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="886" y="30" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="908" y="54" width="132" height="96" fill="#e2703a"/><rect class="mx-wall" x="908" y="54" width="132" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="30" y="230" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="52" y="254" width="120" height="96" fill="#d9612f"/><rect class="mx-wall" x="52" y="254" width="120" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="244" y="230" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="266" y="254" width="132" height="108" fill="#e8803f"/><rect class="mx-wall" x="266" y="254" width="132" height="108" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="458" y="230" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="480" y="254" width="120" height="96" fill="#de6934"/><rect class="mx-wall" x="480" y="254" width="120" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="672" y="230" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="694" y="254" width="132" height="96" fill="#e2703a"/><rect class="mx-wall" x="694" y="254" width="132" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="886" y="230" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="908" y="254" width="120" height="108" fill="#d9612f"/><rect class="mx-wall" x="908" y="254" width="120" height="108" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="30" y="430" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="52" y="454" width="132" height="96" fill="#e8803f"/><rect class="mx-wall" x="52" y="454" width="132" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="244" y="430" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="266" y="454" width="120" height="96" fill="#de6934"/><rect class="mx-wall" x="266" y="454" width="120" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="458" y="430" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="480" y="454" width="132" height="108" fill="#e2703a"/><rect class="mx-wall" x="480" y="454" width="132" height="108" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="672" y="430" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="694" y="454" width="120" height="96" fill="#d9612f"/><rect class="mx-wall" x="694" y="454" width="120" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="886" y="430" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="908" y="454" width="132" height="96" fill="#e8803f"/><rect class="mx-wall" x="908" y="454" width="132" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="30" y="630" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="52" y="654" width="120" height="108" fill="#de6934"/><rect class="mx-wall" x="52" y="654" width="120" height="108" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="244" y="630" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="266" y="654" width="132" height="96" fill="#e2703a"/><rect class="mx-wall" x="266" y="654" width="132" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="458" y="630" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="480" y="654" width="120" height="96" fill="#d9612f"/><rect class="mx-wall" x="480" y="654" width="120" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="672" y="630" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="694" y="654" width="132" height="108" fill="#e8803f"/><rect class="mx-wall" x="694" y="654" width="132" height="108" fill="none" stroke="#9c4a26" stroke-width="3"/><rect class="mx-yard" x="886" y="630" width="184" height="170" fill="#f3b55e"/><rect class="mx-roof" x="908" y="654" width="120" height="96" fill="#de6934"/><rect class="mx-wall" x="908" y="654" width="120" height="96" fill="none" stroke="#9c4a26" stroke-width="3"/>
-          <circle class="mx-tree" cx="15" cy="15" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="149" cy="15" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="283" cy="15" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="417" cy="15" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="551" cy="15" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="685" cy="15" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="819" cy="15" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="953" cy="15" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="1085" cy="15" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="15" cy="215" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="149" cy="215" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="283" cy="215" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="417" cy="215" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="551" cy="215" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="685" cy="215" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="819" cy="215" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="953" cy="215" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="1085" cy="215" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="15" cy="415" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="149" cy="415" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="283" cy="415" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="417" cy="415" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="551" cy="415" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="685" cy="415" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="819" cy="415" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="953" cy="415" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="1085" cy="415" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="15" cy="615" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="149" cy="615" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="283" cy="615" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="417" cy="615" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="551" cy="615" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="685" cy="615" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="819" cy="615" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="953" cy="615" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="1085" cy="615" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="15" cy="815" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="149" cy="815" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="283" cy="815" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="417" cy="815" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="551" cy="815" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="685" cy="815" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="819" cy="815" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="953" cy="815" r="16" fill="#3f8a76"/><circle class="mx-tree" cx="1085" cy="815" r="16" fill="#3f8a76"/>
-        </svg>
-        <div id="mx-read"><div class="l">Surface temperature</div><div class="v"><span id="mx-temp">54</span>°C</div><div class="n">Illustrative</div></div>
-        <div id="mx-legend"><span>Hot</span><i></i><span>Cool</span></div>
-      </div>
-      <div id="mx-name" class="ttl"><b style="color:var(--teal-deep)">Climate Retrofitter</b></div>
-      <div id="mx-ar" class="ar">أخصائي التحديث المناخي</div>
-      <div id="mx-def">Adapts existing buildings to tomorrow’s environmental conditions.</div>
-      <div class="mx-tool" id="mx-t1" style="top:600px"><i></i>Shade canopies</div>
-      <div class="mx-tool" id="mx-t2" style="top:690px"><i></i>Cool roofs</div>
-      <div class="mx-tool" id="mx-t3" style="top:780px"><i></i>Insulation</div>
-    </div>
-    
-    <div id="mx-p2">
-      <div id="mx-consent" class="panel">
-        <div class="q">Share my qualifications, experience and interests with the 2050 Institute?</div>
-        <div class="btns"><span class="b1">Not now</span><span class="b2" id="mx-allow">Allow</span></div>
-      </div>
-      <div id="mx-prof"><div class="h">Your capability profile</div><div class="s">Shared with consent</div></div>
-      <div class="mx-chip hot" style="top:262px">BSc Environmental Science</div>
-<div class="mx-chip hot" style="top:338px">Interest: sustainability</div>
-<div class="mx-chip hot" style="top:414px">Interest: technology</div>
-<div class="mx-chip" style="top:490px">Interest: community wellbeing</div>
-<div class="mx-chip" style="top:566px">Volunteer: community programmes</div>
-<div class="mx-chip" style="top:642px">Internship: smart-city team</div>
-      <svg id="mx-gauge" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="#e0d5c1" stroke-width="16"/><circle id="mx-arc" cx="100" cy="100" r="80" fill="none" stroke="#529a87" stroke-width="16" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/></svg>
-      <div id="mx-pct"><span id="mx-num">0</span>%</div>
-      <div id="mx-fit"><div class="a">Potential fit</div><div class="b">Illustrative score</div></div>
+<div id="mt-p1">
 
-      <div id="mx-h"><span class="you">Your capability DNA</span> <span class="x">×</span> <b>Climate Retrofitter DNA</b></div>
-      <svg id="mx-hx" width="1920" height="1080" viewBox="0 0 1920 1080">
-        <path id="mx-sa" pathLength="100" d="M940 430.0 L946 444.8 L952 459.3 L958 473.2 L964 486.4 L970 498.6 L976 509.5 L982 519.0 L988 526.9 L994 533.0 L1000 537.2 L1006 539.6 L1012 539.9 L1018 538.2 L1024 534.6 L1030 529.1 L1036 521.8 L1042 512.8 L1048 502.4 L1054 490.6 L1060 477.7 L1066 464.0 L1072 449.6 L1078 434.9 L1084 420.1 L1090 405.5 L1096 391.3 L1102 377.9 L1108 365.3 L1114 354.0 L1120 344.0 L1126 335.6 L1132 328.9 L1138 324.0 L1144 321.0 L1150 320.0 L1156 321.0 L1162 324.0 L1168 328.9 L1174 335.6 L1180 344.0 L1186 354.0 L1192 365.3 L1198 377.9 L1204 391.3 L1210 405.5 L1216 420.1 L1222 434.9 L1228 449.6 L1234 464.0 L1240 477.7 L1246 490.6 L1252 502.4 L1258 512.8 L1264 521.8 L1270 529.1 L1276 534.6 L1282 538.2 L1288 539.9 L1294 539.6 L1300 537.2 L1306 533.0 L1312 526.9 L1318 519.0 L1324 509.5 L1330 498.6 L1336 486.4 L1342 473.2 L1348 459.3 L1354 444.8 L1360 430.0 L1366 415.2 L1372 400.7 L1378 386.8 L1384 373.6 L1390 361.4 L1396 350.5 L1402 341.0 L1408 333.1 L1414 327.0 L1420 322.8 L1426 320.4 L1432 320.1 L1438 321.8 L1444 325.4 L1450 330.9 L1456 338.2 L1462 347.2 L1468 357.6 L1474 369.4 L1480 382.3 L1486 396.0 L1492 410.4 L1498 425.1 L1504 439.9 L1510 454.5 L1516 468.7 L1522 482.1 L1528 494.7 L1534 506.0 L1540 516.0 L1546 524.4 L1552 531.1 L1558 536.0 L1564 539.0 L1570 540.0 L1576 539.0 L1582 536.0 L1588 531.1 L1594 524.4 L1600 516.0 L1606 506.0 L1612 494.7 L1618 482.1 L1624 468.7 L1630 454.5 L1636 439.9 L1642 425.1 L1648 410.4 L1654 396.0 L1660 382.3 L1666 369.4 L1672 357.6 L1678 347.2 L1684 338.2 L1690 330.9 L1696 325.4 L1702 321.8 L1708 320.1 L1714 320.4 L1720 322.8 L1726 327.0 L1732 333.1 L1738 341.0 L1744 350.5 L1750 361.4 L1756 373.6 L1762 386.8 L1768 400.7 L1774 415.2 L1780 430.0" fill="none" stroke="#a8d5cd" stroke-width="5"/>
-        <path id="mx-sb" pathLength="100" d="M940 430.0 L946 415.2 L952 400.7 L958 386.8 L964 373.6 L970 361.4 L976 350.5 L982 341.0 L988 333.1 L994 327.0 L1000 322.8 L1006 320.4 L1012 320.1 L1018 321.8 L1024 325.4 L1030 330.9 L1036 338.2 L1042 347.2 L1048 357.6 L1054 369.4 L1060 382.3 L1066 396.0 L1072 410.4 L1078 425.1 L1084 439.9 L1090 454.5 L1096 468.7 L1102 482.1 L1108 494.7 L1114 506.0 L1120 516.0 L1126 524.4 L1132 531.1 L1138 536.0 L1144 539.0 L1150 540.0 L1156 539.0 L1162 536.0 L1168 531.1 L1174 524.4 L1180 516.0 L1186 506.0 L1192 494.7 L1198 482.1 L1204 468.7 L1210 454.5 L1216 439.9 L1222 425.1 L1228 410.4 L1234 396.0 L1240 382.3 L1246 369.4 L1252 357.6 L1258 347.2 L1264 338.2 L1270 330.9 L1276 325.4 L1282 321.8 L1288 320.1 L1294 320.4 L1300 322.8 L1306 327.0 L1312 333.1 L1318 341.0 L1324 350.5 L1330 361.4 L1336 373.6 L1342 386.8 L1348 400.7 L1354 415.2 L1360 430.0 L1366 444.8 L1372 459.3 L1378 473.2 L1384 486.4 L1390 498.6 L1396 509.5 L1402 519.0 L1408 526.9 L1414 533.0 L1420 537.2 L1426 539.6 L1432 539.9 L1438 538.2 L1444 534.6 L1450 529.1 L1456 521.8 L1462 512.8 L1468 502.4 L1474 490.6 L1480 477.7 L1486 464.0 L1492 449.6 L1498 434.9 L1504 420.1 L1510 405.5 L1516 391.3 L1522 377.9 L1528 365.3 L1534 354.0 L1540 344.0 L1546 335.6 L1552 328.9 L1558 324.0 L1564 321.0 L1570 320.0 L1576 321.0 L1582 324.0 L1588 328.9 L1594 335.6 L1600 344.0 L1606 354.0 L1612 365.3 L1618 377.9 L1624 391.3 L1630 405.5 L1636 420.1 L1642 434.9 L1648 449.6 L1654 464.0 L1660 477.7 L1666 490.6 L1672 502.4 L1678 512.8 L1684 521.8 L1690 529.1 L1696 534.6 L1702 538.2 L1708 539.9 L1714 539.6 L1720 537.2 L1726 533.0 L1732 526.9 L1738 519.0 L1744 509.5 L1750 498.6 L1756 486.4 L1762 473.2 L1768 459.3 L1774 444.8 L1780 430.0" fill="none" stroke="#609fbd" stroke-width="5"/>
-        <g class="mx-rung"><line x1="1010" y1="320" x2="1010" y2="540" stroke="#529a87" stroke-width="6" stroke-linecap="round"/><circle cx="1010" cy="320" r="10" fill="#a8d5cd"/><circle cx="1010" cy="540" r="10" fill="#609fbd"/></g><g class="mx-rung"><line x1="1150" y1="320" x2="1150" y2="540" stroke="#c99d59" stroke-width="6" stroke-dasharray="10 9" stroke-linecap="round"/><circle cx="1150" cy="540" r="10" fill="#a8d5cd"/><circle cx="1150" cy="320" r="10" fill="#609fbd"/></g><g class="mx-rung"><line x1="1290" y1="320" x2="1290" y2="540" stroke="#529a87" stroke-width="6" stroke-linecap="round"/><circle cx="1290" cy="320" r="10" fill="#a8d5cd"/><circle cx="1290" cy="540" r="10" fill="#609fbd"/></g><g class="mx-rung"><line x1="1430" y1="320" x2="1430" y2="540" stroke="#529a87" stroke-width="6" stroke-linecap="round"/><circle cx="1430" cy="540" r="10" fill="#a8d5cd"/><circle cx="1430" cy="320" r="10" fill="#609fbd"/></g><g class="mx-rung"><line x1="1570" y1="320" x2="1570" y2="540" stroke="#c99d59" stroke-width="6" stroke-dasharray="10 9" stroke-linecap="round"/><circle cx="1570" cy="320" r="10" fill="#a8d5cd"/><circle cx="1570" cy="540" r="10" fill="#609fbd"/></g><g class="mx-rung"><line x1="1710" y1="320" x2="1710" y2="540" stroke="#c99d59" stroke-width="6" stroke-dasharray="10 9" stroke-linecap="round"/><circle cx="1710" cy="540" r="10" fill="#a8d5cd"/><circle cx="1710" cy="320" r="10" fill="#609fbd"/></g>
-      </svg>
-      <div class="mx-col" id="mx-cs" style="left:940px"><div class="hd" style="color:#3f8a76">Strengths</div><div class="mx-li"><i style="background:#529a87"></i>Sustainability knowledge</div><div class="mx-li"><i style="background:#529a87"></i>Data analysis</div><div class="mx-li"><i style="background:#529a87"></i>Project coordination</div></div>
-      <div class="mx-col" id="mx-cg" style="left:1380px"><div class="hd" style="color:#a87b37">To develop</div><div class="mx-li"><i style="background:#c99d59"></i>Building diagnostics</div><div class="mx-li"><i style="background:#c99d59"></i>Thermal performance</div><div class="mx-li"><i style="background:#c99d59"></i>Retrofit methods</div></div>
+      <div id="mt-plate" class="plate">
+        <img class="bg" src="assets/plates/district-before.jpg" alt="" />
+        <div id="mt-therm"><img src="assets/plates/thermal-before.jpg" alt="" /></div>
+        <div id="mt-scan"></div>
+      </div>
+      <div id="mt-scrim"></div>
+      <div id="mt-legend" class="holo"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i><div class="h">Surface temperature</div><div class="bar"></div><div class="ends"><span>Cool</span><span>Hot</span></div><div class="tag-illus" style="position:static;margin-top:10px">Illustrative</div></div>
+      <div id="mt-peak">54°C<small>PEAK · ILLUSTRATIVE</small></div>
+      <div class="tool" id="mt-tool0" style="left:1060px;top:560px"><div class="dot"></div><div class="lab">Shade canopies</div></div><div class="tool" id="mt-tool1" style="left:1440px;top:680px"><div class="dot"></div><div class="lab">Cool roofs</div></div><div class="tool" id="mt-tool2" style="left:1120px;top:820px"><div class="dot"></div><div class="lab">Insulation</div></div>
+
+      <div id="mt-card" class="holo"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i><div class="t">Climate Retrofitter</div><div class="a">أخصائي التحديث المناخي</div><div class="d">Adapts existing buildings to tomorrow’s environmental conditions.</div></div>
+      <div id="mt-lbl" class="lbl">Site analysis · illustrative</div>
     </div>
-    <svg id="mx-cur" width="64" height="88" viewBox="0 0 64 88" style="position:absolute;left:0;top:0"><path d="M4 4 L4 70 L20 56 L32 84 L44 78 L32 52 L54 52 Z" fill="#132b2c" stroke="#f4eee3" stroke-width="4" stroke-linejoin="round"/></svg>
-    <div id="mx-in"></div>
-    <div id="mx-out"></div>
+    <div id="mt-p2">
+      <img class="bg" src="assets/plates/gallery-soft.jpg" alt="" />
+      <div id="mt-consent" class="holo"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i><div class="q">Share my qualifications, experience and interests with the 2050 Institute?</div>
+        <div class="btns"><div class="b">Not now</div><div class="b ok" id="mt-allow">Allow</div></div></div>
+      <div id="mt-prof-h" class="cine"><span class="w">Your</span> <span class="w"><b>capability</b></span> <span class="w"><b>profile</b></span></div>
+      <div id="mt-prof-s" class="lbl">Shared with consent</div>
+      <div class="chip2 pchip" id="mt-pc0" style="top:320px"><i></i>BSc Environmental Science</div><div class="chip2 pchip" id="mt-pc1" style="top:412px"><i></i>Interest: sustainability</div><div class="chip2 pchip" id="mt-pc2" style="top:504px"><i></i>Interest: technology</div><div class="chip2 pchip" id="mt-pc3" style="top:596px"><i></i>Interest: community wellbeing</div><div class="chip2 pchip" id="mt-pc4" style="top:688px"><i></i>Volunteer: community programmes</div><div class="chip2 pchip" id="mt-pc5" style="top:780px"><i></i>Internship: smart-city team</div>
+      <div id="mt-hxl" class="lbl">Capability match</div>
+      <svg id="mt-hx" width="720" height="280" viewBox="0 0 720 280">
+        <path id="mt-hs1" class="st" stroke="#8fe8d8" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"
+          d="M20 40 C 130 40, 130 240, 240 240 S 350 40, 460 40 S 570 240, 680 240" />
+        <path id="mt-hs2" class="st" stroke="#e6c58c" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"
+          d="M20 240 C 130 240, 130 40, 240 40 S 350 240, 460 240 S 570 40, 680 40" />
+        <line id="mt-r0" x1="20" x2="20" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r1" x1="64" x2="64" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r2" x1="108" x2="108" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r3" x1="152" x2="152" y1="40" y2="240" stroke="#e6c58c" stroke-dasharray="8 10" /><line id="mt-r4" x1="196" x2="196" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r5" x1="240" x2="240" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r6" x1="284" x2="284" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r7" x1="328" x2="328" y1="40" y2="240" stroke="#e6c58c" stroke-dasharray="8 10" /><line id="mt-r8" x1="372" x2="372" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r9" x1="416" x2="416" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r10" x1="460" x2="460" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r11" x1="504" x2="504" y1="40" y2="240" stroke="#e6c58c" stroke-dasharray="8 10" /><line id="mt-r12" x1="548" x2="548" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r13" x1="592" x2="592" y1="40" y2="240" stroke="#8fe8d8"  /><line id="mt-r14" x1="636" x2="636" y1="40" y2="240" stroke="#e6c58c" stroke-dasharray="8 10" /><line id="mt-r15" x1="680" x2="680" y1="40" y2="240" stroke="#8fe8d8"  />
+      </svg>
+      <div id="mt-st" class="mt-col"><h4>STRENGTHS</h4>Sustainability knowledge<br>Data analysis<br>Project coordination</div>
+      <div id="mt-gp" class="mt-col g"><h4>TO DEVELOP</h4>Building diagnostics<br>Thermal performance<br>Retrofit methods</div>
+      <div id="mt-fit"><svg width="200" height="200" viewBox="0 0 260 260"><circle cx="130" cy="130" r="112" fill="none" stroke="rgba(143,232,216,0.2)" stroke-width="12" />
+        <circle id="mt-arc" cx="130" cy="130" r="112" fill="none" stroke="#8fe8d8" stroke-width="12" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 130 130)" /></svg>
+        <div class="v" id="mt-fv">0%</div><div class="l tag-illus" style="position:absolute">Illustrative score</div></div>
+      <svg id="mt-cursor" viewBox="0 0 46 46" width="46" height="46"><path d="M6 4 L6 38 L15 29 L21 43 L28 40 L22 26 L35 26 Z" fill="#ffffff" stroke="#0b1516" stroke-width="2.5" stroke-linejoin="round" /></svg>
+    </div>
+    <div id="mt-chap" class="chap"><b>05</b> — Discover</div>
+    <div id="mt-in"></div>
+    <div id="mt-out"></div>
   </div>
   <script>
     (function () {
+
+      const H = {
+        solve(A, b) {
+          const n = b.length, M = A.map((r, i) => r.concat([b[i]]));
+          for (let c = 0; c < n; c++) {
+            let p = c;
+            for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+            const tmp = M[c]; M[c] = M[p]; M[p] = tmp;
+            for (let r = 0; r < n; r++) {
+              if (r === c) continue;
+              const f = M[r][c] / M[c][c];
+              for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+            }
+          }
+          return M.map((r, i) => r[n] / r[i]);
+        },
+        m3d(w, h, q) {
+          const s = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+          for (let i = 0; i < 4; i++) {
+            const x = s[i][0], y = s[i][1], u = q[i][0], v = q[i][1];
+            A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+            A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+          }
+          const k = H.solve(A, b);
+          return "matrix3d(" + [k[0], k[3], 0, k[6], k[1], k[4], 0, k[7], 0, 0, 1, 0, k[2], k[5], 0, 1].join(",") + ")";
+        },
+        map(id, w, h, q) { document.getElementById(id).style.transform = H.m3d(w, h, q); },
+        centre(q) { return [(q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4]; },
+        GL: "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#<>+",
+        scramble(text, p, seed) {
+          let out = "";
+          const n = text.length, k = Math.floor(p * n);
+          for (let i = 0; i < n; i++) {
+            const c = text[i];
+            if (i < k || c === " " || c === "·") { out += c; continue; }
+            const r = Math.abs(Math.sin((i + 1) * 12.9898 + seed * 78.233 + Math.floor(p * 28) * 3.17)) * 43758.5453;
+            out += H.GL[Math.floor((r - Math.floor(r)) * H.GL.length)];
+          }
+          return out;
+        },
+        decipher(tl, sel, t, dur) {
+          document.querySelectorAll(sel).forEach((el, j) => {
+            const text = el.textContent, o = { p: 0 };
+            tl.fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: "none", onUpdate: () => { el.textContent = H.scramble(text, o.p, j + text.length); } }, t);
+            tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+          });
+        },
+        words(tl, sel, t) {
+          tl.fromTo(sel + " .w", { opacity: 0, y: 22, filter: "blur(10px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: 0.07, ease: "power3.out" }, t);
+        },
+        out(tl, sel, t, d) {
+          tl.to(sel, { opacity: 0, y: -12, filter: "blur(8px)", duration: d || 0.4, ease: "power2.in" }, t);
+        },
+        count(tl, sel, a, b, t, dur, suffix) {
+          const el = document.querySelector(sel), o = { v: a };
+          tl.fromTo(o, { v: a }, { v: b, duration: dur, ease: "power2.inOut", onUpdate: () => { el.textContent = Math.round(o.v) + (suffix || ""); } }, t);
+        },
+        draw(tl, sel, t, dur, ease) {
+          tl.fromTo(sel, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut", stagger: 0.08 }, t);
+        },
+      };
       const tl = gsap.timeline({ paused: true });
-      gsap.set("#mx-p2 > *", { opacity: 0 });
-      function click(t, sel) {
-        tl.to("#mx-cur", { scale: 0.85, transformOrigin: "4px 4px", duration: 0.07, yoyo: true, repeat: 1, ease: "power2.inOut" }, t);
-        tl.to(sel, { borderColor: "#c99d59", backgroundColor: "#f3e7d0", duration: 0.2, ease: "power2.out" }, t + 0.05);
-        tl.to(sel + " i", { backgroundColor: "#c99d59", borderColor: "#c99d59", duration: 0.2, ease: "power2.out" }, t + 0.05);
-      }
-      function temp(t, from, to) {
-        const o = { v: 0 };
-        const el = document.getElementById("mx-temp");
-        if (!el) return;
-        tl.fromTo(o, { v: 0 }, { v: 1, duration: 0.7, ease: "power2.out", onUpdate: () => {
-          el.textContent = Math.round(from + (to - from) * o.v);
-        } }, t);
-      }
 
-      // arrive through the portal's warm light
-      tl.fromTo("#mx-in", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.out" }, 0);
-      tl.fromTo("#mx-map", { scale: 1.12, transformOrigin: "560px 420px" }, { scale: 1, duration: 1.1, ease: "expo.out" }, 0);
-      tl.fromTo("#mx-name", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 1.0);
-      tl.fromTo("#mx-ar", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.25);
-      tl.fromTo("#mx-def", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 1.6);
-      tl.fromTo(".mx-tool", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.1, ease: "expo.out" }, 2.0);
-      // she tries the solutions on the map
-      tl.fromTo("#mx-cur", { x: 1980, y: 1100 }, { x: 1700, y: 620, duration: 0.6, ease: "power3.out" }, 2.4);
-      click(3.0, "#mx-t1");
-      tl.fromTo(".mx-tree", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, stagger: 0.012, ease: "back.out(1.7)" }, 3.05);
-      tl.to("#mx-street", { fill: "#f6d27a", duration: 0.6, ease: "power2.out" }, 3.1);
-      temp(3.1, 54, 49);
-      tl.to("#mx-cur", { y: 710, duration: 0.45, ease: "power2.inOut" }, 3.75);
-      click(4.3, "#mx-t2");
-      tl.to(".mx-roof", { fill: "#a8d5cd", duration: 0.7, stagger: 0.02, ease: "power2.out" }, 4.35);
-      tl.to(".mx-wall", { stroke: "#529a87", duration: 0.7, ease: "power2.out" }, 4.35);
-      temp(4.4, 49, 44);
-      tl.to("#mx-cur", { y: 800, duration: 0.45, ease: "power2.inOut" }, 5.05);
-      click(5.6, "#mx-t3");
-      tl.to(".mx-yard", { fill: "#d9e9df", duration: 0.7, stagger: 0.015, ease: "power2.out" }, 5.65);
-      tl.to("#mx-street", { fill: "#cfe5df", duration: 0.7, ease: "power2.out" }, 5.7);
-      temp(5.7, 44, 41);
+      tl.fromTo("#mt-in", { opacity: 1, backgroundColor: "#2a1a08" }, { opacity: 0, duration: 0.8, ease: "power2.out" }, 0);
 
+      tl.fromTo("#mt-plate", { scale: 1.12, x: 0 }, { scale: 1.02, x: -40, duration: 7, ease: "power1.out", transformOrigin: "960px 540px" }, 0);
+      // thermal scan sweeps across the neighbourhood
+      tl.fromTo("#mt-therm", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.8, ease: "power1.inOut" }, 1.4);
+      
+      tl.fromTo("#mt-scan", { x: -90 }, { x: 2010, duration: 1.8, ease: "power1.inOut" }, 1.4);
+      tl.fromTo("#mt-legend", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.4);
+      tl.fromTo("#mt-peak", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.0);
+      H.count(tl, "#mt-peak", 38, 54, 3.0, 0.9, "°C");
+      for (let i = 0; i < 3; i++) tl.fromTo("#mt-tool" + i, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 4.0 + i * 0.5);
 
-      // ---- profile and capability match ----
-      tl.to("#mx-p1", { opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power2.in" }, 7.0);
-      tl.to("#mx-cur", { x: 1500, y: 820, duration: 0.5, ease: "power2.inOut" }, 7.0);
-      tl.fromTo("#mx-consent", { opacity: 0, scale: 0.94, transformOrigin: "400px 150px" }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 7.25);
-      tl.to("#mx-cur", { x: 1236, y: 581, duration: 0.55, ease: "power3.out" }, 8.75);
-      tl.to("#mx-cur", { scale: 0.85, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.inOut" }, 9.4);
-      tl.to("#mx-allow", { backgroundColor: "#a8d5cd", duration: 0.15 }, 9.42);
-      tl.to("#mx-consent", { opacity: 0, scale: 0.96, duration: 0.25, ease: "power2.in" }, 9.8);
-      tl.to("#mx-cur", { x: 1980, y: 1120, duration: 0.6, ease: "power3.in" }, 9.65);
-      tl.fromTo("#mx-prof", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 9.8);
-      tl.fromTo(".mx-chip", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.08, ease: "expo.out" }, 9.9);
+      tl.fromTo("#mt-lbl", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.5);
+      tl.fromTo("#mt-chap", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.6);
 
-      tl.set("#mx-hx", { opacity: 1 }, 10.3);
-      tl.fromTo("#mx-h", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 10.3);
-      tl.fromTo(["#mx-sa", "#mx-sb"], { strokeDasharray: "100 120", strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 10.45);
-      tl.fromTo(".mx-rung", { opacity: 0, scaleY: 0, transformOrigin: "50% 50%" }, { opacity: 1, scaleY: 1, duration: 0.4, stagger: 0.12, ease: "expo.out" }, 11.1);
-      tl.fromTo("#mx-cs", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 11.7);
-      tl.fromTo("#mx-cg", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 11.95);
-      tl.fromTo(["#mx-gauge", "#mx-pct", "#mx-fit"], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 12.2);
-      const g = { v: 0 };
-      tl.fromTo(g, { v: 0 }, { v: 78, duration: 1.3, ease: "power2.out", onUpdate: () => {
-        document.getElementById("mx-num").textContent = Math.round(g.v);
-        document.getElementById("mx-arc").setAttribute("stroke-dasharray", g.v.toFixed(2) + " 100");
-      } }, 12.3);
-      // hand off to the career kit
-      tl.to("#mx-out", { opacity: 1, duration: 0.35, ease: "power2.in" }, 14.65);
-
+      tl.fromTo("#mt-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 1.0);
+      // phase 2: consent, profile, match
+      tl.to("#mt-p1", { opacity: 0, duration: 0.5, ease: "power2.in" }, 6.6);
+      tl.fromTo("#mt-p2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 6.7);
+      tl.fromTo("#mt-consent", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 6.9);
+      tl.fromTo("#mt-cursor", { opacity: 0, x: 1500, y: 980 }, { opacity: 1, x: 1250, y: 640, duration: 1.1, ease: "power3.out" }, 8.0);
+      tl.to("#mt-cursor", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: "6px 4px" }, 9.35);
+      tl.to("#mt-allow", { backgroundColor: "#e6c58c", borderColor: "#e6c58c", duration: 0.15 }, 9.4);
+      tl.to(["#mt-consent", "#mt-cursor"], { opacity: 0, scale: 0.96, duration: 0.35, ease: "power2.in" }, 9.75);
+      H.words(tl, "#mt-prof-h", 10.0);
+      tl.fromTo("#mt-prof-s", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 10.2);
+      for (let i = 0; i < 6; i++) tl.fromTo("#mt-pc" + i, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 10.3 + i * 0.12);
+      tl.fromTo("#mt-hxl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 11.2);
+      H.draw(tl, ["#mt-hs1", "#mt-hs2"], 11.2, 1.0);
+      tl.fromTo(["#mt-r0", "#mt-r1", "#mt-r2", "#mt-r3", "#mt-r4", "#mt-r5", "#mt-r6", "#mt-r7", "#mt-r8", "#mt-r9", "#mt-r10", "#mt-r11", "#mt-r12", "#mt-r13", "#mt-r14", "#mt-r15", ], { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.3, stagger: 0.05, ease: "power2.out", svgOrigin: "0 140" }, 11.5);
+      tl.fromTo("#mt-st", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 12.4);
+      tl.fromTo("#mt-gp", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 12.7);
+      tl.fromTo("#mt-fit", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.6);
+      tl.fromTo("#mt-arc", { strokeDashoffset: 100 }, { strokeDashoffset: 22, duration: 1.2, ease: "power2.out" }, 12.7);
+      H.count(tl, "#mt-fv", 0, 78, 12.7, 1.2, "%");
+      tl.to("#mt-chap", { opacity: 0, duration: 0.3 }, 14.4);
+      tl.fromTo("#mt-out", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.in" }, 14.6);
       window.__timelines["a-match"] = tl;
     })();
   </script>
